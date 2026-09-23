@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "今すぐ始める",
+    "getStartedFree": "無料で始める",
+    "login": "ログイン",
+    "logIn": "ログイン",
+    "signIn": "サインイン",
+    "slogan": "英国の税申告を数分で完了",
+    "startFreeToday": "今日から無料で始める",
+    "dashboard": "ダッシュボード"
+  },
+  "nav": {
+    "howItWorks": "利用の流れ",
+    "pricing": "料金プラン",
+    "resources": "リソース",
+    "about": "会社概要",
+    "contact": "お問い合わせ"
+  },
+  "footer": {
+    "tagline": "英国の税申告を数分で完了",
+    "description": "英国全土の個人事業主、賃貸オーナー、中小企業向けに、わかりやすい言葉で提供するプレミアムな税申告サービスです。",
+    "columns": {
+      "product": {
+        "title": "製品",
+        "features": "機能",
+        "pricing": "料金プラン",
+        "howItWorks": "利用の流れ",
+        "blog": "ブログ"
+      },
+      "support": {
+        "title": "サポート",
+        "helpCentre": "ヘルプセンター",
+        "contact": "お問い合わせ",
+        "systemStatus": "システム状況"
+      },
+      "legal": {
+        "title": "法的情報",
+        "privacyPolicy": "プライバシーポリシー",
+        "termsOfService": "利用規約",
+        "cookiePolicy": "Cookieポリシー"
+      },
+      "company": {
+        "title": "会社情報",
+        "about": "会社概要",
+        "security": "セキュリティ"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. 無断複写・転載を禁じます。",
+    "trust": {
+      "mtd": "Making Tax Digitalに対応",
+      "ssl": "256ビットSSL",
+      "gdpr": "GDPR準拠"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | 英国の税申告を数分で完了",
+      "description": "VAT（付加価値税）、所得税、法人税をHMRCに直接、よりスマートかつシンプルに申告できます。年額£19.99から、HMRC MTD対応、開始時のクレジットカード登録は不要です。"
+    },
+    "hero": {
+      "title": "英国の税申告を数分で完了",
+      "subtitle": "VAT（付加価値税）、所得税、法人税をHMRCに直接、よりスマートかつシンプルに申告 -  - 専門用語なし、平易な言葉で、サプライズもありません。",
+      "ctaPrimary": "無料で始める",
+      "ctaSecondary": "利用の流れを見る"
+    },
+    "trust": {
+      "mtd": "Making Tax Digitalに対応",
+      "encryption": "256ビット暗号化",
+      "noCard": "カード登録不要",
+      "gdpr": "GDPR準拠"
+    },
+    "services": {
+      "heading": "コンプライアンス対応に必要なすべてを",
+      "subheading": "3つのサービスを1つのシンプルなプラットフォームで。準備は無料、提出時にのみお支払いいただきます。",
+      "vat": {
+        "title": "VAT（付加価値税）申告",
+        "desc": "各項目にわかりやすいガイダンス付きで、四半期ごとのVAT申告をHMRCへ直接提出できます。",
+        "price": "年額£19.99から"
+      },
+      "incomeTax": {
+        "title": "所得税",
+        "desc": "個人事業主・賃貸オーナー向けのSelf Assessmentおよび MTD 四半期更新を、わかりやすくシンプルに。",
+        "price": "年額£19.99から"
+      },
+      "corpTax": {
+        "title": "法人税",
+        "desc": "安心してCT600を申告 -  - 決算書をアップロードするだけで、あとは弊社にお任せください。",
+        "price": "1申告あたり£49.99"
+      }
+    },
+    "pricingPreview": {
+      "badge": "年額£19.99から",
+      "title": "プレミアムな税申告を、誠実な料金で",
+      "subtitle": "隠れた手数料はありません。準備段階ではカード登録不要。HMRCへ提出する前に、お支払い金額を正確に確認できます。",
+      "cta": "料金プランを全て見る"
+    },
+    "howItWorks": {
+      "heading": "3つのステップ。それだけです。",
+      "connect": {
+        "title": "HMRCに接続",
+        "desc": "1分以内にGovernment Gatewayアカウントを安全に連携できます。"
+      },
+      "prepare": {
+        "title": "申告書を準備",
+        "desc": "リアルタイムのチェックと、各項目でのわかりやすいヘルプを見ながら数値を入力できます。"
+      },
+      "submit": {
+        "title": "数分で提出",
+        "desc": "HMRCへ直接送信し、参照番号を即座に取得できます。"
+      }
+    },
+    "testimonials": {
+      "heading": "英国の企業から信頼されています",
+      "sarah": {
+        "role": "個人事業主、ブリストル",
+        "quote": "以前はVAT申告が憂鬱でした。TaxCornなら10分もかからずに提出でき、各項目の意味もしっかり理解できました。"
+      },
+      "james": {
+        "role": "賃貸オーナー、マンチェスター",
+        "quote": "ようやくわかりやすい言葉で説明してくれる税務ツールに出会えました。締め切りのリマインダーだけでも、2回もペナルティを回避できました。"
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "HMRCへの接続は本当に安全だと感じましたし、チーム全員が法人税申告の速さを気に入っています。"
+      }
+    },
+    "deadlineBanner": {
+      "heading": "次のMTD締め切りをお見逃しなく",
+      "periodTitle": "所得税 四半期更新 - 2025/26年度 第1四半期"
+    },
+    "faqHeading": "よくあるご質問",
+    "cta": {
+      "title": "税務手続きにVIP待遇を",
+      "subtitle": "今日から無料で開始 -  - カード登録不要、数分で申告書を準備できます。",
+      "button": "今日から無料で始める"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Making Tax Digital（MTD）とは何ですか？",
+        "a": "MTDは、VAT登録事業者、および2026年4月以降は多くの個人事業主・賃貸オーナーに対し、TaxCornのような認定ソフトウェアを使用してデジタル記録の保持と税申告の提出を義務付ける、HMRCの施策です。"
+      },
+      "recognition": {
+        "q": "TaxCornはHMRCから正式に認定されていますか？",
+        "a": "はい。TaxCornはHMRCのMaking Tax Digital APIに準拠して構築されており、MTD対応ソフトウェアに求められる不正防止およびセキュリティ基準をすべて満たしています。"
+      },
+      "card": {
+        "q": "登録にクレジットカードは必要ですか？",
+        "a": "いいえ。無料アカウントを作成し、HMRC Government Gatewayを接続して、カード情報を入力せずに申告書を準備できます。お支払いが必要になるのは提出の準備が整ったときのみです。"
+      },
+      "cost": {
+        "q": "TaxCornの料金はいくらですか？",
+        "a": "VATまたは所得税単独なら年額£19.99から、VAT＋所得税のバンドルは年額£29.99、法人税（CT600）はサブスクリプション不要で1申告あたり£49.99です。"
+      },
+      "dataSafety": {
+        "q": "TaxCornで私のデータは安全に保護されますか？",
+        "a": "はい。転送中のすべてのデータには256ビットSSL暗号化を、保存されたHMRCトークンにはAES-256暗号化を使用しており、お客様のデータを販売することは一切ありません。GDPRに完全準拠しています。"
+      },
+      "gatewayPassword": {
+        "q": "TaxCornは私のGovernment Gatewayのパスワードを見ることができますか？",
+        "a": "いいえ、決してありません。HMRCへのログインは、セキュアなOAuth 2.0を通じてHMRC自身のサイト上で直接行われます。TaxCornが受け取るのは権限トークンのみで、パスワードを受け取ることは一切ありません。"
+      },
+      "mobile": {
+        "q": "スマートフォンでTaxCornを利用できますか？",
+        "a": "はい。TaxCornは完全にモバイル最適化されているため、スマートフォン、タブレット、デスクトップのいずれからでも同じ快適な操作性で申告書の準備・提出ができます。"
+      },
+      "deadlineMiss": {
+        "q": "締め切りを過ぎてしまった場合はどうなりますか？",
+        "a": "TaxCornでは各締め切りの30日前、7日前、1日前にメールでリマインダーをお送りするため、うっかり見逃す心配はありません。万が一締め切りを過ぎてしまった場合も、ペナルティを最小限に抑えられるよう、できるだけ早く申告できるようサポートします。"
+      },
+      "disconnect": {
+        "q": "HMRCアカウントの接続はいつでも解除できますか？",
+        "a": "はい、ダッシュボードからいつでも接続を取り消すことができます。接続を解除しても、申告履歴やアカウントには影響ありません。"
+      },
+      "moneyBack": {
+        "q": "返金保証はありますか？",
+        "a": "はい -  - すべての有料プランに、理由を問わない30日間の返金保証が付いています。"
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "料金プラン | TaxCorn",
+      "description": "VAT（付加価値税）、所得税、法人税申告の誠実で透明性のある料金プラン。年額£19.99から、開始時のカード登録不要、30日間返金保証付き。"
+    },
+    "hero": {
+      "title": "誠実で透明性のある料金設定",
+      "subtitle": "隠れた手数料はありません。サプライズもありません。申告書の準備は無料 -  - HMRCへ提出する準備が整ったときにのみお支払いいただきます。"
+    },
+    "guarantee": "理由を問わない30日間返金保証",
+    "plans": {
+      "vat": {
+        "name": "VATのみ",
+        "desc": "四半期ごとにMTD申告を行うVAT登録事業者向け。",
+        "features": [
+          "VAT申告書の準備が無制限",
+          "HMRCへの四半期MTD提出",
+          "締め切りリマインダー",
+          "わかりやすい項目ガイダンス",
+          "メールサポート"
+        ],
+        "cta": "今すぐ始める"
+      },
+      "incomeTax": {
+        "name": "所得税のみ",
+        "desc": "Self Assessment／MTDを申告する個人事業主・賃貸オーナー向け。",
+        "features": [
+          "Self Assessmentの準備",
+          "MTD四半期更新",
+          "締め切りリマインダー",
+          "わかりやすいガイダンス",
+          "メールサポート"
+        ],
+        "cta": "今すぐ始める"
+      },
+      "bundle": {
+        "name": "バンドルプラン",
+        "desc": "VAT＋所得税をまとめて、シンプルな年額料金で。",
+        "features": [
+          "VATのみプランの全機能",
+          "所得税のみプランの全機能",
+          "優先メールサポート",
+          "個別購入と比べて年間£9.99お得"
+        ],
+        "cta": "今すぐ始める",
+        "badge": "ベストバリュー"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "有限会社（Limited Company）向けの法人税申告。サブスクリプション不要。",
+        "features": [
+          "CT600の準備・提出",
+          "決算書をアップロードするだけ、あとはお任せ",
+          "申告ごとの一回限りの料金",
+          "メールサポート"
+        ],
+        "cta": "今すぐ始める"
+      }
+    },
+    "comparison": {
+      "heading": "プランを比較する",
+      "featureCol": "機能",
+      "priority": "優先",
+      "rows": {
+        "vatPrep": "VAT申告書の準備",
+        "incomeTax": "所得税／Self Assessment",
+        "corpTax": "法人税（CT600）",
+        "mtdSubmissions": "MTD四半期提出",
+        "deadlineReminders": "締め切りリマインダー",
+        "guidance": "わかりやすいガイダンス",
+        "emailSupport": "メールサポート"
+      }
+    },
+    "faqHeading": "料金に関するご質問",
+    "cta": {
+      "title": "自信を持って申告する準備はできましたか？",
+      "subtitle": "今日から無料アカウントを作成 -  - 提出するまでカード登録は不要です。",
+      "button": "今日から無料で始める"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "利用の流れ | TaxCorn",
+      "description": "TaxCornの具体的な利用方法をご紹介します。アカウント作成、HMRCへの安全な接続、申告書の準備、確認、提出まで、5つのシンプルなステップで完結します。"
+    },
+    "hero": {
+      "title": "TaxCornの利用の流れ",
+      "subtitle": "登録から提出まで、5つのシンプルなステップ。専門用語なし、迷うこともありません。"
+    },
+    "steps": {
+      "create": {
+        "title": "無料アカウントを作成",
+        "desc": "メールアドレスだけで1分以内に登録完了 -  - カード登録は不要です。事業について簡単にご入力いただくことで、あなた専用のダッシュボードをご用意します。"
+      },
+      "connect": {
+        "title": "HMRCに接続",
+        "desc": "HMRC自身のOAuthログインを利用して、Government Gatewayアカウントを安全に連携します。認証情報がTaxCornのサーバーに渡ることは一切ありません。"
+      },
+      "prepare": {
+        "title": "申告書を準備",
+        "desc": "リアルタイムの検証機能と、各項目でのわかりやすいヘルプを見ながら数値を入力できます。提出前に、おかしな点があれば自動で警告します。"
+      },
+      "review": {
+        "title": "安心して確認",
+        "desc": "何も送信される前に、これから申告する内容の要約をHMRCの要件と並べて確認できます。"
+      },
+      "submit": {
+        "title": "数分で提出",
+        "desc": "HMRCのMaking Tax Digital APIへ直接送信し、確認番号と参照番号を即座に受け取れます。"
+      }
+    },
+    "security": {
+      "heading": "銀行レベルのセキュリティを基盤に",
+      "subtitle": "HMRCとの接続および財務データは、あらゆる段階で保護されています。",
+      "oauth": {
+        "title": "常にOAuth 2.0を採用",
+        "desc": "HMRCへのログインはHMRC自身のサイト上で行われます。TaxCornが受け取るのは限定された権限のトークンのみで、パスワードを受け取ることは一切ありません。"
+      },
+      "encryption": {
+        "title": "256ビット暗号化",
+        "desc": "転送中のすべてのデータは256ビットSSLで保護され、HMRCトークンは保存時にAES-256で暗号化されます。"
+      },
+      "noSell": {
+        "title": "お客様のデータを販売することはありません",
+        "desc": "財務情報はお客様自身のものです。GDPRに完全準拠しており、データを第三者と共有・販売することは一切ありません。"
+      }
+    },
+    "calendar": {
+      "heading": "2025/26年度 MTD締め切りカレンダー",
+      "subtitle": "2025/26税年度における所得税MTD四半期更新の締め切り一覧です。",
+      "q1": "第1四半期：2025年4月6日～7月5日",
+      "q2": "第2四半期：2025年7月6日～10月5日",
+      "q3": "第3四半期：2025年10月6日～2026年1月5日",
+      "q4": "第4四半期：2026年1月6日～4月5日"
+    },
+    "cta": {
+      "title": "ぜひご自身でお試しください",
+      "subtitle": "無料アカウントを作成し、2分以内にHMRCへ接続できます。",
+      "button": "無料で始める"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "会社概要 | TaxCorn",
+      "description": "TaxCornは、英国全土の個人事業主、賃貸オーナー、中小企業のために、税申告をシンプルで誠実、ストレスフリーにすることを目指して作られました。"
+    },
+    "hero": {
+      "title": "正しい方法での税申告",
+      "desc": "TaxCornは、あるシンプルな考えから生まれました。税申告は面倒な作業に感じるべきではなく、ましてや会計の学位など必要ないはずです。私たちは、自分たちが欲しかったツールを作りました -  - わかりやすい言葉、誠実な料金設定、そしてHMRCへの直接提出を、すべて一つにまとめて。"
+    },
+    "values": {
+      "heading": "私たちが大切にしていること",
+      "plainEnglish": {
+        "title": "常にわかりやすい言葉で",
+        "desc": "専門用語も、わかりにくいHMRC特有の言い回しもありません。友人に説明するような言葉で、すべての項目をご案内します。"
+      },
+      "honestPricing": {
+        "title": "誠実な料金設定",
+        "desc": "事前に明示された、公正な単一料金。提出時に隠れた手数料やサプライズ料金は一切ありません。"
+      },
+      "realPeople": {
+        "title": "実際に働く人々のために",
+        "desc": "個人事業主、賃貸オーナー、中小企業のオーナー -  - 会計士ではありません。TaxCornはあなたのために作られています。"
+      }
+    },
+    "story": {
+      "heading": "私たちのストーリー",
+      "p1": "TaxCornは、多くの中小企業オーナーが年間数百ポンドもの税務ソフトウェア費用を支払いながらも、実際に何を申告しているのか理解できずに困っている様子を見て誕生しました。",
+      "p2": "私たちは、価格を大幅に抑えつつ、すべての数値をわかりやすい言葉で説明し、Government Gatewayのパスワードを一切共有することなく安全なOAuthを利用して、お客様自身がHMRCとの接続を完全にコントロールできる、HMRC Making Tax Digital対応プラットフォームの構築に取り組みました。",
+      "p3": "現在、TaxCornは英国各地の個人事業主、賃貸オーナー、中小規模の有限会社が、VAT、所得税、法人税を自信を持って申告できるようサポートしています -  - VIP価格ではなく、VIP待遇を。"
+    },
+    "cta": {
+      "title": "よりスマートな方法で申告する数千人の仲間入りを",
+      "button": "無料で始める"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "お問い合わせ | TaxCorn",
+      "description": "TaxCornチームへお気軽にお問い合わせください -  - VAT、所得税、法人税申告に関するご質問など、喜んでサポートいたします。"
+    },
+    "hero": {
+      "title": "お問い合わせ",
+      "subtitle": "料金プラン、申告手続き、アカウントについてご質問はありますか？喜んでサポートいたします。"
+    },
+    "items": {
+      "email": {
+        "title": "メールでのお問い合わせ",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "ライブチャット",
+        "desc": "ログイン後、ダッシュボードからご利用いただけます"
+      },
+      "response": {
+        "title": "返信までの時間",
+        "desc": "1営業日以内にご返信いたします"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "氏名",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "メールアドレス",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "件名",
+    "subjectPlaceholder": "VAT申告についての質問",
+    "message": "メッセージ",
+    "messagePlaceholder": "どのようなことでお困りですか？",
+    "send": "送信する",
+    "sending": "送信中...",
+    "sendAnother": "別のメッセージを送る",
+    "successTitle": "メッセージを送信しました",
+    "successDesc": "お問い合わせいただきありがとうございます。1営業日以内にご返信いたします。",
+    "toastSuccess": "メッセージを送信しました -  - 1営業日以内にご返信いたします。",
+    "validation": {
+      "name": "氏名を入力してください",
+      "email": "有効なメールアドレスを入力してください",
+      "subject": "件名を入力してください",
+      "message": "10文字以上のメッセージを入力してください"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "ブログ | TaxCorn",
+      "description": "TaxCornチームによる、VAT、所得税、法人税、Making Tax Digitalについてのわかりやすいガイド。"
+    },
+    "hero": {
+      "title": "TaxCornブログ",
+      "subtitle": "VAT、所得税、法人税、Making Tax Digitalについてのわかりやすいガイド。"
+    },
+    "readMore": "続きを読む",
+    "newsletter": {
+      "heading": "締め切りやガイドを見逃さない",
+      "subtitle": "わかりやすい税務のヒントと締め切りリマインダーを、月に1回程度お届けします。"
+    },
+    "post": {
+      "notFoundTitle": "記事が見つかりません | TaxCorn",
+      "backToBlog": "ブログに戻る",
+      "relatedHeading": "関連記事"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "you@example.com",
+    "ariaLabel": "メールアドレス",
+    "subscribe": "登録する",
+    "toastSuccess": "登録が完了しました！税務のヒントをメールでお届けします。"
+  },
+  "login": {
+    "meta": {
+      "title": "ログイン | TaxCorn"
+    },
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "例：sarah@example.co.uk",
+    "passwordLabel": "パスワード",
+    "passwordPlaceholder": "パスワードを入力してください",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "rememberMe": "ログイン状態を保持する",
+    "loggingIn": "ログイン中...",
+    "logIn": "ログイン",
+    "or": "または",
+    "continueGoogle": "Googleで続ける",
+    "googleComingSoon": "Googleでのログインは近日公開予定です。",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "getStartedFree": "無料で始める",
+    "sslEncrypted": "SSL暗号化",
+    "gdprCompliant": "GDPR準拠",
+    "sideBadge": "英国の企業から信頼されています",
+    "sideTitle": "英国の税申告を数分で完了",
+    "sideSubtitle": "VAT、所得税、法人税をHMRCへ直接申告 -  - 専門用語なし、平易な言葉で、サプライズもありません。",
+    "toastWelcome": "おかえりなさい！ダッシュボードへ移動しています...",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
+    "validation": {
+      "email": "有効なメールアドレスを入力してください",
+      "password": "パスワードを入力してください",
+      "invalidCredentials": "メールアドレスまたはパスワードが正しくありません。"
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "無料アカウントを作成 | TaxCorn",
+      "description": "数分でTaxCornに登録 -  - カード登録は不要です。HMRCに接続して、今日からVAT、所得税、法人税の申告を始めましょう。"
+    },
+    "stepLabels": {
+      "account": "アカウント情報",
+      "business": "事業情報",
+      "services": "利用サービス"
+    },
+    "success": {
+      "title": "TaxCornへようこそ！",
+      "subtitle": "無料アカウントが作成されました。ログインページへ移動しています..."
+    },
+    "toastSuccess": "アカウントが作成されました！ログインページへ移動しています...",
+    "step1": {
+      "fullName": "氏名",
+      "fullNamePlaceholder": "例：Sarah Mitchell",
+      "email": "メールアドレス",
+      "emailPlaceholder": "例：sarah@example.co.uk",
+      "password": "パスワード",
+      "passwordPlaceholder": "パスワードを作成してください",
+      "confirmPassword": "パスワード（確認）",
+      "confirmPasswordPlaceholder": "パスワードを再入力してください",
+      "agreeTerms": "<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意します",
+      "continue": "次へ",
+      "or": "または",
+      "signUpGoogle": "Googleで登録",
+      "googleComingSoon": "Googleでの登録は近日公開予定です。",
+      "strength": {
+        "tooWeak": "非常に弱い",
+        "weak": "弱い",
+        "fair": "普通",
+        "good": "良い",
+        "strong": "強い"
+      },
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを非表示",
+      "validation": {
+        "fullName": "氏名を入力してください",
+        "email": "有効なメールアドレスを入力してください",
+        "password": "パスワードは8文字以上で入力してください",
+        "confirmPassword": "パスワードが一致しません",
+        "agreeTerms": "利用規約とプライバシーポリシーに同意する必要があります"
+      }
+    },
+    "step2": {
+      "businessName": "事業名／屋号",
+      "businessNamePlaceholder": "例：Osei Plumbing & Heating",
+      "businessType": "事業形態",
+      "businessTypePlaceholder": "事業形態を選択してください",
+      "businessTypes": {
+        "soleTrader": "個人事業主",
+        "limitedCompany": "有限会社（Limited Company）",
+        "landlord": "賃貸オーナー",
+        "partnership": "パートナーシップ"
+      },
+      "utr": "UTR番号（任意）",
+      "utrPlaceholder": "例：1234567890",
+      "vatNumber": "VAT登録番号（任意）",
+      "vatNumberPlaceholder": "例：GB123456789",
+      "companyNumber": "法人登録番号",
+      "companyNumberPlaceholder": "例：12345678",
+      "back": "戻る",
+      "continue": "次へ",
+      "validation": {
+        "businessName": "事業名または屋号を入力してください",
+        "businessType": "事業形態を選択してください"
+      }
+    },
+    "step3": {
+      "servicesLabel": "どの税務申告が必要ですか？",
+      "services": {
+        "vat": "VAT申告",
+        "incomeTax": "所得税／Self Assessment",
+        "corpTax": "法人税（CT600）"
+      },
+      "bundlePrice": "バンドル料金",
+      "estimatedTotal": "概算合計",
+      "bundleSavings": "VAT＋所得税バンドルなら年間£9.99お得です",
+      "noCardNote": "カード登録不要 -  - 無料で始めて、提出時にのみお支払いください。",
+      "back": "戻る",
+      "createAccount": "無料アカウントを作成",
+      "validation": {
+        "services": "少なくとも1つのサービスを選択してください"
+      }
+    },
+    "alreadyHaveAccount": "すでにアカウントをお持ちですか？",
+    "logIn": "ログイン"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "パスワードをお忘れの方 | TaxCorn"
+    },
+    "title": "パスワードをお忘れですか？",
+    "subtitle": "メールアドレスを入力していただくと、パスワード再設定用のリンクをお送りします。",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "例：sarah@example.co.uk",
+    "sendResetLink": "リセットリンクを送信",
+    "sending": "送信中...",
+    "backToLogin": "ログインページに戻る",
+    "sentTitle": "メールをご確認ください",
+    "sentDesc": "{email} 宛にパスワード再設定リンクを送信しました。このリンクは60分後に無効になります。",
+    "validation": {
+      "email": "有効なメールアドレスを入力してください"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "パスワードの再設定 | TaxCorn"
+    },
+    "title": "新しいパスワードを設定",
+    "subtitle": "8文字以上の強力なパスワードを選択してください。",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワードを入力してください",
+    "confirmPassword": "パスワード（確認）",
+    "confirmPasswordPlaceholder": "パスワードを再入力してください",
+    "resetPassword": "パスワードを再設定",
+    "resetting": "再設定中...",
+    "toastSuccess": "パスワードが再設定されました。",
+    "doneTitle": "パスワードの再設定が完了しました",
+    "doneDesc": "ログインページへ移動しています...",
+    "backToLogin": "ログインページに戻る",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
+    "validation": {
+      "password": "パスワードは8文字以上で入力してください",
+      "confirmPassword": "パスワードを確認してください",
+      "passwordsMismatch": "パスワードが一致しません"
+    }
+  },
+  "notFound": {
+    "title": "このページは道に迷ってしまったようです",
+    "subtitle": "正しい場所へご案内します。",
+    "goHome": "ホームへ戻る",
+    "goDashboard": "ダッシュボードへ移動"
+  },
+  "error": {
+    "title": "こちら側で問題が発生しました",
+    "subtitle": "運営チームには既に通知されています。もう一度お試しいただくか、<email>support@taxcorn.co.uk</email>までご連絡ください。",
+    "tryAgain": "再試行",
+    "goHome": "ホームへ戻る"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {期限を#日超過} other {期限を#日超過}}",
+    "dueToday": "本日が締め切りです",
+    "remaining": "{count, plural, one {残り#日} other {残り#日}}",
+    "dueLabel": "締め切り {date}",
+    "startReturn": "申告を開始"
+  }
+}

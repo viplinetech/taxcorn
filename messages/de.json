@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Loslegen",
+    "getStartedFree": "Kostenlos loslegen",
+    "login": "Anmelden",
+    "logIn": "Anmelden",
+    "signIn": "Anmelden",
+    "slogan": "Ihre UK-Steuererklärung in Minuten",
+    "startFreeToday": "Jetzt kostenlos starten",
+    "dashboard": "Dashboard"
+  },
+  "nav": {
+    "howItWorks": "So funktioniert's",
+    "pricing": "Preise",
+    "resources": "Ressourcen",
+    "about": "Über uns",
+    "contact": "Kontakt"
+  },
+  "footer": {
+    "tagline": "Ihre UK-Steuererklärung in Minuten",
+    "description": "Erstklassige Steuererklärung in klarem Englisch für Einzelunternehmer, Vermieter und kleine Unternehmen in ganz Großbritannien.",
+    "columns": {
+      "product": {
+        "title": "Produkt",
+        "features": "Funktionen",
+        "pricing": "Preise",
+        "howItWorks": "So funktioniert's",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Support",
+        "helpCentre": "Hilfe-Center",
+        "contact": "Kontakt",
+        "systemStatus": "Systemstatus"
+      },
+      "legal": {
+        "title": "Rechtliches",
+        "privacyPolicy": "Datenschutzerklärung",
+        "termsOfService": "Nutzungsbedingungen",
+        "cookiePolicy": "Cookie-Richtlinie"
+      },
+      "company": {
+        "title": "Unternehmen",
+        "about": "Über uns",
+        "security": "Sicherheit"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. Alle Rechte vorbehalten.",
+    "trust": {
+      "mtd": "Bereit für Making Tax Digital",
+      "ssl": "256-Bit-SSL",
+      "gdpr": "DSGVO-konform"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | Ihre UK-Steuererklärung in Minuten",
+      "description": "Der smartere, einfachere Weg, Ihre Mehrwertsteuer-, Einkommensteuer- und Körperschaftsteuererklärung direkt bei HMRC einzureichen. Ab 19,99 £/Jahr, HMRC MTD-kompatibel, keine Karte zum Start erforderlich."
+    },
+    "hero": {
+      "title": "Ihre UK-Steuererklärung in Minuten",
+      "subtitle": "Der smartere, einfachere Weg, Mehrwertsteuer, Einkommensteuer und Körperschaftsteuer direkt bei HMRC einzureichen - klares Englisch, kein Fachjargon, keine Überraschungen.",
+      "ctaPrimary": "Kostenlos loslegen",
+      "ctaSecondary": "So funktioniert's"
+    },
+    "trust": {
+      "mtd": "Bereit für Making Tax Digital",
+      "encryption": "256-Bit-Verschlüsselung",
+      "noCard": "Keine Karte erforderlich",
+      "gdpr": "DSGVO-konform"
+    },
+    "services": {
+      "heading": "Alles, was Sie für die Compliance brauchen",
+      "subheading": "Drei Services, eine einfache Plattform. Kostenlos vorbereiten, zahlen erst bei der Einreichung.",
+      "vat": {
+        "title": "Mehrwertsteuererklärung",
+        "desc": "Reichen Sie Ihre vierteljährliche Mehrwertsteuererklärung direkt bei HMRC ein - mit klarer Anleitung zu jedem Feld.",
+        "price": "ab 19,99 £/Jahr"
+      },
+      "incomeTax": {
+        "title": "Einkommensteuer",
+        "desc": "Self Assessment und vierteljährliche MTD-Updates für Einzelunternehmer und Vermieter, einfach gemacht.",
+        "price": "ab 19,99 £/Jahr"
+      },
+      "corpTax": {
+        "title": "Körperschaftsteuer",
+        "desc": "Reichen Sie Ihre CT600 sicher ein - laden Sie Ihre Unterlagen hoch, wir kümmern uns um den Rest.",
+        "price": "49,99 £/Einreichung"
+      }
+    },
+    "pricingPreview": {
+      "badge": "Ab 19,99 £/Jahr",
+      "title": "Erstklassige Steuererklärung, faire Preise",
+      "subtitle": "Keine versteckten Kosten. Keine Karte zur Vorbereitung nötig. Sehen Sie genau, was Sie zahlen, bevor Sie etwas an HMRC übermitteln.",
+      "cta": "Alle Preise ansehen"
+    },
+    "howItWorks": {
+      "heading": "Drei Schritte. Das war's.",
+      "connect": {
+        "title": "Mit HMRC verbinden",
+        "desc": "Verknüpfen Sie Ihr Government Gateway-Konto in unter einer Minute – sicher und einfach."
+      },
+      "prepare": {
+        "title": "Erklärung vorbereiten",
+        "desc": "Geben Sie Ihre Zahlen ein – mit Echtzeitprüfung und klarer Hilfe bei jedem Schritt."
+      },
+      "submit": {
+        "title": "In Minuten einreichen",
+        "desc": "Senden Sie direkt an HMRC und erhalten Sie sofort Ihre Referenznummer."
+      }
+    },
+    "testimonials": {
+      "heading": "Das Vertrauen von UK-Unternehmen",
+      "sarah": {
+        "role": "Einzelunternehmerin, Bristol",
+        "quote": "Früher habe ich Mehrwertsteuererklärungen gefürchtet. Mit TaxCorn war meine in unter zehn Minuten eingereicht, und ich habe wirklich jedes Feld verstanden, das ich ausgefüllt habe."
+      },
+      "james": {
+        "role": "Vermieter, Manchester",
+        "quote": "Endlich ein Steuertool, das klare Sprache spricht. Allein die Fristenerinnerungen haben mich schon zweimal vor einer Strafe bewahrt."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "Die Verbindung zu HMRC fühlte sich wirklich sicher an, und das ganze Team liebt, wie schnell die Körperschaftsteuererklärung jetzt geht."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Verpassen Sie nicht Ihre nächste MTD-Frist",
+      "periodTitle": "Vierteljährliches Einkommensteuer-Update - 2025/26, Q1"
+    },
+    "faqHeading": "Häufig gestellte Fragen",
+    "cta": {
+      "title": "VIP-Behandlung für Ihre Steuern",
+      "subtitle": "Starten Sie noch heute kostenlos - keine Karte nötig, Ihre Erklärung in Minuten vorbereitet.",
+      "button": "Jetzt kostenlos starten"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Was ist Making Tax Digital (MTD)?",
+        "a": "MTD ist die Initiative von HMRC, die mehrwertsteuerpflichtige Unternehmen und ab April 2026 auch viele Einzelunternehmer und Vermieter dazu verpflichtet, digitale Aufzeichnungen zu führen und Steuererklärungen über zugelassene Software wie TaxCorn einzureichen."
+      },
+      "recognition": {
+        "q": "Ist TaxCorn offiziell von HMRC anerkannt?",
+        "a": "Ja. TaxCorn wurde auf Basis der Making Tax Digital API von HMRC entwickelt und erfüllt alle erforderlichen Standards zur Betrugsprävention und Sicherheit für MTD-kompatible Software."
+      },
+      "card": {
+        "q": "Brauche ich eine Kreditkarte zur Anmeldung?",
+        "a": "Nein. Sie können ein kostenloses Konto erstellen, Ihr HMRC Government Gateway verbinden und Ihre Erklärung vorbereiten, ohne Kartendaten anzugeben. Sie zahlen erst, wenn Sie bereit zur Einreichung sind."
+      },
+      "cost": {
+        "q": "Was kostet TaxCorn?",
+        "a": "Mehrwertsteuer oder Einkommensteuer allein kosten ab 19,99 £/Jahr, das Bundle aus Mehrwertsteuer und Einkommensteuer kostet 29,99 £/Jahr, und die Körperschaftsteuer (CT600) kostet 49,99 £ pro Einreichung – ganz ohne Abo."
+      },
+      "dataSafety": {
+        "q": "Sind meine Daten bei TaxCorn sicher?",
+        "a": "Ja. Wir verwenden 256-Bit-SSL-Verschlüsselung für alle Daten während der Übertragung, AES-256-Verschlüsselung für gespeicherte HMRC-Tokens, und wir verkaufen Ihre Daten niemals. Wir sind vollständig DSGVO-konform."
+      },
+      "gatewayPassword": {
+        "q": "Sieht TaxCorn mein Government Gateway-Passwort?",
+        "a": "Nie. Ihre HMRC-Anmeldung erfolgt direkt auf der eigenen Website von HMRC über sicheres OAuth 2.0. TaxCorn erhält lediglich ein Berechtigungs-Token, niemals Ihr Passwort."
+      },
+      "mobile": {
+        "q": "Kann ich TaxCorn auf dem Handy nutzen?",
+        "a": "Ja. TaxCorn ist vollständig für mobile Geräte optimiert, sodass Sie Erklärungen von Handy, Tablet oder Desktop aus vorbereiten und einreichen können – mit demselben großartigen Erlebnis."
+      },
+      "deadlineMiss": {
+        "q": "Was passiert, wenn ich eine Frist verpasse?",
+        "a": "TaxCorn sendet E-Mail-Erinnerungen 30, 7 und 1 Tag vor jeder Frist, damit Ihnen das nicht passiert. Sollten Sie doch eine verpassen, helfen wir Ihnen, so schnell wie möglich einzureichen, um eventuelle Strafen zu minimieren."
+      },
+      "disconnect": {
+        "q": "Kann ich mein HMRC-Konto jederzeit trennen?",
+        "a": "Ja, Sie können die Verbindung jederzeit über Ihr Dashboard widerrufen. Das hat keinen Einfluss auf Ihre Einreichungshistorie oder Ihr Konto."
+      },
+      "moneyBack": {
+        "q": "Bieten Sie eine Geld-zurück-Garantie an?",
+        "a": "Ja - jeder kostenpflichtige Plan kommt mit einer 30-tägigen Geld-zurück-Garantie, ohne Wenn und Aber."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Preise | TaxCorn",
+      "description": "Faire, transparente Preise für Mehrwertsteuer-, Einkommensteuer- und Körperschaftsteuererklärungen. Ab 19,99 £/Jahr, keine Karte zum Start erforderlich, 30-tägige Geld-zurück-Garantie."
+    },
+    "hero": {
+      "title": "Faire, transparente Preise",
+      "subtitle": "Keine versteckten Kosten. Keine Überraschungen. Bereiten Sie Ihre Erklärung kostenlos vor - zahlen Sie erst, wenn Sie bereit sind, bei HMRC einzureichen."
+    },
+    "guarantee": "30-tägige Geld-zurück-Garantie, ohne Wenn und Aber",
+    "plans": {
+      "vat": {
+        "name": "Nur Mehrwertsteuer",
+        "desc": "Für mehrwertsteuerpflichtige Unternehmen mit vierteljährlichen MTD-Erklärungen.",
+        "features": [
+          "Unbegrenzte Vorbereitung von Mehrwertsteuererklärungen",
+          "Vierteljährliche MTD-Übermittlungen an HMRC",
+          "Fristenerinnerungen",
+          "Klare Anleitung zu jedem Feld",
+          "E-Mail-Support"
+        ],
+        "cta": "Loslegen"
+      },
+      "incomeTax": {
+        "name": "Nur Einkommensteuer",
+        "desc": "Für Einzelunternehmer und Vermieter mit Self Assessment / MTD.",
+        "features": [
+          "Vorbereitung der Self Assessment",
+          "Vierteljährliche MTD-Updates",
+          "Fristenerinnerungen",
+          "Klare Anleitung",
+          "E-Mail-Support"
+        ],
+        "cta": "Loslegen"
+      },
+      "bundle": {
+        "name": "Bundle",
+        "desc": "Mehrwertsteuer + Einkommensteuer zusammen, für eine einfache Jahresgebühr.",
+        "features": [
+          "Alles aus Nur Mehrwertsteuer",
+          "Alles aus Nur Einkommensteuer",
+          "Priorisierter E-Mail-Support",
+          "Sparen Sie 9,99 £/Jahr gegenüber Einzelkauf"
+        ],
+        "cta": "Loslegen",
+        "badge": "Bestes Preis-Leistungs-Verhältnis"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Körperschaftsteuererklärung für Kapitalgesellschaften. Kein Abo.",
+        "features": [
+          "Vorbereitung & Einreichung der CT600",
+          "Unterlagen hochladen, wir übernehmen den Rest",
+          "Einmalige Gebühr pro Einreichung",
+          "E-Mail-Support"
+        ],
+        "cta": "Loslegen"
+      }
+    },
+    "comparison": {
+      "heading": "Pläne vergleichen",
+      "featureCol": "Funktion",
+      "priority": "Priorität",
+      "rows": {
+        "vatPrep": "Vorbereitung der Mehrwertsteuererklärung",
+        "incomeTax": "Einkommensteuer / Self Assessment",
+        "corpTax": "Körperschaftsteuer (CT600)",
+        "mtdSubmissions": "Vierteljährliche MTD-Übermittlungen",
+        "deadlineReminders": "Fristenerinnerungen",
+        "guidance": "Klare Anleitung",
+        "emailSupport": "E-Mail-Support"
+      }
+    },
+    "faqHeading": "Fragen zu den Preisen",
+    "cta": {
+      "title": "Bereit, sicher einzureichen?",
+      "subtitle": "Erstellen Sie noch heute Ihr kostenloses Konto - keine Karte nötig, bis Sie einreichen.",
+      "button": "Jetzt kostenlos starten"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "So funktioniert's | TaxCorn",
+      "description": "Sehen Sie genau, wie TaxCorn funktioniert: Konto erstellen, sicher mit HMRC verbinden, Erklärung vorbereiten, prüfen und einreichen - in fünf einfachen Schritten."
+    },
+    "hero": {
+      "title": "So funktioniert TaxCorn",
+      "subtitle": "Fünf einfache Schritte von der Anmeldung bis zur Einreichung. Kein Fachjargon, kein Rätselraten."
+    },
+    "steps": {
+      "create": {
+        "title": "Kostenloses Konto erstellen",
+        "desc": "Melden Sie sich in unter einer Minute mit Ihrer E-Mail-Adresse an - keine Karte erforderlich. Erzählen Sie uns kurz von Ihrem Unternehmen, damit wir Ihr Dashboard passend gestalten können."
+      },
+      "connect": {
+        "title": "Mit HMRC verbinden",
+        "desc": "Verknüpfen Sie Ihr Government Gateway-Konto sicher über das eigene OAuth-Login von HMRC. Ihre Zugangsdaten gelangen niemals auf die Server von TaxCorn."
+      },
+      "prepare": {
+        "title": "Erklärung vorbereiten",
+        "desc": "Geben Sie Ihre Zahlen ein - mit Echtzeitprüfung und klarer Hilfe bei jedem Feld. Wir weisen Sie auf Auffälligkeiten hin, bevor Sie einreichen."
+      },
+      "review": {
+        "title": "Sicher prüfen",
+        "desc": "Sehen Sie eine vollständige Zusammenfassung dessen, was Sie einreichen möchten, im Vergleich mit den Anforderungen von HMRC - bevor irgendetwas gesendet wird."
+      },
+      "submit": {
+        "title": "In Minuten einreichen",
+        "desc": "Senden Sie direkt an die Making Tax Digital API von HMRC und erhalten Sie sofort Ihre Bestätigung und Referenznummer."
+      }
+    },
+    "security": {
+      "heading": "Auf Sicherheit wie bei Banken aufgebaut",
+      "subtitle": "Ihre HMRC-Verbindung und Ihre Finanzdaten sind bei jedem Schritt geschützt.",
+      "oauth": {
+        "title": "Immer OAuth 2.0",
+        "desc": "Sie melden sich bei HMRC auf der eigenen Website von HMRC an. TaxCorn erhält ausschließlich ein Berechtigungs-Token mit eingeschränktem Umfang, niemals Ihr Passwort."
+      },
+      "encryption": {
+        "title": "256-Bit-Verschlüsselung",
+        "desc": "Alle Daten während der Übertragung sind mit 256-Bit-SSL geschützt, und Ihre HMRC-Tokens werden im Ruhezustand mit AES-256 verschlüsselt."
+      },
+      "noSell": {
+        "title": "Wir verkaufen Ihre Daten nie",
+        "desc": "Ihre Finanzdaten gehören Ihnen. Wir sind vollständig DSGVO-konform und geben Ihre Daten niemals an Dritte weiter oder verkaufen sie."
+      }
+    },
+    "calendar": {
+      "heading": "MTD-Fristenkalender 2025/26",
+      "subtitle": "Vierteljährliche Fristen für das Einkommensteuer-MTD-Update im Steuerjahr 2025/26.",
+      "q1": "Q1: 6. Apr. – 5. Jul. 2025",
+      "q2": "Q2: 6. Jul. – 5. Okt. 2025",
+      "q3": "Q3: 6. Okt. 2025 – 5. Jan. 2026",
+      "q4": "Q4: 6. Jan. – 5. Apr. 2026"
+    },
+    "cta": {
+      "title": "Überzeugen Sie sich selbst",
+      "subtitle": "Erstellen Sie ein kostenloses Konto und verbinden Sie HMRC in unter zwei Minuten.",
+      "button": "Kostenlos loslegen"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Über uns | TaxCorn",
+      "description": "TaxCorn wurde entwickelt, um die UK-Steuererklärung für Einzelunternehmer, Vermieter und kleine Unternehmen einfach, ehrlich und stressfrei zu machen."
+    },
+    "hero": {
+      "title": "Steuererklärung, richtig gemacht",
+      "desc": "TaxCorn wurde auf einer einfachen Idee gegründet: Ihre Steuererklärung sollte sich nicht wie eine lästige Pflicht anfühlen, und dafür sollten Sie ganz sicher kein Buchhaltungsstudium brauchen. Wir haben das Tool gebaut, das wir uns immer gewünscht haben - klares Englisch, faire Preise und direkte Einreichung bei HMRC, alles an einem Ort."
+    },
+    "values": {
+      "heading": "Wofür wir stehen",
+      "plainEnglish": {
+        "title": "Immer klare Sprache",
+        "desc": "Kein Fachjargon, kein verwirrendes HMRC-Kauderwelsch. Wir erklären jedes Feld so, wie Sie es einem Freund erklären würden."
+      },
+      "honestPricing": {
+        "title": "Faire Preise",
+        "desc": "Ein fairer Preis, von Anfang an klar. Keine versteckten Kosten, keine Überraschungsgebühren, wenn Sie bereit sind einzureichen."
+      },
+      "realPeople": {
+        "title": "Für echte Menschen gemacht",
+        "desc": "Einzelunternehmer, Vermieter und kleine Unternehmer - keine Buchhalter. TaxCorn ist für Sie gemacht."
+      }
+    },
+    "story": {
+      "heading": "Unsere Geschichte",
+      "p1": "TaxCorn entstand, nachdem wir gesehen haben, wie zu viele Inhaber kleiner Unternehmen jedes Jahr Hunderte von Pfund für Steuersoftware ausgeben, die sie trotzdem im Unklaren darüber lässt, was sie eigentlich einreichen.",
+      "p2": "Wir haben uns vorgenommen, eine mit Making Tax Digital von HMRC kompatible Plattform zu entwickeln, die nur einen Bruchteil kostet, jede Zahl in klarer Sprache erklärt und Ihnen die volle Kontrolle über Ihre eigene HMRC-Verbindung gibt - mit sicherem OAuth, ohne jemals Ihr Government Gateway-Passwort weiterzugeben.",
+      "p3": "Heute hilft TaxCorn Einzelunternehmern, Vermietern und kleinen Kapitalgesellschaften in ganz Großbritannien dabei, Mehrwertsteuer-, Einkommensteuer- und Körperschaftsteuererklärungen sicher einzureichen - VIP-Behandlung, ohne den VIP-Preis."
+    },
+    "cta": {
+      "title": "Schließen Sie sich Tausenden an, die den smarteren Weg wählen",
+      "button": "Kostenlos loslegen"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Kontakt | TaxCorn",
+      "description": "Nehmen Sie Kontakt mit dem TaxCorn-Team auf - wir helfen Ihnen gerne bei Fragen zur Mehrwertsteuer-, Einkommensteuer- und Körperschaftsteuererklärung."
+    },
+    "hero": {
+      "title": "Kontaktieren Sie uns",
+      "subtitle": "Fragen zu Preisen, Einreichung oder Ihrem Konto? Wir helfen gerne weiter."
+    },
+    "items": {
+      "email": {
+        "title": "Schreiben Sie uns",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Live-Chat",
+        "desc": "Verfügbar in Ihrem Dashboard nach dem Login"
+      },
+      "response": {
+        "title": "Antwortzeit",
+        "desc": "Wir antworten innerhalb eines Werktags"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Vollständiger Name",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "E-Mail-Adresse",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Betreff",
+    "subjectPlaceholder": "Frage zur Mehrwertsteuererklärung",
+    "message": "Nachricht",
+    "messagePlaceholder": "Wie können wir Ihnen helfen?",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet ...",
+    "sendAnother": "Weitere Nachricht senden",
+    "successTitle": "Nachricht gesendet",
+    "successDesc": "Danke für Ihre Nachricht - wir melden uns innerhalb eines Werktags bei Ihnen.",
+    "toastSuccess": "Nachricht gesendet - wir melden uns innerhalb eines Werktags bei Ihnen.",
+    "validation": {
+      "name": "Bitte geben Sie Ihren vollständigen Namen ein",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+      "subject": "Bitte geben Sie einen Betreff ein",
+      "message": "Bitte geben Sie eine Nachricht mit mindestens 10 Zeichen ein"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "Verständliche Ratgeber zu Mehrwertsteuer, Einkommensteuer, Körperschaftsteuer und Making Tax Digital vom TaxCorn-Team."
+    },
+    "hero": {
+      "title": "Der TaxCorn-Blog",
+      "subtitle": "Verständliche Ratgeber zu Mehrwertsteuer, Einkommensteuer, Körperschaftsteuer und Making Tax Digital."
+    },
+    "readMore": "Weiterlesen",
+    "newsletter": {
+      "heading": "Verpassen Sie keine Frist und keinen Ratgeber mehr",
+      "subtitle": "Erhalten Sie verständliche Steuertipps und Fristenerinnerungen in Ihrem Postfach, etwa einmal im Monat."
+    },
+    "post": {
+      "notFoundTitle": "Artikel nicht gefunden | TaxCorn",
+      "backToBlog": "Zurück zum Blog",
+      "relatedHeading": "Ähnliche Artikel"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "sie@beispiel.de",
+    "ariaLabel": "E-Mail-Adresse",
+    "subscribe": "Abonnieren",
+    "toastSuccess": "Sie sind angemeldet! Halten Sie Ausschau nach Steuertipps in Ihrem Postfach."
+  },
+  "login": {
+    "meta": {
+      "title": "Anmelden | TaxCorn"
+    },
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "z. B. sarah@example.co.uk",
+    "passwordLabel": "Passwort",
+    "passwordPlaceholder": "Geben Sie Ihr Passwort ein",
+    "forgotPassword": "Passwort vergessen?",
+    "rememberMe": "Angemeldet bleiben",
+    "loggingIn": "Anmeldung läuft ...",
+    "logIn": "Anmelden",
+    "or": "oder",
+    "continueGoogle": "Weiter mit Google",
+    "googleComingSoon": "Die Google-Anmeldung folgt in Kürze.",
+    "noAccount": "Noch kein Konto?",
+    "getStartedFree": "Kostenlos loslegen",
+    "sslEncrypted": "SSL-verschlüsselt",
+    "gdprCompliant": "DSGVO-konform",
+    "sideBadge": "Das Vertrauen von UK-Unternehmen",
+    "sideTitle": "Ihre UK-Steuererklärung in Minuten",
+    "sideSubtitle": "Mehrwertsteuer, Einkommensteuer und Körperschaftsteuer, direkt bei HMRC eingereicht - klares Englisch, kein Fachjargon, keine Überraschungen.",
+    "toastWelcome": "Willkommen zurück! Sie werden zu Ihrem Dashboard weitergeleitet ...",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "validation": {
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+      "password": "Bitte geben Sie Ihr Passwort ein",
+      "invalidCredentials": "Falsche E-Mail-Adresse oder falsches Passwort."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Kostenloses Konto erstellen | TaxCorn",
+      "description": "Melden Sie sich in Minuten bei TaxCorn an - keine Karte erforderlich. Verbinden Sie HMRC und starten Sie noch heute mit der Mehrwertsteuer-, Einkommensteuer- oder Körperschaftsteuererklärung."
+    },
+    "stepLabels": {
+      "account": "Ihr Konto",
+      "business": "Ihr Unternehmen",
+      "services": "Ihre Services"
+    },
+    "success": {
+      "title": "Willkommen bei TaxCorn!",
+      "subtitle": "Ihr kostenloses Konto wurde erstellt. Sie werden zur Anmeldung weitergeleitet ..."
+    },
+    "toastSuccess": "Konto erstellt! Sie werden zur Anmeldung weitergeleitet ...",
+    "step1": {
+      "fullName": "Vollständiger Name",
+      "fullNamePlaceholder": "z. B. Sarah Mitchell",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "z. B. sarah@example.co.uk",
+      "password": "Passwort",
+      "passwordPlaceholder": "Passwort erstellen",
+      "confirmPassword": "Passwort bestätigen",
+      "confirmPasswordPlaceholder": "Passwort erneut eingeben",
+      "agreeTerms": "Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu",
+      "continue": "Weiter",
+      "or": "oder",
+      "signUpGoogle": "Mit Google registrieren",
+      "googleComingSoon": "Die Google-Registrierung folgt in Kürze.",
+      "strength": {
+        "tooWeak": "Zu schwach",
+        "weak": "Schwach",
+        "fair": "Ausreichend",
+        "good": "Gut",
+        "strong": "Stark"
+      },
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "validation": {
+        "fullName": "Bitte geben Sie Ihren vollständigen Namen ein",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "password": "Das Passwort muss mindestens 8 Zeichen lang sein",
+        "confirmPassword": "Die Passwörter stimmen nicht überein",
+        "agreeTerms": "Sie müssen den Nutzungsbedingungen und der Datenschutzerklärung zustimmen"
+      }
+    },
+    "step2": {
+      "businessName": "Firmenname / Handelsname",
+      "businessNamePlaceholder": "z. B. Osei Plumbing & Heating",
+      "businessType": "Unternehmensform",
+      "businessTypePlaceholder": "Unternehmensform auswählen",
+      "businessTypes": {
+        "soleTrader": "Einzelunternehmer",
+        "limitedCompany": "Kapitalgesellschaft",
+        "landlord": "Vermieter",
+        "partnership": "Personengesellschaft"
+      },
+      "utr": "UTR-Nummer (optional)",
+      "utrPlaceholder": "z. B. 1234567890",
+      "vatNumber": "Umsatzsteuer-Identifikationsnummer (optional)",
+      "vatNumberPlaceholder": "z. B. GB123456789",
+      "companyNumber": "Handelsregisternummer",
+      "companyNumberPlaceholder": "z. B. 12345678",
+      "back": "Zurück",
+      "continue": "Weiter",
+      "validation": {
+        "businessName": "Bitte geben Sie Ihren Firmen- oder Handelsnamen ein",
+        "businessType": "Bitte wählen Sie eine Unternehmensform aus"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Welche Steuern müssen Sie einreichen?",
+      "services": {
+        "vat": "Mehrwertsteuererklärung",
+        "incomeTax": "Einkommensteuer / Self Assessment",
+        "corpTax": "Körperschaftsteuer (CT600)"
+      },
+      "bundlePrice": "Bundle-Preis",
+      "estimatedTotal": "Geschätzte Gesamtsumme",
+      "bundleSavings": "Sie sparen 9,99 £/Jahr mit dem Mehrwertsteuer- + Einkommensteuer-Bundle",
+      "noCardNote": "Keine Karte erforderlich - starten Sie kostenlos und zahlen Sie erst bei der Einreichung.",
+      "back": "Zurück",
+      "createAccount": "Kostenloses Konto erstellen",
+      "validation": {
+        "services": "Bitte wählen Sie mindestens einen Service aus"
+      }
+    },
+    "alreadyHaveAccount": "Sie haben bereits ein Konto?",
+    "logIn": "Anmelden"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Passwort vergessen | TaxCorn"
+    },
+    "title": "Passwort vergessen?",
+    "subtitle": "Geben Sie Ihre E-Mail-Adresse ein, und wir senden Ihnen einen Link zum Zurücksetzen.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "z. B. sarah@example.co.uk",
+    "sendResetLink": "Link zum Zurücksetzen senden",
+    "sending": "Wird gesendet ...",
+    "backToLogin": "Zurück zur Anmeldung",
+    "sentTitle": "Prüfen Sie Ihr Postfach",
+    "sentDesc": "Wir haben einen Link zum Zurücksetzen des Passworts an {email} gesendet. Der Link läuft in 60 Minuten ab.",
+    "validation": {
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Passwort zurücksetzen | TaxCorn"
+    },
+    "title": "Neues Passwort festlegen",
+    "subtitle": "Wählen Sie ein sicheres Passwort mit mindestens 8 Zeichen.",
+    "newPassword": "Neues Passwort",
+    "newPasswordPlaceholder": "Neues Passwort eingeben",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Passwort erneut eingeben",
+    "resetPassword": "Passwort zurücksetzen",
+    "resetting": "Wird zurückgesetzt ...",
+    "toastSuccess": "Ihr Passwort wurde zurückgesetzt.",
+    "doneTitle": "Passwort zurückgesetzt",
+    "doneDesc": "Sie werden zur Anmeldung weitergeleitet ...",
+    "backToLogin": "Zurück zur Anmeldung",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "validation": {
+      "password": "Das Passwort muss mindestens 8 Zeichen lang sein",
+      "confirmPassword": "Bitte bestätigen Sie Ihr Passwort",
+      "passwordsMismatch": "Die Passwörter stimmen nicht überein"
+    }
+  },
+  "notFound": {
+    "title": "Diese Seite scheint eine falsche Abzweigung genommen zu haben",
+    "subtitle": "Lassen Sie uns Sie zurück auf Kurs bringen.",
+    "goHome": "Zur Startseite",
+    "goDashboard": "Zum Dashboard"
+  },
+  "error": {
+    "title": "Bei uns ist etwas schiefgelaufen",
+    "subtitle": "Unser Team wurde benachrichtigt. Bitte versuchen Sie es erneut oder kontaktieren Sie <email>support@taxcorn.co.uk</email>.",
+    "tryAgain": "Erneut versuchen",
+    "goHome": "Zur Startseite"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+    "dueToday": "Heute fällig",
+    "remaining": "{count, plural, one {# Tag verbleibend} other {# Tage verbleibend}}",
+    "dueLabel": "fällig am {date}",
+    "startReturn": "Erklärung starten"
+  }
+}

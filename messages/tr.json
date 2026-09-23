@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Başlayın",
+    "getStartedFree": "Ücretsiz Başlayın",
+    "login": "Giriş Yap",
+    "logIn": "Giriş Yap",
+    "signIn": "Oturum Aç",
+    "slogan": "İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",
+    "startFreeToday": "Bugün Ücretsiz Başlayın",
+    "dashboard": "Panel"
+  },
+  "nav": {
+    "howItWorks": "Nasıl Çalışır",
+    "pricing": "Fiyatlandırma",
+    "resources": "Kaynaklar",
+    "about": "Hakkımızda",
+    "contact": "İletişim"
+  },
+  "footer": {
+    "tagline": "İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",
+    "description": "İngiltere genelindeki bireysel işletme sahipleri, kiraya verenler ve küçük işletmeler için sade dilde, premium vergi beyan hizmeti.",
+    "columns": {
+      "product": {
+        "title": "Ürün",
+        "features": "Özellikler",
+        "pricing": "Fiyatlandırma",
+        "howItWorks": "Nasıl Çalışır",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Destek",
+        "helpCentre": "Yardım Merkezi",
+        "contact": "İletişim",
+        "systemStatus": "Sistem Durumu"
+      },
+      "legal": {
+        "title": "Yasal",
+        "privacyPolicy": "Gizlilik Politikası",
+        "termsOfService": "Kullanım Koşulları",
+        "cookiePolicy": "Çerez Politikası"
+      },
+      "company": {
+        "title": "Şirket",
+        "about": "Hakkımızda",
+        "security": "Güvenlik"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. Tüm hakları saklıdır.",
+    "trust": {
+      "mtd": "Making Tax Digitale hazır",
+      "ssl": "256-bit SSL",
+      "gdpr": "GDPR Uyumlu"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",
+      "description": "KDV (VAT), Gelir Vergisi ve Kurumlar Vergisini doğrudan HMRC'ye beyan etmenin daha akıllı ve basit yolu. Yıllık £19.99'dan başlayan fiyatlarla, HMRC MTD uyumlu, başlamak için kredi kartı gerekmez."
+    },
+    "hero": {
+      "title": "İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",
+      "subtitle": "KDV (VAT), Gelir Vergisi ve Kurumlar Vergisini doğrudan HMRC'ye beyan etmenin daha akıllı ve basit yolu - sade dilde, karmaşık terimler ve sürprizler olmadan.",
+      "ctaPrimary": "Ücretsiz Başlayın",
+      "ctaSecondary": "Nasıl Çalıştığını Görün"
+    },
+    "trust": {
+      "mtd": "Making Tax Digitale hazır",
+      "encryption": "256-bit Şifreleme",
+      "noCard": "Kart Gerekmez",
+      "gdpr": "GDPR Uyumlu"
+    },
+    "services": {
+      "heading": "Uyumluluğu sağlamak için ihtiyacınız olan her şey",
+      "subheading": "Üç hizmet, tek basit platform. Ücretsiz hazırlayın, yalnızca beyan ettiğinizde ödeyin.",
+      "vat": {
+        "title": "KDV (VAT) Beyannameleri",
+        "desc": "Üç aylık KDV beyannamenizi, her kutuda sade dilde rehberlikle doğrudan HMRC'ye gönderin.",
+        "price": "yıllık £19.99'dan başlar"
+      },
+      "incomeTax": {
+        "title": "Gelir Vergisi",
+        "desc": "Bireysel işletme sahipleri ve kiraya verenler için Self Assessment ve MTD üç aylık güncellemeleri, basitleştirilmiş.",
+        "price": "yıllık £19.99'dan başlar"
+      },
+      "corpTax": {
+        "title": "Kurumlar Vergisi",
+        "desc": "CT600 beyannamenizi güvenle verin - hesaplarınızı yükleyin, gerisini biz halledelim.",
+        "price": "beyan başına £49.99"
+      }
+    },
+    "pricingPreview": {
+      "badge": "Yıllık £19.99'dan başlar",
+      "title": "Premium vergi beyanı, dürüst fiyatlandırma",
+      "subtitle": "Gizli ücret yok. Hazırlık için kart gerekmez. HMRC'ye herhangi bir şey göndermeden önce tam olarak ne ödeyeceğinizi görün.",
+      "cta": "Tüm Fiyatları Görüntüle"
+    },
+    "howItWorks": {
+      "heading": "Üç adım. Hepsi bu kadar.",
+      "connect": {
+        "title": "HMRC'ye Bağlanın",
+        "desc": "Government Gateway hesabınızı bir dakikadan kısa sürede güvenle bağlayın."
+      },
+      "prepare": {
+        "title": "Beyannamenizi Hazırlayın",
+        "desc": "Rakamlarınızı, her adımda gerçek zamanlı kontroller ve sade dilde yardımla girin."
+      },
+      "submit": {
+        "title": "Dakikalar İçinde Gönderin",
+        "desc": "Doğrudan HMRC'ye gönderin ve referans numaranızı anında alın."
+      }
+    },
+    "testimonials": {
+      "heading": "İngiltere işletmelerinin güvendiği platform",
+      "sarah": {
+        "role": "Bireysel İşletme Sahibi, Bristol",
+        "quote": "KDV beyannamelerinden eskiden çekinirdim. TaxCorn ile on dakikadan kısa sürede beyanımı gönderdim ve doldurduğum her kutuyu gerçekten anladım."
+      },
+      "james": {
+        "role": "Kiraya Veren, Manchester",
+        "quote": "Sonunda sade dilde konuşan bir vergi aracı. Yalnızca son tarih hatırlatmaları bile beni iki kez cezadan kurtardı."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "HMRC'ye bağlanmak gerçekten güvenli hissettirdi ve tüm ekip artık Kurumlar Vergisi beyanının ne kadar hızlı olduğuna bayılıyor."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Bir sonraki MTD son tarihinizi kaçırmayın",
+      "periodTitle": "Gelir Vergisi Üç Aylık Güncelleme - 2025/26, 1. Çeyrek"
+    },
+    "faqHeading": "Sıkça sorulan sorular",
+    "cta": {
+      "title": "Vergileriniz için VIP muamele görün",
+      "subtitle": "Bugün ücretsiz başlayın - kart gerekmez, beyannamenizi dakikalar içinde hazırlayın.",
+      "button": "Bugün Ücretsiz Başlayın"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Making Tax Digital (MTD) nedir?",
+        "a": "MTD, HMRC'nin KDV mükellefi işletmelerin ve Nisan 2026'dan itibaren birçok bireysel işletme sahibi ile kiraya verenin, TaxCorn gibi onaylı yazılımları kullanarak dijital kayıt tutmasını ve vergi beyannamesi göndermesini zorunlu kılan girişimidir."
+      },
+      "recognition": {
+        "q": "TaxCorn HMRC tarafından resmi olarak tanınıyor mu?",
+        "a": "Evet. TaxCorn, HMRC'nin Making Tax Digital API'sine uygun olarak geliştirilmiştir ve MTD uyumlu yazılımlar için gereken tüm dolandırıcılık önleme ve güvenlik standartlarına uyar."
+      },
+      "card": {
+        "q": "Kayıt olmak için kredi kartına ihtiyacım var mı?",
+        "a": "Hayır. Ücretsiz bir hesap oluşturabilir, HMRC Government Gateway hesabınızı bağlayabilir ve herhangi bir kart bilgisi girmeden beyannamenizi hazırlayabilirsiniz. Yalnızca göndermeye hazır olduğunuzda ödeme yaparsınız."
+      },
+      "cost": {
+        "q": "TaxCorn'ın maliyeti nedir?",
+        "a": "Yalnızca KDV veya Gelir Vergisi yıllık £19.99'dan başlar, KDV + Gelir Vergisi paketi yıllık £29.99'dur ve Kurumlar Vergisi (CT600) abonelik gerektirmeden beyan başına £49.99'dur."
+      },
+      "dataSafety": {
+        "q": "Verilerim TaxCorn'ta güvende mi?",
+        "a": "Evet. Aktarım sırasındaki tüm veriler için 256-bit SSL şifreleme, saklanan HMRC token'ları için AES-256 şifreleme kullanıyoruz ve verilerinizi asla satmıyoruz. Tamamen GDPR uyumluyuz."
+      },
+      "gatewayPassword": {
+        "q": "TaxCorn Government Gateway şifremi görüyor mu?",
+        "a": "Asla. HMRC girişiniz, güvenli OAuth 2.0 aracılığıyla doğrudan HMRC'nin kendi sitesinde gerçekleşir. TaxCorn yalnızca bir izin token'ı alır, şifrenizi asla."
+      },
+      "mobile": {
+        "q": "TaxCorn'ı telefonumda kullanabilir miyim?",
+        "a": "Evet. TaxCorn tamamen mobil uyumludur, böylece telefonunuzdan, tabletinizden veya masaüstünüzden aynı mükemmel deneyimle beyannamenizi hazırlayıp gönderebilirsiniz."
+      },
+      "deadlineMiss": {
+        "q": "Bir son tarihi kaçırırsam ne olur?",
+        "a": "TaxCorn, her son tarihten 30, 7 ve 1 gün önce e-posta hatırlatmaları gönderir, böylece asla hazırlıksız yakalanmazsınız. Bir son tarihi kaçırırsanız, cezayı en aza indirmek için en kısa sürede beyan etmenize yardımcı oluruz."
+      },
+      "disconnect": {
+        "q": "HMRC hesabımın bağlantısını istediğim zaman kesebilir miyim?",
+        "a": "Evet, kontrol panelinizden istediğiniz zaman bağlantıyı iptal edebilirsiniz. Bunu yapmak beyan geçmişinizi veya hesabınızı etkilemez."
+      },
+      "moneyBack": {
+        "q": "Para iade garantisi sunuyor musunuz?",
+        "a": "Evet - her ücretli plan, soru sorulmadan 30 günlük para iade garantisiyle birlikte gelir."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Fiyatlandırma | TaxCorn",
+      "description": "KDV (VAT), Gelir Vergisi ve Kurumlar Vergisi beyanı için dürüst, şeffaf fiyatlandırma. Yıllık £19.99'dan başlar, başlamak için kart gerekmez, 30 günlük para iade garantisi."
+    },
+    "hero": {
+      "title": "Dürüst, şeffaf fiyatlandırma",
+      "subtitle": "Gizli ücret yok. Sürpriz yok. Beyannamenizi ücretsiz hazırlayın - yalnızca HMRC'ye göndermeye hazır olduğunuzda ödeme yapın."
+    },
+    "guarantee": "Soru sorulmadan 30 günlük para iade garantisi",
+    "plans": {
+      "vat": {
+        "name": "Yalnızca KDV",
+        "desc": "Üç aylık MTD beyannamesi veren KDV mükellefi işletmeler için.",
+        "features": [
+          "Sınırsız KDV beyannamesi hazırlama",
+          "HMRC'ye üç aylık MTD gönderimleri",
+          "Son tarih hatırlatmaları",
+          "Sade dilde kutu rehberliği",
+          "E-posta desteği"
+        ],
+        "cta": "Başlayın"
+      },
+      "incomeTax": {
+        "name": "Yalnızca Gelir Vergisi",
+        "desc": "Self Assessment / MTD beyan eden bireysel işletme sahipleri ve kiraya verenler için.",
+        "features": [
+          "Self Assessment hazırlığı",
+          "MTD üç aylık güncellemeleri",
+          "Son tarih hatırlatmaları",
+          "Sade dilde rehberlik",
+          "E-posta desteği"
+        ],
+        "cta": "Başlayın"
+      },
+      "bundle": {
+        "name": "Paket",
+        "desc": "KDV + Gelir Vergisi bir arada, tek basit yıllık ücretle.",
+        "features": [
+          "Yalnızca KDV planındaki her şey",
+          "Yalnızca Gelir Vergisi planındaki her şey",
+          "Öncelikli e-posta desteği",
+          "Ayrı ayrı almaya kıyasla yılda £9.99 tasarruf"
+        ],
+        "cta": "Başlayın",
+        "badge": "En İyi Değer"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Limited şirketler için Kurumlar Vergisi beyanı. Abonelik yok.",
+        "features": [
+          "CT600 hazırlığı ve gönderimi",
+          "Hesaplarınızı yükleyin, gerisini biz halledelim",
+          "Beyan başına tek seferlik ücret",
+          "E-posta desteği"
+        ],
+        "cta": "Başlayın"
+      }
+    },
+    "comparison": {
+      "heading": "Planları karşılaştırın",
+      "featureCol": "Özellik",
+      "priority": "Öncelikli",
+      "rows": {
+        "vatPrep": "KDV beyannamesi hazırlama",
+        "incomeTax": "Gelir Vergisi / Self Assessment",
+        "corpTax": "Kurumlar Vergisi (CT600)",
+        "mtdSubmissions": "MTD üç aylık gönderimleri",
+        "deadlineReminders": "Son tarih hatırlatmaları",
+        "guidance": "Sade dilde rehberlik",
+        "emailSupport": "E-posta desteği"
+      }
+    },
+    "faqHeading": "Fiyatlandırma soruları",
+    "cta": {
+      "title": "Güvenle beyan etmeye hazır mısınız?",
+      "subtitle": "Bugün ücretsiz hesabınızı oluşturun - beyan edene kadar kart gerekmez.",
+      "button": "Bugün Ücretsiz Başlayın"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "Nasıl Çalışır | TaxCorn",
+      "description": "TaxCorn'ın tam olarak nasıl çalıştığını görün: hesap oluşturun, HMRC'ye güvenle bağlanın, beyannamenizi hazırlayın, gözden geçirin ve beş basit adımda gönderin."
+    },
+    "hero": {
+      "title": "TaxCorn nasıl çalışır",
+      "subtitle": "Kayıttan gönderime beş basit adım. Karmaşık terim yok, tahmin yürütmek yok."
+    },
+    "steps": {
+      "create": {
+        "title": "Ücretsiz hesabınızı oluşturun",
+        "desc": "E-postanızla bir dakikadan kısa sürede kaydolun - kart gerekmez. Kontrol panelinizi kişiselleştirebilmemiz için işletmeniz hakkında bize biraz bilgi verin."
+      },
+      "connect": {
+        "title": "HMRC'ye bağlanın",
+        "desc": "Government Gateway hesabınızı, HMRC'nin kendi OAuth girişini kullanarak güvenle bağlayın. Kimlik bilgileriniz asla TaxCorn sunucularına dokunmaz."
+      },
+      "prepare": {
+        "title": "Beyannamenizi hazırlayın",
+        "desc": "Rakamlarınızı, her kutuda gerçek zamanlı doğrulama ve sade dilde yardımla girin. Göndermeden önce şüpheli görünen her şeyi işaretleriz."
+      },
+      "review": {
+        "title": "Güvenle gözden geçirin",
+        "desc": "Herhangi bir şey gönderilmeden önce, beyan etmek üzere olduğunuz şeyin HMRC gereksinimleriyle yan yana tam bir özetini görün."
+      },
+      "submit": {
+        "title": "Dakikalar içinde gönderin",
+        "desc": "Doğrudan HMRC'nin Making Tax Digital API'sine gönderin ve onay ile referans numaranızı anında alın."
+      }
+    },
+    "security": {
+      "heading": "Banka düzeyinde güvenlik üzerine inşa edildi",
+      "subtitle": "HMRC bağlantınız ve finansal verileriniz her adımda korunur.",
+      "oauth": {
+        "title": "Her zaman OAuth 2.0",
+        "desc": "HMRC'ye HMRC'nin kendi sitesinden giriş yaparsınız. TaxCorn yalnızca sınırlı kapsamlı bir izin token'ı alır, şifrenizi asla."
+      },
+      "encryption": {
+        "title": "256-bit şifreleme",
+        "desc": "Aktarım sırasındaki tüm veriler 256-bit SSL ile korunur ve HMRC token'larınız AES-256 ile depolamada şifrelenir."
+      },
+      "noSell": {
+        "title": "Verilerinizi asla satmayız",
+        "desc": "Finansal bilgileriniz size aittir. Tamamen GDPR uyumluyuz ve verilerinizi asla üçüncü taraflarla paylaşmaz veya satmayız."
+      }
+    },
+    "calendar": {
+      "heading": "2025/26 MTD son tarih takvimi",
+      "subtitle": "2025/26 vergi yılı için üç aylık Gelir Vergisi MTD güncelleme son tarihleri.",
+      "q1": "1. Çeyrek: 6 Nis – 5 Tem 2025",
+      "q2": "2. Çeyrek: 6 Tem – 5 Eki 2025",
+      "q3": "3. Çeyrek: 6 Eki 2025 – 5 Oca 2026",
+      "q4": "4. Çeyrek: 6 Oca – 5 Nis 2026"
+    },
+    "cta": {
+      "title": "Kendiniz görün",
+      "subtitle": "Ücretsiz bir hesap oluşturun ve HMRC'ye iki dakikadan kısa sürede bağlanın.",
+      "button": "Ücretsiz Başlayın"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Hakkımızda | TaxCorn",
+      "description": "TaxCorn, İngiltere genelindeki bireysel işletme sahipleri, kiraya verenler ve küçük işletmeler için vergi beyanını basit, dürüst ve stressiz hale getirmek için kuruldu."
+    },
+    "hero": {
+      "title": "Vergi beyanı, doğru şekilde",
+      "desc": "TaxCorn basit bir fikirle kuruldu: vergi beyannamenizi vermek bir angarya gibi hissettirmemeli ve kesinlikle muhasebe diploması gerektirmemeli. Var olmasını dilediğimiz aracı inşa ettik - sade dil, dürüst fiyatlandırma ve tek bir yerde doğrudan HMRC beyanı."
+    },
+    "values": {
+      "heading": "Neyi savunuyoruz",
+      "plainEnglish": {
+        "title": "Her zaman sade dil",
+        "desc": "Karmaşık terim yok, kafa karıştırıcı HMRC jargonu yok. Her kutuyu bir arkadaşınızla konuşur gibi açıklıyoruz."
+      },
+      "honestPricing": {
+        "title": "Dürüst fiyatlandırma",
+        "desc": "Önceden gösterilen tek bir adil fiyat. Beyan etmeye hazır olduğunuzda gizli ücret veya sürpriz masraf yok."
+      },
+      "realPeople": {
+        "title": "Gerçek insanlar için tasarlandı",
+        "desc": "Bireysel işletme sahipleri, kiraya verenler ve küçük işletme sahipleri - muhasebeciler değil. TaxCorn sizin için yapıldı."
+      }
+    },
+    "story": {
+      "heading": "Hikayemiz",
+      "p1": "TaxCorn, çok sayıda küçük işletme sahibinin, aslında ne beyan ettikleri konusunda kafalarını hâlâ karıştıran vergi yazılımı için yılda yüzlerce pound ödediğini gördükten sonra kuruldu.",
+      "p2": "Fiyatının çok küçük bir kısmına mal olan, her rakamı sade dilde açıklayan ve sizi HMRC bağlantınızın kontrolünde tutan - güvenli OAuth kullanarak, Government Gateway şifrenizi asla paylaşmadan - HMRC Making Tax Digital uyumlu bir platform inşa etmeye giriştik.",
+      "p3": "Bugün TaxCorn, İngiltere genelindeki bireysel işletme sahiplerinin, kiraya verenlerin ve küçük limited şirketlerin KDV, Gelir Vergisi ve Kurumlar Vergisini güvenle beyan etmesine yardımcı oluyor - VIP fiyat etiketi olmadan VIP muamele."
+    },
+    "cta": {
+      "title": "Daha akıllı şekilde beyan eden binlerce kişiye katılın",
+      "button": "Ücretsiz Başlayın"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Bize Ulaşın | TaxCorn",
+      "description": "TaxCorn ekibiyle iletişime geçin - KDV, Gelir Vergisi ve Kurumlar Vergisi beyanıyla ilgili sorularınızda size yardımcı olmak için buradayız."
+    },
+    "hero": {
+      "title": "Bize ulaşın",
+      "subtitle": "Fiyatlandırma, beyan veya hesabınızla ilgili sorularınız mı var? Yardımcı olmaktan memnuniyet duyarız."
+    },
+    "items": {
+      "email": {
+        "title": "Bize e-posta gönderin",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Canlı sohbet",
+        "desc": "Giriş yaptıktan sonra kontrol panelinizde kullanılabilir"
+      },
+      "response": {
+        "title": "Yanıt süresi",
+        "desc": "Bir iş günü içinde yanıt veriyoruz"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Ad soyad",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "E-posta adresi",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Konu",
+    "subjectPlaceholder": "KDV beyanı hakkında soru",
+    "message": "Mesaj",
+    "messagePlaceholder": "Size nasıl yardımcı olabileceğimizi anlatın...",
+    "send": "Mesaj Gönder",
+    "sending": "Gönderiliyor...",
+    "sendAnother": "Başka bir mesaj gönder",
+    "successTitle": "Mesaj gönderildi",
+    "successDesc": "Bize ulaştığınız için teşekkürler - bir iş günü içinde size geri döneceğiz.",
+    "toastSuccess": "Mesaj gönderildi - bir iş günü içinde size geri döneceğiz.",
+    "validation": {
+      "name": "Lütfen ad soyadınızı girin",
+      "email": "Lütfen geçerli bir e-posta adresi girin",
+      "subject": "Lütfen bir konu girin",
+      "message": "Lütfen en az 10 karakterlik bir mesaj girin"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "TaxCorn ekibinden KDV, Gelir Vergisi, Kurumlar Vergisi ve Making Tax Digital hakkında sade dilde rehberler."
+    },
+    "hero": {
+      "title": "TaxCorn Blogu",
+      "subtitle": "KDV, Gelir Vergisi, Kurumlar Vergisi ve Making Tax Digital hakkında sade dilde rehberler."
+    },
+    "readMore": "Devamını oku",
+    "newsletter": {
+      "heading": "Hiçbir son tarihi veya rehberi kaçırmayın",
+      "subtitle": "Ayda yaklaşık bir kez, sade dilde vergi ipuçlarını ve son tarih hatırlatmalarını gelen kutunuza alın."
+    },
+    "post": {
+      "notFoundTitle": "Makale Bulunamadı | TaxCorn",
+      "backToBlog": "Bloga dön",
+      "relatedHeading": "İlgili makaleler"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "you@example.com",
+    "ariaLabel": "E-posta adresi",
+    "subscribe": "Abone Ol",
+    "toastSuccess": "Abone oldunuz! Gelen kutunuzda vergi ipuçlarını takip edin."
+  },
+  "login": {
+    "meta": {
+      "title": "Giriş Yap | TaxCorn"
+    },
+    "emailLabel": "E-posta adresi",
+    "emailPlaceholder": "örn. sarah@example.co.uk",
+    "passwordLabel": "Şifre",
+    "passwordPlaceholder": "Şifrenizi girin",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "rememberMe": "Beni hatırla",
+    "loggingIn": "Giriş yapılıyor...",
+    "logIn": "Giriş Yap",
+    "or": "veya",
+    "continueGoogle": "Google ile devam et",
+    "googleComingSoon": "Google ile giriş çok yakında geliyor.",
+    "noAccount": "Hesabınız yok mu?",
+    "getStartedFree": "Ücretsiz başlayın",
+    "sslEncrypted": "SSL Şifreli",
+    "gdprCompliant": "GDPR Uyumlu",
+    "sideBadge": "İngiltere işletmelerinin güvendiği platform",
+    "sideTitle": "İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",
+    "sideSubtitle": "KDV, Gelir Vergisi ve Kurumlar Vergisi, doğrudan HMRC'ye beyan edilir - sade dilde, karmaşık terim ve sürpriz olmadan.",
+    "toastWelcome": "Tekrar hoş geldiniz! Kontrol panelinize yönlendiriliyorsunuz...",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "validation": {
+      "email": "Lütfen geçerli bir e-posta adresi girin",
+      "password": "Lütfen şifrenizi girin",
+      "invalidCredentials": "Yanlis e-posta veya sifre."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Ücretsiz Hesabınızı Oluşturun | TaxCorn",
+      "description": "TaxCorn'a dakikalar içinde kaydolun - kart gerekmez. HMRC'ye bağlanın ve bugün KDV, Gelir Vergisi veya Kurumlar Vergisi beyan etmeye başlayın."
+    },
+    "stepLabels": {
+      "account": "Hesabınız",
+      "business": "İşletmeniz",
+      "services": "Hizmetleriniz"
+    },
+    "success": {
+      "title": "TaxCorn'a hoş geldiniz!",
+      "subtitle": "Ücretsiz hesabınız oluşturuldu. Giriş yapmaya yönlendiriliyorsunuz..."
+    },
+    "toastSuccess": "Hesap oluşturuldu! Girişe yönlendiriliyorsunuz...",
+    "step1": {
+      "fullName": "Ad soyad",
+      "fullNamePlaceholder": "örn. Sarah Mitchell",
+      "email": "E-posta adresi",
+      "emailPlaceholder": "örn. sarah@example.co.uk",
+      "password": "Şifre",
+      "passwordPlaceholder": "Bir şifre oluşturun",
+      "confirmPassword": "Şifreyi onayla",
+      "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
+      "agreeTerms": "<terms>Kullanım Koşulları</terms> ve <privacy>Gizlilik Politikası</privacy>'nı kabul ediyorum",
+      "continue": "Devam",
+      "or": "veya",
+      "signUpGoogle": "Google ile kaydolun",
+      "googleComingSoon": "Google ile kayıt çok yakında geliyor.",
+      "strength": {
+        "tooWeak": "Çok zayıf",
+        "weak": "Zayıf",
+        "fair": "Orta",
+        "good": "İyi",
+        "strong": "Güçlü"
+      },
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "validation": {
+        "fullName": "Lütfen ad soyadınızı girin",
+        "email": "Lütfen geçerli bir e-posta adresi girin",
+        "password": "Şifre en az 8 karakter olmalıdır",
+        "confirmPassword": "Şifreler eşleşmiyor",
+        "agreeTerms": "Kullanım Koşulları ve Gizlilik Politikasını kabul etmelisiniz"
+      }
+    },
+    "step2": {
+      "businessName": "İşletme / ticari unvan",
+      "businessNamePlaceholder": "örn. Osei Plumbing & Heating",
+      "businessType": "İşletme türü",
+      "businessTypePlaceholder": "İşletme türünü seçin",
+      "businessTypes": {
+        "soleTrader": "Bireysel İşletme Sahibi",
+        "limitedCompany": "Limited Şirket",
+        "landlord": "Kiraya Veren",
+        "partnership": "Ortaklık"
+      },
+      "utr": "UTR numarası (isteğe bağlı)",
+      "utrPlaceholder": "örn. 1234567890",
+      "vatNumber": "KDV kayıt numarası (isteğe bağlı)",
+      "vatNumberPlaceholder": "örn. GB123456789",
+      "companyNumber": "Şirket kayıt numarası",
+      "companyNumberPlaceholder": "örn. 12345678",
+      "back": "Geri",
+      "continue": "Devam",
+      "validation": {
+        "businessName": "Lütfen işletme veya ticari unvanınızı girin",
+        "businessType": "Lütfen bir işletme türü seçin"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Hangi vergileri beyan etmeniz gerekiyor?",
+      "services": {
+        "vat": "KDV Beyannameleri",
+        "incomeTax": "Gelir Vergisi / Self Assessment",
+        "corpTax": "Kurumlar Vergisi (CT600)"
+      },
+      "bundlePrice": "Paket fiyatı",
+      "estimatedTotal": "Tahmini toplam",
+      "bundleSavings": "KDV + Gelir Vergisi paketiyle yılda £9.99 tasarruf ediyorsunuz",
+      "noCardNote": "Kart gerekmez - ücretsiz başlayın ve yalnızca beyan ettiğinizde ödeyin.",
+      "back": "Geri",
+      "createAccount": "Ücretsiz Hesap Oluştur",
+      "validation": {
+        "services": "Lütfen en az bir hizmet seçin"
+      }
+    },
+    "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+    "logIn": "Giriş yap"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Şifremi Unuttum | TaxCorn"
+    },
+    "title": "Şifrenizi mi unuttunuz?",
+    "subtitle": "E-posta adresinizi girin, size sıfırlamak için bir bağlantı gönderelim.",
+    "emailLabel": "E-posta adresi",
+    "emailPlaceholder": "örn. sarah@example.co.uk",
+    "sendResetLink": "Sıfırlama Bağlantısı Gönder",
+    "sending": "Gönderiliyor...",
+    "backToLogin": "Girişe Dön",
+    "sentTitle": "E-postanızı kontrol edin",
+    "sentDesc": "{email} adresine bir şifre sıfırlama bağlantısı gönderdik. Bağlantının süresi 60 dakika içinde dolar.",
+    "validation": {
+      "email": "Lütfen geçerli bir e-posta adresi girin"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Şifreyi Sıfırla | TaxCorn"
+    },
+    "title": "Yeni bir şifre belirleyin",
+    "subtitle": "En az 8 karakterden oluşan güçlü bir şifre seçin.",
+    "newPassword": "Yeni şifre",
+    "newPasswordPlaceholder": "Yeni bir şifre girin",
+    "confirmPassword": "Şifreyi onayla",
+    "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
+    "resetPassword": "Şifreyi Sıfırla",
+    "resetting": "Sıfırlanıyor...",
+    "toastSuccess": "Şifreniz sıfırlandı.",
+    "doneTitle": "Şifre sıfırlandı",
+    "doneDesc": "Girişe yönlendiriliyorsunuz...",
+    "backToLogin": "Girişe Dön",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "validation": {
+      "password": "Şifre en az 8 karakter olmalıdır",
+      "confirmPassword": "Lütfen şifrenizi onaylayın",
+      "passwordsMismatch": "Şifreler eşleşmiyor"
+    }
+  },
+  "notFound": {
+    "title": "Görünüşe göre bu sayfa yanlış bir yola saptı",
+    "subtitle": "Sizi tekrar doğru yola sokalım.",
+    "goHome": "Ana Sayfaya Git",
+    "goDashboard": "Kontrol Paneline Git"
+  },
+  "error": {
+    "title": "Bizim tarafımızda bir sorun oluştu",
+    "subtitle": "Ekibimiz bilgilendirildi. Lütfen tekrar deneyin veya <email>support@taxcorn.co.uk</email> ile iletişime geçin.",
+    "tryAgain": "Tekrar Dene",
+    "goHome": "Ana Sayfaya Git"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {# gün gecikti} other {# gün gecikti}}",
+    "dueToday": "Bugün son gün",
+    "remaining": "{count, plural, one {# gün kaldı} other {# gün kaldı}}",
+    "dueLabel": "son tarih {date}",
+    "startReturn": "Beyannameyi Başlat"
+  }
+}

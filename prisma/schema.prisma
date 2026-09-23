@@ -1,0 +1,278 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BusinessType {
+  SOLE_TRADER
+  LIMITED_COMPANY
+  LANDLORD
+  PARTNERSHIP
+}
+
+enum UserRole {
+  USER
+  SUPPORT
+  ADMIN
+}
+
+enum SubscriptionPlan {
+  FREE
+  VAT_ONLY
+  INCOME_TAX_ONLY
+  BUNDLE
+  CT600
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  TRIALING
+}
+
+enum ObligationStatus {
+  OPEN
+  SUBMITTED
+  OVERDUE
+  DRAFT
+}
+
+enum FilingStatus {
+  DRAFT
+  SUBMITTED
+  ACCEPTED
+  REJECTED
+  PROCESSING
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  name               String?
+  phone              String?
+  profilePhoto        String?
+  passwordHash       String?
+  twoFactorEnabled   Boolean   @default(false)
+  role               UserRole  @default(USER)
+
+  businessName       String?
+  businessType       BusinessType?
+  utrNumber          String?
+  vatNumber          String?
+  companyNumber      String?
+  businessAddress    String?
+
+  onboardingComplete Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  hmrcConnection       HMRCConnection?
+  subscriptions        Subscription[]
+  vatObligations        VATObligation[]
+  vatReturns            VATReturn[]
+  incomeTaxObligations  IncomeTaxObligation[]
+  incomeTaxSubmissions  IncomeTaxSubmission[]
+  ct600Filings          CT600Filing[]
+  companiesHouseFilings CompaniesHouseFiling[]
+  selfAssessmentReturns SelfAssessmentReturn[]
+  auditLogs             AuditLog[]
+  notifications         Notification[]
+}
+
+model HMRCConnection {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken         String
+  refreshToken        String
+  tokenExpiry         DateTime
+  governmentGatewayId String
+  connectedAt         DateTime @default(now())
+  lastSyncedAt        DateTime?
+  isActive            Boolean  @default(true)
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  userId               String
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan                 SubscriptionPlan
+  status               SubscriptionStatus @default(ACTIVE)
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  createdAt            DateTime           @default(now())
+}
+
+model VATObligation {
+  id         String            @id @default(cuid())
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  periodKey  String
+  periodFrom DateTime
+  periodTo   DateTime
+  dueDate    DateTime
+  status     ObligationStatus  @default(OPEN)
+  hmrcStatus String?
+  returns    VATReturn[]
+}
+
+model VATReturn {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vatObligationId String
+  vatObligation   VATObligation  @relation(fields: [vatObligationId], references: [id], onDelete: Cascade)
+  box1            Decimal        @default(0)
+  box2            Decimal        @default(0)
+  box3            Decimal        @default(0)
+  box4            Decimal        @default(0)
+  box5            Decimal        @default(0)
+  box6            Decimal        @default(0)
+  box7            Decimal        @default(0)
+  box8            Decimal        @default(0)
+  box9            Decimal        @default(0)
+  status          FilingStatus   @default(DRAFT)
+  hmrcReference   String?
+  submittedAt     DateTime?
+  receiptUrl      String?
+  isDraft         Boolean        @default(true)
+}
+
+model IncomeTaxObligation {
+  id         String            @id @default(cuid())
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taxYear    String
+  quarter    Int
+  periodFrom DateTime
+  periodTo   DateTime
+  dueDate    DateTime
+  status     ObligationStatus  @default(OPEN)
+}
+
+model IncomeTaxSubmission {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taxYear       String
+  quarter       Int
+  income        Json
+  expenses      Json
+  totalIncome   Decimal      @default(0)
+  totalExpenses Decimal      @default(0)
+  netProfit     Decimal      @default(0)
+  status        FilingStatus @default(DRAFT)
+  hmrcReference String?
+  submittedAt   DateTime?
+}
+
+model CT600Filing {
+  id                    String       @id @default(cuid())
+  userId                String
+  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName           String
+  accountingPeriodFrom  DateTime
+  accountingPeriodTo    DateTime
+  tradingIncome         Decimal      @default(0)
+  taxDue                Decimal      @default(0)
+  status                FilingStatus @default(DRAFT)
+  hmrcReference         String?
+  stripePaymentId       String?
+  submittedAt           DateTime?
+}
+
+// Confirmation Statement filings to Companies House — a separate government body
+// from HMRC, with its own API (REST + API-key auth, not OAuth). The dashboard UI for
+// this already existed (Corporation Tax page) but only as a client-side mock with no
+// persistence; this is the real backend for it.
+model CompaniesHouseFiling {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyNumber String
+  status        FilingStatus @default(DRAFT)
+  reference     String?
+  submittedAt   DateTime?
+}
+
+// Traditional Self Assessment (SA100) — distinct from MTD Income Tax
+// (IncomeTaxSubmission below). Most sole traders/landlords file this way today; MTD
+// for Income Tax is being phased in gradually by income threshold, not universal yet.
+model SelfAssessmentReturn {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taxYear       String
+  totalIncome   Decimal      @default(0)
+  totalExpenses Decimal      @default(0)
+  taxDue        Decimal      @default(0)
+  status        FilingStatus @default(DRAFT)
+  hmrcReference String?
+  submittedAt   DateTime?
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action       String
+  endpoint     String
+  responseCode Int
+  timestamp    DateTime @default(now())
+  ipAddress    String?
+  // Set when staff archive an entry from /taxcornbackoffice/audit-log. Archived
+  // entries older than 30 days are permanently deleted (see purgeExpiredAuditLogs
+  // in src/lib/audit.ts) — archiving is a 30-day countdown, not permanent storage.
+  archivedAt   DateTime?
+
+  @@index([archivedAt])
+}
+
+// Singleton row (id always "default") holding site-wide branding assets, editable
+// only from /staff-console/settings by ADMIN/SUPPORT staff.
+model SiteSettings {
+  id            String   @id @default("default")
+  lightLogoUrl  String?
+  darkLogoUrl   String?
+  // When false, the whole public site asks search engines not to crawl or index it
+  // (robots.txt Disallow: / plus a sitewide noindex meta tag). Defaults to true —
+  // crawlable — since that's the normal state for a live marketing site.
+  siteIndexable Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+  updatedById   String?
+}
+
+// Editable pricing for each filing product, including the Bundle. `key` matches the
+// plan identifiers already used on the public pricing page (vat/incomeTax/bundle/ct600).
+// Name and description stay driven by messages/*.json for translation; price, period,
+// badge, highlight and features are admin-controlled from /staff-console/pricing.
+model PricingPlan {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  price       Decimal
+  period      String // "year" | "filing"
+  badge       String?
+  highlight   Boolean  @default(false)
+  features    Json // string[]
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  actionUrl String?
+  createdAt DateTime @default(now())
+}

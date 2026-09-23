@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Aan de Slag",
+    "getStartedFree": "Gratis Aan de Slag",
+    "login": "Inloggen",
+    "logIn": "Inloggen",
+    "signIn": "Inloggen",
+    "slogan": "Doe Je Britse Belastingaangifte in Enkele Minuten",
+    "startFreeToday": "Start Vandaag Gratis",
+    "dashboard": "Dashboard"
+  },
+  "nav": {
+    "howItWorks": "Hoe Het Werkt",
+    "pricing": "Prijzen",
+    "resources": "Bronnen",
+    "about": "Over Ons",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Doe Je Britse Belastingaangifte in Enkele Minuten",
+    "description": "Premium belastingaangifte in gewone taal voor zelfstandigen, verhuurders en kleine bedrijven in het hele Verenigd Koninkrijk.",
+    "columns": {
+      "product": {
+        "title": "Product",
+        "features": "Functies",
+        "pricing": "Prijzen",
+        "howItWorks": "Hoe Het Werkt",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Ondersteuning",
+        "helpCentre": "Helpcentrum",
+        "contact": "Contact",
+        "systemStatus": "Systeemstatus"
+      },
+      "legal": {
+        "title": "Juridisch",
+        "privacyPolicy": "Privacybeleid",
+        "termsOfService": "Servicevoorwaarden",
+        "cookiePolicy": "Cookiebeleid"
+      },
+      "company": {
+        "title": "Bedrijf",
+        "about": "Over Ons",
+        "security": "Beveiliging"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. Alle rechten voorbehouden.",
+    "trust": {
+      "mtd": "Klaar voor Making Tax Digital",
+      "ssl": "256-bit SSL",
+      "gdpr": "AVG-conform"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | Doe Je Britse Belastingaangifte in Enkele Minuten",
+      "description": "De slimmere, eenvoudigere manier om VAT, Income Tax en Corporation Tax rechtstreeks bij de HMRC in te dienen. Vanaf £19.99/jaar, HMRC MTD-compatibel, geen creditcard nodig om te starten."
+    },
+    "hero": {
+      "title": "Doe Je Britse Belastingaangifte in Enkele Minuten",
+      "subtitle": "De slimmere, eenvoudigere manier om VAT, Income Tax en Corporation Tax rechtstreeks bij de HMRC in te dienen - gewone taal, geen jargon, geen verrassingen.",
+      "ctaPrimary": "Gratis Aan de Slag",
+      "ctaSecondary": "Bekijk Hoe Het Werkt"
+    },
+    "trust": {
+      "mtd": "Klaar voor Making Tax Digital",
+      "encryption": "256-bit Versleuteling",
+      "noCard": "Geen Creditcard Nodig",
+      "gdpr": "AVG-conform"
+    },
+    "services": {
+      "heading": "Alles wat je nodig hebt om compliant te blijven",
+      "subheading": "Drie diensten, één eenvoudig platform. Gratis voorbereiden, betaal pas bij indiening.",
+      "vat": {
+        "title": "VAT-aangiften",
+        "desc": "Dien je kwartaal-VAT-aangifte rechtstreeks bij de HMRC in, met begeleiding in gewone taal bij elk vakje.",
+        "price": "vanaf £19.99/jaar"
+      },
+      "incomeTax": {
+        "title": "Income Tax",
+        "desc": "Self Assessment en kwartaal-MTD-updates voor zelfstandigen en verhuurders, eenvoudig gemaakt.",
+        "price": "vanaf £19.99/jaar"
+      },
+      "corpTax": {
+        "title": "Corporation Tax",
+        "desc": "Dien je CT600 met vertrouwen in - upload je jaarrekening en wij regelen de rest.",
+        "price": "£49.99/aangifte"
+      }
+    },
+    "pricingPreview": {
+      "badge": "Vanaf £19.99/jaar",
+      "title": "Premium belastingaangifte, eerlijke prijzen",
+      "subtitle": "Geen verborgen kosten. Geen creditcard nodig om voor te bereiden. Zie precies wat je gaat betalen voordat je iets naar de HMRC indient.",
+      "cta": "Bekijk Alle Prijzen"
+    },
+    "howItWorks": {
+      "heading": "Drie stappen. Dat is alles.",
+      "connect": {
+        "title": "Koppel HMRC",
+        "desc": "Koppel je Government Gateway-account veilig in minder dan een minuut."
+      },
+      "prepare": {
+        "title": "Aangifte Voorbereiden",
+        "desc": "Voer je cijfers in met realtime controles en hulp in gewone taal bij elke stap."
+      },
+      "submit": {
+        "title": "Indienen in Enkele Minuten",
+        "desc": "Verstuur rechtstreeks naar de HMRC en ontvang direct je referentienummer."
+      }
+    },
+    "testimonials": {
+      "heading": "Vertrouwd door Britse bedrijven",
+      "sarah": {
+        "role": "Zelfstandige, Bristol",
+        "quote": "Vroeger zag ik enorm op tegen VAT-aangiften. Met TaxCorn had ik de mijne binnen tien minuten ingediend, en ik begreep echt elk vakje dat ik invulde."
+      },
+      "james": {
+        "role": "Verhuurder, Manchester",
+        "quote": "Eindelijk een belastingtool die gewone taal spreekt. Alleen al de deadlineherinneringen hebben me twee keer voor een boete behoed."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "De koppeling met de HMRC voelde echt veilig, en het hele team is blij met hoe snel de Corporation Tax-aangifte nu gaat."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Mis je volgende MTD-deadline niet",
+      "periodTitle": "Kwartaalupdate Income Tax - 2025/26, K1"
+    },
+    "faqHeading": "Veelgestelde vragen",
+    "cta": {
+      "title": "Krijg VIP-behandeling voor je belastingen",
+      "subtitle": "Start vandaag nog gratis - geen creditcard nodig, bereid je aangifte in enkele minuten voor.",
+      "button": "Start Vandaag Gratis"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Wat is Making Tax Digital (MTD)?",
+        "a": "MTD is het initiatief van de HMRC dat VAT-geregistreerde bedrijven, en vanaf april 2026 ook veel zelfstandigen en verhuurders, verplicht digitale gegevens bij te houden en belastingaangiften in te dienen via goedgekeurde software zoals TaxCorn."
+      },
+      "recognition": {
+        "q": "Is TaxCorn officieel erkend door de HMRC?",
+        "a": "Ja. TaxCorn is gebouwd op de Making Tax Digital-API van de HMRC en voldoet aan alle vereiste normen voor fraudepreventie en beveiliging voor MTD-compatibele software."
+      },
+      "card": {
+        "q": "Heb ik een creditcard nodig om me aan te melden?",
+        "a": "Nee. Je kunt een gratis account aanmaken, je HMRC Government Gateway koppelen en je aangifte voorbereiden zonder betaalgegevens in te voeren. Je betaalt pas wanneer je klaar bent om in te dienen."
+      },
+      "cost": {
+        "q": "Hoeveel kost TaxCorn?",
+        "a": "VAT of Income Tax afzonderlijk begint vanaf £19.99/jaar, het VAT + Income Tax-pakket kost £29.99/jaar, en Corporation Tax (CT600) kost £49.99 per aangifte zonder abonnement."
+      },
+      "dataSafety": {
+        "q": "Zijn mijn gegevens veilig bij TaxCorn?",
+        "a": "Ja. We gebruiken 256-bit SSL-versleuteling voor alle gegevens tijdens verzending, AES-256-versleuteling voor opgeslagen HMRC-tokens, en we verkopen je gegevens nooit. We zijn volledig AVG-conform."
+      },
+      "gatewayPassword": {
+        "q": "Ziet TaxCorn mijn Government Gateway-wachtwoord?",
+        "a": "Nooit. Je inlogt bij de HMRC gebeurt rechtstreeks op de eigen site van de HMRC via beveiligde OAuth 2.0. TaxCorn ontvangt alleen een toegangstoken, nooit je wachtwoord."
+      },
+      "mobile": {
+        "q": "Kan ik TaxCorn op mijn telefoon gebruiken?",
+        "a": "Ja. TaxCorn is volledig geoptimaliseerd voor mobiel, zodat je aangiften kunt voorbereiden en indienen vanaf je telefoon, tablet of computer met dezelfde uitstekende ervaring."
+      },
+      "deadlineMiss": {
+        "q": "Wat gebeurt er als ik een deadline mis?",
+        "a": "TaxCorn stuurt e-mailherinneringen 30, 7 en 1 dag voor elke deadline, zodat je nooit voor verrassingen komt te staan. Mocht je er toch een missen, dan helpen we je zo snel mogelijk aangifte te doen om eventuele boetes te beperken."
+      },
+      "disconnect": {
+        "q": "Kan ik mijn HMRC-account op elk moment loskoppelen?",
+        "a": "Ja, je kunt de koppeling op elk moment intrekken vanuit je dashboard. Dit heeft geen invloed op je aangiftegeschiedenis of account."
+      },
+      "moneyBack": {
+        "q": "Bieden jullie een geld-terug-garantie?",
+        "a": "Ja - elk betaald abonnement heeft een geld-terug-garantie van 30 dagen, zonder vragen."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Prijzen | TaxCorn",
+      "description": "Eerlijke, transparante prijzen voor VAT-, Income Tax- en Corporation Tax-aangiften. Vanaf £19.99/jaar, geen creditcard nodig om te starten, geld-terug-garantie van 30 dagen."
+    },
+    "hero": {
+      "title": "Eerlijke, transparante prijzen",
+      "subtitle": "Geen verborgen kosten. Geen verrassingen. Bereid je aangifte gratis voor - betaal pas wanneer je klaar bent om bij de HMRC in te dienen."
+    },
+    "guarantee": "Geld-terug-garantie van 30 dagen, zonder vragen",
+    "plans": {
+      "vat": {
+        "name": "Alleen VAT",
+        "desc": "Voor VAT-geregistreerde bedrijven die kwartaal-MTD-aangiften indienen.",
+        "features": [
+          "Onbeperkte voorbereiding van VAT-aangiften",
+          "Kwartaal-MTD-indieningen bij de HMRC",
+          "Deadlineherinneringen",
+          "Begeleiding per vakje in gewone taal",
+          "E-mailondersteuning"
+        ],
+        "cta": "Aan de Slag"
+      },
+      "incomeTax": {
+        "name": "Alleen Income Tax",
+        "desc": "Voor zelfstandigen en verhuurders die Self Assessment / MTD indienen.",
+        "features": [
+          "Voorbereiding van Self Assessment",
+          "Kwartaal-MTD-updates",
+          "Deadlineherinneringen",
+          "Begeleiding in gewone taal",
+          "E-mailondersteuning"
+        ],
+        "cta": "Aan de Slag"
+      },
+      "bundle": {
+        "name": "Pakket",
+        "desc": "VAT + Income Tax samen, voor één eenvoudige jaarlijkse vergoeding.",
+        "features": [
+          "Alles van Alleen VAT",
+          "Alles van Alleen Income Tax",
+          "Prioritaire e-mailondersteuning",
+          "Bespaar £9.99/jaar ten opzichte van los kopen"
+        ],
+        "cta": "Aan de Slag",
+        "badge": "Beste Waarde"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Corporation Tax-aangifte voor besloten vennootschappen. Geen abonnement.",
+        "features": [
+          "Voorbereiding en indiening van CT600",
+          "Upload je jaarrekening, wij regelen de rest",
+          "Eenmalige vergoeding per aangifte",
+          "E-mailondersteuning"
+        ],
+        "cta": "Aan de Slag"
+      }
+    },
+    "comparison": {
+      "heading": "Vergelijk abonnementen",
+      "featureCol": "Functie",
+      "priority": "Prioriteit",
+      "rows": {
+        "vatPrep": "Voorbereiding VAT-aangifte",
+        "incomeTax": "Income Tax / Self Assessment",
+        "corpTax": "Corporation Tax (CT600)",
+        "mtdSubmissions": "Kwartaal-MTD-indieningen",
+        "deadlineReminders": "Deadlineherinneringen",
+        "guidance": "Begeleiding in gewone taal",
+        "emailSupport": "E-mailondersteuning"
+      }
+    },
+    "faqHeading": "Vragen over prijzen",
+    "cta": {
+      "title": "Klaar om met vertrouwen aangifte te doen?",
+      "subtitle": "Maak vandaag nog je gratis account aan - geen creditcard nodig tot je indient.",
+      "button": "Start Vandaag Gratis"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "Hoe Het Werkt | TaxCorn",
+      "description": "Zie precies hoe TaxCorn werkt: maak een account aan, koppel de HMRC veilig, bereid je aangifte voor, controleer en dien in - in vijf eenvoudige stappen."
+    },
+    "hero": {
+      "title": "Hoe TaxCorn werkt",
+      "subtitle": "Vijf eenvoudige stappen van aanmelding tot indiening. Geen jargon, geen giswerk."
+    },
+    "steps": {
+      "create": {
+        "title": "Maak je gratis account aan",
+        "desc": "Meld je in minder dan een minuut aan met je e-mailadres - geen creditcard nodig. Vertel ons iets over je bedrijf zodat we je dashboard kunnen aanpassen."
+      },
+      "connect": {
+        "title": "Koppel aan de HMRC",
+        "desc": "Koppel je Government Gateway-account veilig via de eigen OAuth-login van de HMRC. Je inloggegevens komen nooit in aanraking met de servers van TaxCorn."
+      },
+      "prepare": {
+        "title": "Bereid je aangifte voor",
+        "desc": "Voer je cijfers in met realtime validatie en hulp in gewone taal bij elk vakje. We markeren alles wat er vreemd uitziet voordat je indient."
+      },
+      "review": {
+        "title": "Controleer met vertrouwen",
+        "desc": "Bekijk een volledig overzicht van wat je gaat indienen, naast de vereisten van de HMRC, voordat er iets wordt verstuurd."
+      },
+      "submit": {
+        "title": "Indienen in enkele minuten",
+        "desc": "Verstuur rechtstreeks naar de Making Tax Digital-API van de HMRC en ontvang direct je bevestiging en referentienummer."
+      }
+    },
+    "security": {
+      "heading": "Gebouwd op beveiliging van bankniveau",
+      "subtitle": "Je HMRC-koppeling en financiële gegevens zijn bij elke stap beschermd.",
+      "oauth": {
+        "title": "Altijd OAuth 2.0",
+        "desc": "Je logt bij de HMRC in op de eigen site van de HMRC. TaxCorn ontvangt alleen ooit een toegangstoken met beperkte scope, nooit je wachtwoord."
+      },
+      "encryption": {
+        "title": "256-bit versleuteling",
+        "desc": "Alle gegevens tijdens verzending zijn beschermd met 256-bit SSL, en je HMRC-tokens worden opgeslagen versleuteld met AES-256."
+      },
+      "noSell": {
+        "title": "We verkopen je gegevens nooit",
+        "desc": "Jouw financiële informatie is van jou. We zijn volledig AVG-conform en delen of verkopen je gegevens nooit aan derden."
+      }
+    },
+    "calendar": {
+      "heading": "MTD-deadlinekalender 2025/26",
+      "subtitle": "Kwartaaldeadlines voor de Income Tax MTD-update voor belastingjaar 2025/26.",
+      "q1": "K1: 6 apr – 5 jul 2025",
+      "q2": "K2: 6 jul – 5 okt 2025",
+      "q3": "K3: 6 okt 2025 – 5 jan 2026",
+      "q4": "K4: 6 jan – 5 apr 2026"
+    },
+    "cta": {
+      "title": "Zie het met eigen ogen",
+      "subtitle": "Maak een gratis account aan en koppel de HMRC in minder dan twee minuten.",
+      "button": "Gratis Aan de Slag"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Over Ons | TaxCorn",
+      "description": "TaxCorn is gebouwd om Britse belastingaangifte eenvoudig, eerlijk en stressvrij te maken voor zelfstandigen, verhuurders en kleine bedrijven."
+    },
+    "hero": {
+      "title": "Belastingaangifte, goed gedaan",
+      "desc": "TaxCorn is opgericht vanuit een eenvoudig idee: je belastingaangifte doen zou geen vervelende klus moeten zijn, en zeker geen boekhouddiploma moeten vereisen. We bouwden de tool die we zelf hadden willen hebben - gewone taal, eerlijke prijzen en directe indiening bij de HMRC, allemaal op één plek."
+    },
+    "values": {
+      "heading": "Waar we voor staan",
+      "plainEnglish": {
+        "title": "Altijd gewone taal",
+        "desc": "Geen jargon, geen verwarrend HMRC-taalgebruik. We leggen elk vakje uit in taal die je met een vriend zou gebruiken."
+      },
+      "honestPricing": {
+        "title": "Eerlijke prijzen",
+        "desc": "Eén eerlijke prijs, vooraf duidelijk vermeld. Geen verborgen kosten, geen verrassende bedragen wanneer je klaar bent om in te dienen."
+      },
+      "realPeople": {
+        "title": "Gemaakt voor echte mensen",
+        "desc": "Zelfstandigen, verhuurders en kleine ondernemers - geen accountants. TaxCorn is voor jou gemaakt."
+      }
+    },
+    "story": {
+      "heading": "Ons verhaal",
+      "p1": "TaxCorn ontstond nadat we te veel kleine ondernemers honderden ponden per jaar zagen betalen voor belastingsoftware die hen nog steeds verward achterliet over wat ze eigenlijk indienden.",
+      "p2": "We besloten een platform te bouwen dat compatibel is met de Making Tax Digital-regeling van de HMRC, dat een fractie van de prijs kost, elk cijfer in gewone taal uitlegt en jou de controle geeft over je eigen koppeling met de HMRC - met veilige OAuth, zonder ooit je Government Gateway-wachtwoord te delen.",
+      "p3": "Vandaag helpt TaxCorn zelfstandigen, verhuurders en kleine besloten vennootschappen in het hele Verenigd Koninkrijk om met vertrouwen VAT, Income Tax en Corporation Tax aan te geven - VIP-behandeling, zonder het VIP-prijskaartje."
+    },
+    "cta": {
+      "title": "Sluit je aan bij duizenden die slimmer aangifte doen",
+      "button": "Gratis Aan de Slag"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact | TaxCorn",
+      "description": "Neem contact op met het TaxCorn-team - we helpen je graag met vragen over VAT-, Income Tax- en Corporation Tax-aangiften."
+    },
+    "hero": {
+      "title": "Neem contact op",
+      "subtitle": "Vragen over prijzen, aangiften of je account? We helpen je graag."
+    },
+    "items": {
+      "email": {
+        "title": "Mail ons",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Live chat",
+        "desc": "Beschikbaar in je dashboard zodra je bent ingelogd"
+      },
+      "response": {
+        "title": "Reactietijd",
+        "desc": "We reageren binnen één werkdag"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Volledige naam",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "E-mailadres",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Onderwerp",
+    "subjectPlaceholder": "Vraag over VAT-aangifte",
+    "message": "Bericht",
+    "messagePlaceholder": "Vertel ons hoe we kunnen helpen...",
+    "send": "Bericht Versturen",
+    "sending": "Versturen...",
+    "sendAnother": "Nog een bericht versturen",
+    "successTitle": "Bericht verzonden",
+    "successDesc": "Bedankt voor je bericht - we reageren binnen één werkdag.",
+    "toastSuccess": "Bericht verzonden - we reageren binnen één werkdag.",
+    "validation": {
+      "name": "Voer je volledige naam in",
+      "email": "Voer een geldig e-mailadres in",
+      "subject": "Voer een onderwerp in",
+      "message": "Voer een bericht van minstens 10 tekens in"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "Gidsen in gewone taal over VAT, Income Tax, Corporation Tax en Making Tax Digital van het TaxCorn-team."
+    },
+    "hero": {
+      "title": "De TaxCorn Blog",
+      "subtitle": "Gidsen in gewone taal over VAT, Income Tax, Corporation Tax en Making Tax Digital."
+    },
+    "readMore": "Lees meer",
+    "newsletter": {
+      "heading": "Mis nooit meer een deadline of gids",
+      "subtitle": "Ontvang belastingtips in gewone taal en deadlineherinneringen in je inbox, ongeveer eens per maand."
+    },
+    "post": {
+      "notFoundTitle": "Artikel Niet Gevonden | TaxCorn",
+      "backToBlog": "Terug naar blog",
+      "relatedHeading": "Gerelateerde artikelen"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "jij@voorbeeld.com",
+    "ariaLabel": "E-mailadres",
+    "subscribe": "Abonneren",
+    "toastSuccess": "Je bent aangemeld! Kijk uit naar belastingtips in je inbox."
+  },
+  "login": {
+    "meta": {
+      "title": "Inloggen | TaxCorn"
+    },
+    "emailLabel": "E-mailadres",
+    "emailPlaceholder": "bijv. sarah@example.co.uk",
+    "passwordLabel": "Wachtwoord",
+    "passwordPlaceholder": "Voer je wachtwoord in",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "rememberMe": "Onthoud mij",
+    "loggingIn": "Bezig met inloggen...",
+    "logIn": "Inloggen",
+    "or": "of",
+    "continueGoogle": "Doorgaan met Google",
+    "googleComingSoon": "Inloggen met Google komt binnenkort beschikbaar.",
+    "noAccount": "Nog geen account?",
+    "getStartedFree": "Gratis aan de slag",
+    "sslEncrypted": "SSL-versleuteld",
+    "gdprCompliant": "AVG-conform",
+    "sideBadge": "Vertrouwd door Britse bedrijven",
+    "sideTitle": "Doe Je Britse Belastingaangifte in Enkele Minuten",
+    "sideSubtitle": "VAT, Income Tax en Corporation Tax, rechtstreeks ingediend bij de HMRC - gewone taal, geen jargon, geen verrassingen.",
+    "toastWelcome": "Welkom terug! Je wordt doorgestuurd naar je dashboard...",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
+    "validation": {
+      "email": "Voer een geldig e-mailadres in",
+      "password": "Voer je wachtwoord in",
+      "invalidCredentials": "Onjuist e-mailadres of wachtwoord."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Maak Je Gratis Account Aan | TaxCorn",
+      "description": "Meld je in enkele minuten aan bij TaxCorn - geen creditcard nodig. Koppel de HMRC en begin vandaag met het indienen van VAT, Income Tax of Corporation Tax."
+    },
+    "stepLabels": {
+      "account": "Je Account",
+      "business": "Je Bedrijf",
+      "services": "Je Diensten"
+    },
+    "success": {
+      "title": "Welkom bij TaxCorn!",
+      "subtitle": "Je gratis account is aangemaakt. Je wordt doorgestuurd naar de inlogpagina..."
+    },
+    "toastSuccess": "Account aangemaakt! Je wordt doorgestuurd naar de inlogpagina...",
+    "step1": {
+      "fullName": "Volledige naam",
+      "fullNamePlaceholder": "bijv. Sarah Mitchell",
+      "email": "E-mailadres",
+      "emailPlaceholder": "bijv. sarah@example.co.uk",
+      "password": "Wachtwoord",
+      "passwordPlaceholder": "Maak een wachtwoord aan",
+      "confirmPassword": "Bevestig wachtwoord",
+      "confirmPasswordPlaceholder": "Voer je wachtwoord opnieuw in",
+      "agreeTerms": "Ik ga akkoord met de <terms>Servicevoorwaarden</terms> en het <privacy>Privacybeleid</privacy>",
+      "continue": "Doorgaan",
+      "or": "of",
+      "signUpGoogle": "Aanmelden met Google",
+      "googleComingSoon": "Aanmelden met Google komt binnenkort beschikbaar.",
+      "strength": {
+        "tooWeak": "Te zwak",
+        "weak": "Zwak",
+        "fair": "Redelijk",
+        "good": "Goed",
+        "strong": "Sterk"
+      },
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen",
+      "validation": {
+        "fullName": "Voer je volledige naam in",
+        "email": "Voer een geldig e-mailadres in",
+        "password": "Wachtwoord moet minstens 8 tekens bevatten",
+        "confirmPassword": "Wachtwoorden komen niet overeen",
+        "agreeTerms": "Je moet akkoord gaan met de Voorwaarden en het Privacybeleid"
+      }
+    },
+    "step2": {
+      "businessName": "Bedrijfs- / handelsnaam",
+      "businessNamePlaceholder": "bijv. Osei Plumbing & Heating",
+      "businessType": "Bedrijfstype",
+      "businessTypePlaceholder": "Selecteer bedrijfstype",
+      "businessTypes": {
+        "soleTrader": "Zelfstandige",
+        "limitedCompany": "Besloten Vennootschap",
+        "landlord": "Verhuurder",
+        "partnership": "Vennootschap"
+      },
+      "utr": "UTR-nummer (optioneel)",
+      "utrPlaceholder": "bijv. 1234567890",
+      "vatNumber": "VAT-registratienummer (optioneel)",
+      "vatNumberPlaceholder": "bijv. GB123456789",
+      "companyNumber": "Bedrijfsregistratienummer",
+      "companyNumberPlaceholder": "bijv. 12345678",
+      "back": "Terug",
+      "continue": "Doorgaan",
+      "validation": {
+        "businessName": "Voer je bedrijfs- of handelsnaam in",
+        "businessType": "Selecteer een bedrijfstype"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Welke belastingen moet je aangeven?",
+      "services": {
+        "vat": "VAT-aangiften",
+        "incomeTax": "Income Tax / Self Assessment",
+        "corpTax": "Corporation Tax (CT600)"
+      },
+      "bundlePrice": "Pakketprijs",
+      "estimatedTotal": "Geschat totaal",
+      "bundleSavings": "Je bespaart £9.99/jaar met het VAT + Income Tax-pakket",
+      "noCardNote": "Geen creditcard nodig - start gratis en betaal pas wanneer je indient.",
+      "back": "Terug",
+      "createAccount": "Gratis Account Aanmaken",
+      "validation": {
+        "services": "Selecteer minstens één dienst"
+      }
+    },
+    "alreadyHaveAccount": "Heb je al een account?",
+    "logIn": "Inloggen"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Wachtwoord Vergeten | TaxCorn"
+    },
+    "title": "Wachtwoord vergeten?",
+    "subtitle": "Voer je e-mailadres in en we sturen je een link om het opnieuw in te stellen.",
+    "emailLabel": "E-mailadres",
+    "emailPlaceholder": "bijv. sarah@example.co.uk",
+    "sendResetLink": "Resetlink Versturen",
+    "sending": "Versturen...",
+    "backToLogin": "Terug naar Inloggen",
+    "sentTitle": "Controleer je e-mail",
+    "sentDesc": "We hebben een link voor het opnieuw instellen van je wachtwoord verzonden naar {email}. De link verloopt over 60 minuten.",
+    "validation": {
+      "email": "Voer een geldig e-mailadres in"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Wachtwoord Opnieuw Instellen | TaxCorn"
+    },
+    "title": "Stel een nieuw wachtwoord in",
+    "subtitle": "Kies een sterk wachtwoord van minstens 8 tekens.",
+    "newPassword": "Nieuw wachtwoord",
+    "newPasswordPlaceholder": "Voer een nieuw wachtwoord in",
+    "confirmPassword": "Bevestig wachtwoord",
+    "confirmPasswordPlaceholder": "Voer je wachtwoord opnieuw in",
+    "resetPassword": "Wachtwoord Opnieuw Instellen",
+    "resetting": "Bezig met opnieuw instellen...",
+    "toastSuccess": "Je wachtwoord is opnieuw ingesteld.",
+    "doneTitle": "Wachtwoord opnieuw ingesteld",
+    "doneDesc": "Je wordt doorgestuurd naar de inlogpagina...",
+    "backToLogin": "Terug naar Inloggen",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
+    "validation": {
+      "password": "Wachtwoord moet minstens 8 tekens bevatten",
+      "confirmPassword": "Bevestig je wachtwoord",
+      "passwordsMismatch": "Wachtwoorden komen niet overeen"
+    }
+  },
+  "notFound": {
+    "title": "Het lijkt erop dat deze pagina de verkeerde afslag heeft genomen",
+    "subtitle": "Laten we je weer op het juiste spoor zetten.",
+    "goHome": "Ga naar de Homepage",
+    "goDashboard": "Ga naar het Dashboard"
+  },
+  "error": {
+    "title": "Er is iets misgegaan aan onze kant",
+    "subtitle": "Ons team is op de hoogte gebracht. Probeer het opnieuw of neem contact op met <email>support@taxcorn.co.uk</email>.",
+    "tryAgain": "Opnieuw Proberen",
+    "goHome": "Ga naar de Homepage"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {# dag te laat} other {# dagen te laat}}",
+    "dueToday": "Vandaag verschuldigd",
+    "remaining": "{count, plural, one {# dag resterend} other {# dagen resterend}}",
+    "dueLabel": "verschuldigd op {date}",
+    "startReturn": "Aangifte Starten"
+  }
+}

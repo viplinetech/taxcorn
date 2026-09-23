@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Commencer",
+    "getStartedFree": "Commencer gratuitement",
+    "login": "Connexion",
+    "logIn": "Connexion",
+    "signIn": "Se connecter",
+    "slogan": "Déclarez vos impôts au Royaume-Uni en quelques minutes",
+    "startFreeToday": "Démarrer gratuitement",
+    "dashboard": "Tableau de bord"
+  },
+  "nav": {
+    "howItWorks": "Comment ça marche",
+    "pricing": "Tarifs",
+    "resources": "Ressources",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Déclarez vos impôts au Royaume-Uni en quelques minutes",
+    "description": "Une solution premium et accessible pour déclarer vos impôts, conçue pour les indépendants, les propriétaires bailleurs et les petites entreprises du Royaume-Uni.",
+    "columns": {
+      "product": {
+        "title": "Produit",
+        "features": "Fonctionnalités",
+        "pricing": "Tarifs",
+        "howItWorks": "Comment ça marche",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Assistance",
+        "helpCentre": "Centre d'aide",
+        "contact": "Contact",
+        "systemStatus": "État du système"
+      },
+      "legal": {
+        "title": "Mentions légales",
+        "privacyPolicy": "Politique de confidentialité",
+        "termsOfService": "Conditions d'utilisation",
+        "cookiePolicy": "Politique de cookies"
+      },
+      "company": {
+        "title": "Entreprise",
+        "about": "À propos",
+        "security": "Sécurité"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. Tous droits réservés.",
+    "trust": {
+      "mtd": "Prêt pour Making Tax Digital",
+      "ssl": "SSL 256 bits",
+      "gdpr": "Conforme au RGPD"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | Déclarez vos impôts au Royaume-Uni en quelques minutes",
+      "description": "La façon la plus simple et la plus intelligente de déclarer votre TVA, votre impôt sur le revenu et votre impôt sur les sociétés directement auprès de HMRC. Dès 19,99 £/an, compatible HMRC MTD, aucune carte requise pour commencer."
+    },
+    "hero": {
+      "title": "Déclarez vos impôts au Royaume-Uni en quelques minutes",
+      "subtitle": "La façon la plus simple et la plus intelligente de déclarer votre TVA, votre impôt sur le revenu et votre impôt sur les sociétés directement auprès de HMRC - en langage clair, sans jargon, sans mauvaise surprise.",
+      "ctaPrimary": "Commencer gratuitement",
+      "ctaSecondary": "Voir comment ça marche"
+    },
+    "trust": {
+      "mtd": "Prêt pour Making Tax Digital",
+      "encryption": "Chiffrement 256 bits",
+      "noCard": "Aucune carte requise",
+      "gdpr": "Conforme au RGPD"
+    },
+    "services": {
+      "heading": "Tout ce qu'il vous faut pour rester en règle",
+      "subheading": "Trois services, une seule plateforme simple. Préparez gratuitement, payez seulement au moment de soumettre.",
+      "vat": {
+        "title": "Déclarations de TVA",
+        "desc": "Soumettez votre déclaration de TVA trimestrielle directement à HMRC, avec des explications claires pour chaque case.",
+        "price": "dès 19,99 £/an"
+      },
+      "incomeTax": {
+        "title": "Impôt sur le revenu",
+        "desc": "Self Assessment et mises à jour trimestrielles MTD pour indépendants et propriétaires bailleurs, en toute simplicité.",
+        "price": "dès 19,99 £/an"
+      },
+      "corpTax": {
+        "title": "Impôt sur les sociétés",
+        "desc": "Déclarez votre CT600 en toute confiance - importez vos comptes, on s'occupe du reste.",
+        "price": "49,99 £/déclaration"
+      }
+    },
+    "pricingPreview": {
+      "badge": "Dès 19,99 £/an",
+      "title": "Une déclaration fiscale premium, à prix honnête",
+      "subtitle": "Aucun frais caché. Aucune carte requise pour préparer votre déclaration. Vous savez exactement combien vous paierez avant d'envoyer quoi que ce soit à HMRC.",
+      "cta": "Voir tous les tarifs"
+    },
+    "howItWorks": {
+      "heading": "Trois étapes. C'est tout.",
+      "connect": {
+        "title": "Connectez HMRC",
+        "desc": "Reliez votre compte Government Gateway en toute sécurité en moins d'une minute."
+      },
+      "prepare": {
+        "title": "Préparez votre déclaration",
+        "desc": "Renseignez vos chiffres avec des vérifications en temps réel et une aide en langage clair à chaque étape."
+      },
+      "submit": {
+        "title": "Soumettez en quelques minutes",
+        "desc": "Envoyez directement à HMRC et recevez votre numéro de référence instantanément."
+      }
+    },
+    "testimonials": {
+      "heading": "La confiance des entreprises britanniques",
+      "sarah": {
+        "role": "Indépendante, Bristol",
+        "quote": "Je redoutais mes déclarations de TVA. Avec TaxCorn, la mienne était soumise en moins de dix minutes, et j'ai enfin compris chaque case que je remplissais."
+      },
+      "james": {
+        "role": "Propriétaire bailleur, Manchester",
+        "quote": "Enfin un outil fiscal qui parle un langage clair. Les rappels d'échéance m'ont déjà évité une pénalité à deux reprises."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "La connexion à HMRC m'a paru vraiment sécurisée, et toute l'équipe adore la rapidité de la déclaration de l'impôt sur les sociétés maintenant."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Ne manquez pas votre prochaine échéance MTD",
+      "periodTitle": "Mise à jour trimestrielle de l'impôt sur le revenu - 2025/26, T1"
+    },
+    "faqHeading": "Questions fréquentes",
+    "cta": {
+      "title": "Offrez un traitement VIP à vos impôts",
+      "subtitle": "Commencez gratuitement dès aujourd'hui - aucune carte requise, préparez votre déclaration en quelques minutes.",
+      "button": "Démarrer gratuitement"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Qu'est-ce que Making Tax Digital (MTD) ?",
+        "a": "MTD est l'initiative de HMRC qui impose aux entreprises assujetties à la TVA, et, à partir d'avril 2026, à de nombreux indépendants et propriétaires bailleurs, de tenir des registres numériques et de soumettre leurs déclarations via un logiciel agréé comme TaxCorn."
+      },
+      "recognition": {
+        "q": "TaxCorn est-il officiellement reconnu par HMRC ?",
+        "a": "Oui. TaxCorn est conçu autour de l'API Making Tax Digital de HMRC et respecte toutes les normes de sécurité et de prévention de la fraude requises pour les logiciels compatibles MTD."
+      },
+      "card": {
+        "q": "Ai-je besoin d'une carte bancaire pour m'inscrire ?",
+        "a": "Non. Vous pouvez créer un compte gratuit, connecter votre Government Gateway HMRC et préparer votre déclaration sans saisir de coordonnées bancaires. Vous ne payez que lorsque vous êtes prêt à soumettre."
+      },
+      "cost": {
+        "q": "Combien coûte TaxCorn ?",
+        "a": "La TVA seule ou l'impôt sur le revenu seul démarrent à 19,99 £/an, le forfait TVA + impôt sur le revenu est à 29,99 £/an, et l'impôt sur les sociétés (CT600) coûte 49,99 £ par déclaration, sans abonnement requis."
+      },
+      "dataSafety": {
+        "q": "Mes données sont-elles en sécurité avec TaxCorn ?",
+        "a": "Oui. Nous utilisons un chiffrement SSL 256 bits pour toutes les données en transit, un chiffrement AES-256 pour les jetons HMRC stockés, et nous ne vendons jamais vos données. Nous sommes entièrement conformes au RGPD."
+      },
+      "gatewayPassword": {
+        "q": "TaxCorn voit-il mon mot de passe Government Gateway ?",
+        "a": "Jamais. Votre connexion à HMRC s'effectue directement sur le site officiel de HMRC via OAuth 2.0 sécurisé. TaxCorn ne reçoit qu'un jeton d'autorisation, jamais votre mot de passe."
+      },
+      "mobile": {
+        "q": "Puis-je utiliser TaxCorn sur mon téléphone ?",
+        "a": "Oui. TaxCorn est entièrement optimisé pour mobile, afin que vous puissiez préparer et soumettre vos déclarations depuis votre téléphone, votre tablette ou votre ordinateur, avec la même expérience de qualité."
+      },
+      "deadlineMiss": {
+        "q": "Que se passe-t-il si je manque une échéance ?",
+        "a": "TaxCorn envoie des rappels par e-mail 30, 7 et 1 jour avant chaque échéance pour que vous ne soyez jamais pris au dépourvu. Si vous en manquez une malgré tout, nous vous aidons à déclarer dès que possible pour limiter toute pénalité."
+      },
+      "disconnect": {
+        "q": "Puis-je déconnecter mon compte HMRC à tout moment ?",
+        "a": "Oui, vous pouvez révoquer la connexion à tout moment depuis votre tableau de bord. Cela n'affecte ni votre historique de déclarations ni votre compte."
+      },
+      "moneyBack": {
+        "q": "Proposez-vous une garantie de remboursement ?",
+        "a": "Oui - chaque forfait payant est couvert par une garantie de remboursement de 30 jours, sans question posée."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Tarifs | TaxCorn",
+      "description": "Des tarifs honnêtes et transparents pour la déclaration de TVA, d'impôt sur le revenu et d'impôt sur les sociétés. Dès 19,99 £/an, aucune carte requise pour commencer, garantie de remboursement de 30 jours."
+    },
+    "hero": {
+      "title": "Des tarifs honnêtes et transparents",
+      "subtitle": "Aucun frais caché. Aucune surprise. Préparez votre déclaration gratuitement - payez seulement quand vous êtes prêt à soumettre à HMRC."
+    },
+    "guarantee": "Garantie de remboursement de 30 jours, sans question posée",
+    "plans": {
+      "vat": {
+        "name": "TVA seule",
+        "desc": "Pour les entreprises assujetties à la TVA qui déclarent trimestriellement via MTD.",
+        "features": [
+          "Préparation illimitée des déclarations de TVA",
+          "Soumissions trimestrielles MTD à HMRC",
+          "Rappels d'échéance",
+          "Explications claires pour chaque case",
+          "Assistance par e-mail"
+        ],
+        "cta": "Commencer"
+      },
+      "incomeTax": {
+        "name": "Impôt sur le revenu seul",
+        "desc": "Pour les indépendants et propriétaires bailleurs qui déclarent via Self Assessment / MTD.",
+        "features": [
+          "Préparation du Self Assessment",
+          "Mises à jour trimestrielles MTD",
+          "Rappels d'échéance",
+          "Explications en langage clair",
+          "Assistance par e-mail"
+        ],
+        "cta": "Commencer"
+      },
+      "bundle": {
+        "name": "Forfait combiné",
+        "desc": "TVA + impôt sur le revenu réunis, pour un seul tarif annuel simple.",
+        "features": [
+          "Tout ce qui est inclus dans TVA seule",
+          "Tout ce qui est inclus dans Impôt sur le revenu seul",
+          "Assistance par e-mail prioritaire",
+          "Économisez 9,99 £/an par rapport à un achat séparé"
+        ],
+        "cta": "Commencer",
+        "badge": "Meilleur rapport qualité-prix"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Déclaration de l'impôt sur les sociétés pour les sociétés à responsabilité limitée. Sans abonnement.",
+        "features": [
+          "Préparation et soumission du CT600",
+          "Importez vos comptes, on s'occupe du reste",
+          "Frais unique par déclaration",
+          "Assistance par e-mail"
+        ],
+        "cta": "Commencer"
+      }
+    },
+    "comparison": {
+      "heading": "Comparer les forfaits",
+      "featureCol": "Fonctionnalité",
+      "priority": "Priorité",
+      "rows": {
+        "vatPrep": "Préparation des déclarations de TVA",
+        "incomeTax": "Impôt sur le revenu / Self Assessment",
+        "corpTax": "Impôt sur les sociétés (CT600)",
+        "mtdSubmissions": "Soumissions trimestrielles MTD",
+        "deadlineReminders": "Rappels d'échéance",
+        "guidance": "Explications en langage clair",
+        "emailSupport": "Assistance par e-mail"
+      }
+    },
+    "faqHeading": "Questions sur les tarifs",
+    "cta": {
+      "title": "Prêt à déclarer en toute confiance ?",
+      "subtitle": "Créez votre compte gratuit dès aujourd'hui - aucune carte requise avant votre soumission.",
+      "button": "Démarrer gratuitement"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "Comment ça marche | TaxCorn",
+      "description": "Découvrez précisément comment fonctionne TaxCorn : créez un compte, connectez HMRC en toute sécurité, préparez votre déclaration, vérifiez-la et soumettez-la - en cinq étapes simples."
+    },
+    "hero": {
+      "title": "Comment fonctionne TaxCorn",
+      "subtitle": "Cinq étapes simples, de l'inscription à la soumission. Sans jargon, sans tâtonnement."
+    },
+    "steps": {
+      "create": {
+        "title": "Créez votre compte gratuit",
+        "desc": "Inscrivez-vous en moins d'une minute avec votre e-mail - aucune carte requise. Dites-nous en un peu plus sur votre activité pour que nous puissions personnaliser votre tableau de bord."
+      },
+      "connect": {
+        "title": "Connectez-vous à HMRC",
+        "desc": "Reliez votre compte Government Gateway en toute sécurité grâce à la connexion OAuth propre à HMRC. Vos identifiants ne transitent jamais par les serveurs de TaxCorn."
+      },
+      "prepare": {
+        "title": "Préparez votre déclaration",
+        "desc": "Renseignez vos chiffres avec une validation en temps réel et une aide en langage clair pour chaque case. Nous signalons tout ce qui semble incohérent avant que vous ne soumettiez."
+      },
+      "review": {
+        "title": "Vérifiez en toute confiance",
+        "desc": "Consultez un résumé complet de ce que vous allez déclarer, mis en regard des exigences de HMRC, avant tout envoi."
+      },
+      "submit": {
+        "title": "Soumettez en quelques minutes",
+        "desc": "Envoyez directement à l'API Making Tax Digital de HMRC et recevez instantanément votre confirmation et votre numéro de référence."
+      }
+    },
+    "security": {
+      "heading": "Une sécurité de niveau bancaire",
+      "subtitle": "Votre connexion à HMRC et vos données financières sont protégées à chaque étape.",
+      "oauth": {
+        "title": "OAuth 2.0, toujours",
+        "desc": "Vous vous connectez à HMRC sur le site officiel de HMRC. TaxCorn ne reçoit qu'un jeton d'autorisation à portée limitée, jamais votre mot de passe."
+      },
+      "encryption": {
+        "title": "Chiffrement 256 bits",
+        "desc": "Toutes les données en transit sont protégées par un chiffrement SSL 256 bits, et vos jetons HMRC sont chiffrés au repos avec AES-256."
+      },
+      "noSell": {
+        "title": "Nous ne vendons jamais vos données",
+        "desc": "Vos informations financières vous appartiennent. Nous sommes entièrement conformes au RGPD et ne partageons ni ne vendons jamais vos données à des tiers."
+      }
+    },
+    "calendar": {
+      "heading": "Calendrier des échéances MTD 2025/26",
+      "subtitle": "Échéances des mises à jour trimestrielles MTD de l'impôt sur le revenu pour l'année fiscale 2025/26.",
+      "q1": "T1 : 6 avr. – 5 juil. 2025",
+      "q2": "T2 : 6 juil. – 5 oct. 2025",
+      "q3": "T3 : 6 oct. 2025 – 5 janv. 2026",
+      "q4": "T4 : 6 janv. – 5 avr. 2026"
+    },
+    "cta": {
+      "title": "Voyez par vous-même",
+      "subtitle": "Créez un compte gratuit et connectez HMRC en moins de deux minutes.",
+      "button": "Commencer gratuitement"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "À propos de nous | TaxCorn",
+      "description": "TaxCorn a été conçu pour rendre la déclaration fiscale au Royaume-Uni simple, honnête et sans stress pour les indépendants, les propriétaires bailleurs et les petites entreprises."
+    },
+    "hero": {
+      "title": "La déclaration fiscale, bien faite",
+      "desc": "TaxCorn est né d'une idée simple : déclarer ses impôts ne devrait pas être une corvée, et ne devrait certainement pas exiger un diplôme de comptabilité. Nous avons créé l'outil que nous aurions aimé avoir - langage clair, tarifs honnêtes et soumission directe à HMRC, le tout au même endroit."
+    },
+    "values": {
+      "heading": "Ce que nous défendons",
+      "plainEnglish": {
+        "title": "Un langage clair, toujours",
+        "desc": "Pas de jargon, pas de vocabulaire administratif compliqué. Nous expliquons chaque case avec les mots que vous emploieriez entre amis."
+      },
+      "honestPricing": {
+        "title": "Des tarifs honnêtes",
+        "desc": "Un prix juste, annoncé d'avance. Aucun frais caché, aucune surprise au moment de soumettre."
+      },
+      "realPeople": {
+        "title": "Conçu pour de vraies personnes",
+        "desc": "Indépendants, propriétaires bailleurs et petits entrepreneurs - pas des comptables. TaxCorn est fait pour vous."
+      }
+    },
+    "story": {
+      "heading": "Notre histoire",
+      "p1": "TaxCorn est né après avoir vu trop de petits entrepreneurs payer des centaines de livres par an pour des logiciels fiscaux qui les laissaient malgré tout perdus face à ce qu'ils soumettaient réellement.",
+      "p2": "Nous avons voulu créer une plateforme compatible Making Tax Digital de HMRC, à un prix bien plus accessible, qui explique chaque chiffre en langage clair et vous laisse le contrôle total de votre connexion à HMRC - via OAuth sécurisé, sans jamais partager votre mot de passe Government Gateway.",
+      "p3": "Aujourd'hui, TaxCorn aide les indépendants, les propriétaires bailleurs et les petites sociétés à responsabilité limitée partout au Royaume-Uni à déclarer leur TVA, leur impôt sur le revenu et leur impôt sur les sociétés en toute confiance - un traitement VIP, sans le prix VIP."
+    },
+    "cta": {
+      "title": "Rejoignez des milliers de personnes qui déclarent plus intelligemment",
+      "button": "Commencer gratuitement"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Nous contacter | TaxCorn",
+      "description": "Contactez l'équipe TaxCorn - nous sommes là pour répondre à vos questions sur la déclaration de TVA, d'impôt sur le revenu et d'impôt sur les sociétés."
+    },
+    "hero": {
+      "title": "Contactez-nous",
+      "subtitle": "Des questions sur les tarifs, la déclaration ou votre compte ? Nous sommes ravis de vous aider."
+    },
+    "items": {
+      "email": {
+        "title": "Écrivez-nous",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Chat en direct",
+        "desc": "Disponible sur votre tableau de bord une fois connecté"
+      },
+      "response": {
+        "title": "Délai de réponse",
+        "desc": "Nous répondons sous un jour ouvré"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Nom complet",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Objet",
+    "subjectPlaceholder": "Question sur la déclaration de TVA",
+    "message": "Message",
+    "messagePlaceholder": "Dites-nous comment nous pouvons vous aider...",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "sendAnother": "Envoyer un autre message",
+    "successTitle": "Message envoyé",
+    "successDesc": "Merci de nous avoir contactés - nous vous répondrons sous un jour ouvré.",
+    "toastSuccess": "Message envoyé - nous vous répondrons sous un jour ouvré.",
+    "validation": {
+      "name": "Veuillez saisir votre nom complet",
+      "email": "Veuillez saisir une adresse e-mail valide",
+      "subject": "Veuillez saisir un objet",
+      "message": "Veuillez saisir un message d'au moins 10 caractères"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "Des guides en langage clair sur la TVA, l'impôt sur le revenu, l'impôt sur les sociétés et Making Tax Digital, par l'équipe TaxCorn."
+    },
+    "hero": {
+      "title": "Le blog TaxCorn",
+      "subtitle": "Des guides en langage clair sur la TVA, l'impôt sur le revenu, l'impôt sur les sociétés et Making Tax Digital."
+    },
+    "readMore": "Lire la suite",
+    "newsletter": {
+      "heading": "Ne manquez plus jamais une échéance ou un guide",
+      "subtitle": "Recevez des conseils fiscaux en langage clair et des rappels d'échéance dans votre boîte mail, environ une fois par mois."
+    },
+    "post": {
+      "notFoundTitle": "Article introuvable | TaxCorn",
+      "backToBlog": "Retour au blog",
+      "relatedHeading": "Articles similaires"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "vous@exemple.com",
+    "ariaLabel": "Adresse e-mail",
+    "subscribe": "S'abonner",
+    "toastSuccess": "Vous êtes abonné ! Surveillez votre boîte mail pour nos conseils fiscaux."
+  },
+  "login": {
+    "meta": {
+      "title": "Connexion | TaxCorn"
+    },
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "ex. sarah@example.co.uk",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "Saisissez votre mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "rememberMe": "Se souvenir de moi",
+    "loggingIn": "Connexion en cours...",
+    "logIn": "Connexion",
+    "or": "ou",
+    "continueGoogle": "Continuer avec Google",
+    "googleComingSoon": "La connexion avec Google arrive bientôt.",
+    "noAccount": "Pas encore de compte ?",
+    "getStartedFree": "Commencer gratuitement",
+    "sslEncrypted": "Chiffrement SSL",
+    "gdprCompliant": "Conforme au RGPD",
+    "sideBadge": "La confiance des entreprises britanniques",
+    "sideTitle": "Déclarez vos impôts au Royaume-Uni en quelques minutes",
+    "sideSubtitle": "TVA, impôt sur le revenu et impôt sur les sociétés, déclarés directement à HMRC - en langage clair, sans jargon, sans mauvaise surprise.",
+    "toastWelcome": "Content de vous revoir ! Redirection vers votre tableau de bord...",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "validation": {
+      "email": "Veuillez saisir une adresse e-mail valide",
+      "password": "Veuillez saisir votre mot de passe",
+      "invalidCredentials": "E-mail ou mot de passe incorrect."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Créez votre compte gratuit | TaxCorn",
+      "description": "Inscrivez-vous à TaxCorn en quelques minutes - aucune carte requise. Connectez HMRC et commencez à déclarer votre TVA, votre impôt sur le revenu ou votre impôt sur les sociétés dès aujourd'hui."
+    },
+    "stepLabels": {
+      "account": "Votre compte",
+      "business": "Votre entreprise",
+      "services": "Vos services"
+    },
+    "success": {
+      "title": "Bienvenue chez TaxCorn !",
+      "subtitle": "Votre compte gratuit a été créé. Redirection vers la connexion..."
+    },
+    "toastSuccess": "Compte créé ! Redirection vers la connexion...",
+    "step1": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "ex. Sarah Mitchell",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "ex. sarah@example.co.uk",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Créez un mot de passe",
+      "confirmPassword": "Confirmez le mot de passe",
+      "confirmPasswordPlaceholder": "Saisissez à nouveau votre mot de passe",
+      "agreeTerms": "J'accepte les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>",
+      "continue": "Continuer",
+      "or": "ou",
+      "signUpGoogle": "S'inscrire avec Google",
+      "googleComingSoon": "L'inscription avec Google arrive bientôt.",
+      "strength": {
+        "tooWeak": "Trop faible",
+        "weak": "Faible",
+        "fair": "Moyen",
+        "good": "Bon",
+        "strong": "Fort"
+      },
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "validation": {
+        "fullName": "Veuillez saisir votre nom complet",
+        "email": "Veuillez saisir une adresse e-mail valide",
+        "password": "Le mot de passe doit contenir au moins 8 caractères",
+        "confirmPassword": "Les mots de passe ne correspondent pas",
+        "agreeTerms": "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité"
+      }
+    },
+    "step2": {
+      "businessName": "Nom de l'entreprise / nom commercial",
+      "businessNamePlaceholder": "ex. Osei Plumbing & Heating",
+      "businessType": "Type d'entreprise",
+      "businessTypePlaceholder": "Sélectionnez le type d'entreprise",
+      "businessTypes": {
+        "soleTrader": "Indépendant",
+        "limitedCompany": "Société à responsabilité limitée",
+        "landlord": "Propriétaire bailleur",
+        "partnership": "Partenariat"
+      },
+      "utr": "Numéro UTR (facultatif)",
+      "utrPlaceholder": "ex. 1234567890",
+      "vatNumber": "Numéro de TVA (facultatif)",
+      "vatNumberPlaceholder": "ex. GB123456789",
+      "companyNumber": "Numéro d'immatriculation de l'entreprise",
+      "companyNumberPlaceholder": "ex. 12345678",
+      "back": "Retour",
+      "continue": "Continuer",
+      "validation": {
+        "businessName": "Veuillez saisir le nom de votre entreprise ou votre nom commercial",
+        "businessType": "Veuillez sélectionner un type d'entreprise"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Quels impôts devez-vous déclarer ?",
+      "services": {
+        "vat": "Déclarations de TVA",
+        "incomeTax": "Impôt sur le revenu / Self Assessment",
+        "corpTax": "Impôt sur les sociétés (CT600)"
+      },
+      "bundlePrice": "Prix du forfait combiné",
+      "estimatedTotal": "Total estimé",
+      "bundleSavings": "Vous économisez 9,99 £/an avec le forfait TVA + impôt sur le revenu",
+      "noCardNote": "Aucune carte requise - commencez gratuitement et payez seulement au moment de soumettre.",
+      "back": "Retour",
+      "createAccount": "Créer un compte gratuit",
+      "validation": {
+        "services": "Veuillez sélectionner au moins un service"
+      }
+    },
+    "alreadyHaveAccount": "Vous avez déjà un compte ?",
+    "logIn": "Connexion"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Mot de passe oublié | TaxCorn"
+    },
+    "title": "Mot de passe oublié ?",
+    "subtitle": "Saisissez votre adresse e-mail et nous vous enverrons un lien pour le réinitialiser.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "ex. sarah@example.co.uk",
+    "sendResetLink": "Envoyer le lien de réinitialisation",
+    "sending": "Envoi en cours...",
+    "backToLogin": "Retour à la connexion",
+    "sentTitle": "Vérifiez vos e-mails",
+    "sentDesc": "Nous avons envoyé un lien de réinitialisation du mot de passe à {email}. Le lien expire dans 60 minutes.",
+    "validation": {
+      "email": "Veuillez saisir une adresse e-mail valide"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Réinitialiser le mot de passe | TaxCorn"
+    },
+    "title": "Définissez un nouveau mot de passe",
+    "subtitle": "Choisissez un mot de passe fort d'au moins 8 caractères.",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Saisissez un nouveau mot de passe",
+    "confirmPassword": "Confirmez le mot de passe",
+    "confirmPasswordPlaceholder": "Saisissez à nouveau votre mot de passe",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "resetting": "Réinitialisation en cours...",
+    "toastSuccess": "Votre mot de passe a été réinitialisé.",
+    "doneTitle": "Mot de passe réinitialisé",
+    "doneDesc": "Redirection vers la connexion...",
+    "backToLogin": "Retour à la connexion",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "validation": {
+      "password": "Le mot de passe doit contenir au moins 8 caractères",
+      "confirmPassword": "Veuillez confirmer votre mot de passe",
+      "passwordsMismatch": "Les mots de passe ne correspondent pas"
+    }
+  },
+  "notFound": {
+    "title": "On dirait que cette page a pris un mauvais tournant",
+    "subtitle": "Remettons-vous sur la bonne voie.",
+    "goHome": "Retour à l'accueil",
+    "goDashboard": "Aller au tableau de bord"
+  },
+  "error": {
+    "title": "Une erreur s'est produite de notre côté",
+    "subtitle": "Notre équipe a été informée. Merci de réessayer ou de contacter <email>support@taxcorn.co.uk</email>.",
+    "tryAgain": "Réessayer",
+    "goHome": "Retour à l'accueil"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {en retard de # jour} other {en retard de # jours}}",
+    "dueToday": "Échéance aujourd'hui",
+    "remaining": "{count, plural, one {# jour restant} other {# jours restants}}",
+    "dueLabel": "échéance le {date}",
+    "startReturn": "Démarrer la déclaration"
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "立即开始",
+    "getStartedFree": "免费开始使用",
+    "login": "登录",
+    "logIn": "登录",
+    "signIn": "登录",
+    "slogan": "几分钟内完成英国税务申报",
+    "startFreeToday": "立即免费开始",
+    "dashboard": "控制台"
+  },
+  "nav": {
+    "howItWorks": "使用流程",
+    "pricing": "价格方案",
+    "resources": "资源中心",
+    "about": "关于我们",
+    "contact": "联系我们"
+  },
+  "footer": {
+    "tagline": "几分钟内完成英国税务申报",
+    "description": "面向英国个体经营者、房东和小型企业的高端、通俗易懂的税务申报服务。",
+    "columns": {
+      "product": {
+        "title": "产品",
+        "features": "功能特性",
+        "pricing": "价格方案",
+        "howItWorks": "使用流程",
+        "blog": "博客"
+      },
+      "support": {
+        "title": "支持",
+        "helpCentre": "帮助中心",
+        "contact": "联系我们",
+        "systemStatus": "系统状态"
+      },
+      "legal": {
+        "title": "法律信息",
+        "privacyPolicy": "隐私政策",
+        "termsOfService": "服务条款",
+        "cookiePolicy": "Cookie 政策"
+      },
+      "company": {
+        "title": "公司",
+        "about": "关于我们",
+        "security": "安全保障"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. 保留所有权利。",
+    "trust": {
+      "mtd": "已就绪 Making Tax Digital",
+      "ssl": "256 位 SSL 加密",
+      "gdpr": "符合 GDPR 规定"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | 几分钟内完成英国税务申报",
+      "description": "更智能、更简单地直接向 HMRC 申报增值税（VAT）、个人所得税和公司税。每年低至 £19.99 起，兼容 HMRC MTD，开始使用无需信用卡。"
+    },
+    "hero": {
+      "title": "几分钟内完成英国税务申报",
+      "subtitle": "更智能、更简单地直接向 HMRC 申报增值税（VAT）、个人所得税和公司税 -  - 语言通俗易懂，没有专业术语，没有意外。",
+      "ctaPrimary": "免费开始使用",
+      "ctaSecondary": "查看使用流程"
+    },
+    "trust": {
+      "mtd": "已就绪 Making Tax Digital",
+      "encryption": "256 位加密",
+      "noCard": "无需信用卡",
+      "gdpr": "符合 GDPR 规定"
+    },
+    "services": {
+      "heading": "保持合规所需的一切",
+      "subheading": "三项服务，一个简单平台。免费准备，提交时才付费。",
+      "vat": {
+        "title": "增值税（VAT）申报",
+        "desc": "直接向 HMRC 提交您的季度增值税申报表，每个填写项都有通俗易懂的指引。",
+        "price": "每年低至 £19.99 起"
+      },
+      "incomeTax": {
+        "title": "个人所得税",
+        "desc": "为个体经营者和房东简化自我评估（Self Assessment）和 MTD 季度更新。",
+        "price": "每年低至 £19.99 起"
+      },
+      "corpTax": {
+        "title": "公司税",
+        "desc": "放心提交您的 CT600 申报表 -  - 上传您的账目，剩下的交给我们处理。",
+        "price": "每次申报 £49.99"
+      }
+    },
+    "pricingPreview": {
+      "badge": "每年低至 £19.99 起",
+      "title": "高端税务申报，价格公开透明",
+      "subtitle": "没有隐藏费用。准备阶段无需信用卡。在向 HMRC 提交任何内容之前，您可以清楚地看到需要支付的金额。",
+      "cta": "查看完整价格"
+    },
+    "howItWorks": {
+      "heading": "三个步骤，就是这么简单。",
+      "connect": {
+        "title": "连接 HMRC",
+        "desc": "在一分钟内安全地关联您的 Government Gateway 账户。"
+      },
+      "prepare": {
+        "title": "准备申报表",
+        "desc": "输入您的数据，每一步都有实时核查和通俗易懂的帮助说明。"
+      },
+      "submit": {
+        "title": "几分钟内提交",
+        "desc": "直接发送至 HMRC，即时获取您的参考编号。"
+      }
+    },
+    "testimonials": {
+      "heading": "深受英国企业信赖",
+      "sarah": {
+        "role": "个体经营者，布里斯托",
+        "quote": "我以前很怕申报增值税。TaxCorn 让我在不到十分钟内就完成了提交，而且我真正理解了每一个填写项的含义。"
+      },
+      "james": {
+        "role": "房东，曼彻斯特",
+        "quote": "终于有一款用通俗语言讲解的税务工具了。仅凭截止日期提醒，我就两次避免了罚款。"
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "连接 HMRC 的过程让人感觉非常安全，整个团队都很喜欢现在申报公司税的速度。"
+      }
+    },
+    "deadlineBanner": {
+      "heading": "不要错过您的下一个 MTD 截止日期",
+      "periodTitle": "个人所得税季度更新 - 2025/26 年度，第一季度"
+    },
+    "faqHeading": "常见问题",
+    "cta": {
+      "title": "让您的税务享受 VIP 级服务",
+      "subtitle": "立即免费开始 -  - 无需信用卡，几分钟内准备好您的申报表。",
+      "button": "立即免费开始"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "什么是 Making Tax Digital（MTD，数字化纳税）？",
+        "a": "MTD 是 HMRC 推出的举措，要求已注册增值税的企业，以及自 2026 年 4 月起许多个体经营者和房东，使用 TaxCorn 等经批准的软件进行电子记账并提交纳税申报表。"
+      },
+      "recognition": {
+        "q": "TaxCorn 是否获得 HMRC 的官方认可？",
+        "a": "是的。TaxCorn 基于 HMRC 的 Making Tax Digital API 构建，并遵循 MTD 兼容软件所要求的所有防欺诈和安全标准。"
+      },
+      "card": {
+        "q": "注册时需要信用卡吗？",
+        "a": "不需要。您可以创建免费账户、连接您的 HMRC Government Gateway，并在不输入任何银行卡信息的情况下准备申报表。只有在您准备提交时才需要付费。"
+      },
+      "cost": {
+        "q": "使用 TaxCorn 需要多少费用？",
+        "a": "单独申报增值税或个人所得税每年低至 £19.99 起，增值税 + 个人所得税组合套餐为每年 £29.99，公司税（CT600）为每次申报 £49.99，无需订阅。"
+      },
+      "dataSafety": {
+        "q": "我的数据在 TaxCorn 上安全吗？",
+        "a": "是的。我们对所有传输中的数据使用 256 位 SSL 加密，对存储的 HMRC 令牌使用 AES-256 加密，并且绝不出售您的数据。我们完全符合 GDPR 规定。"
+      },
+      "gatewayPassword": {
+        "q": "TaxCorn 会看到我的 Government Gateway 密码吗？",
+        "a": "绝对不会。您的 HMRC 登录通过安全的 OAuth 2.0 直接在 HMRC 官网上完成。TaxCorn 只会收到一个权限令牌，绝不会获取您的密码。"
+      },
+      "mobile": {
+        "q": "我可以在手机上使用 TaxCorn 吗？",
+        "a": "可以。TaxCorn 完全针对移动端进行了优化，您可以在手机、平板电脑或桌面设备上以同样出色的体验准备并提交申报表。"
+      },
+      "deadlineMiss": {
+        "q": "如果我错过了截止日期会怎样？",
+        "a": "TaxCorn 会在每个截止日期前 30 天、7 天和 1 天发送邮件提醒，确保您不会措手不及。如果您确实错过了，我们会帮助您尽快申报，以尽量减少罚款。"
+      },
+      "disconnect": {
+        "q": "我可以随时断开与 HMRC 账户的连接吗？",
+        "a": "可以，您可以随时在控制面板中撤销连接。这样做不会影响您的申报记录或账户。"
+      },
+      "moneyBack": {
+        "q": "你们提供退款保证吗？",
+        "a": "是的 -  - 每个付费方案都附带 30 天无条件退款保证。"
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "价格方案 | TaxCorn",
+      "description": "增值税（VAT）、个人所得税和公司税申报，价格公开透明。每年低至 £19.99 起，开始使用无需信用卡，30 天无条件退款保证。"
+    },
+    "hero": {
+      "title": "公开透明的诚信定价",
+      "subtitle": "没有隐藏费用，没有意外。免费准备您的申报表 -  - 只有在准备好向 HMRC 提交时才付费。"
+    },
+    "guarantee": "30 天无条件退款保证",
+    "plans": {
+      "vat": {
+        "name": "仅增值税",
+        "desc": "适用于需要按季度提交 MTD 申报表的增值税注册企业。",
+        "features": [
+          "无限次增值税申报表准备",
+          "季度 MTD 提交至 HMRC",
+          "截止日期提醒",
+          "通俗易懂的填写指引",
+          "邮件支持"
+        ],
+        "cta": "立即开始"
+      },
+      "incomeTax": {
+        "name": "仅个人所得税",
+        "desc": "适用于申报自我评估（Self Assessment）/MTD 的个体经营者和房东。",
+        "features": [
+          "自我评估准备",
+          "MTD 季度更新",
+          "截止日期提醒",
+          "通俗易懂的指引",
+          "邮件支持"
+        ],
+        "cta": "立即开始"
+      },
+      "bundle": {
+        "name": "组合套餐",
+        "desc": "增值税 + 个人所得税一体化服务，只需一笔简单的年费。",
+        "features": [
+          "包含仅增值税方案的所有功能",
+          "包含仅个人所得税方案的所有功能",
+          "优先邮件支持",
+          "相比单独购买每年节省 £9.99"
+        ],
+        "cta": "立即开始",
+        "badge": "超值之选"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "适用于有限公司的公司税申报，无需订阅。",
+        "features": [
+          "CT600 准备与提交",
+          "上传账目，剩下的交给我们处理",
+          "按次申报一次性收费",
+          "邮件支持"
+        ],
+        "cta": "立即开始"
+      }
+    },
+    "comparison": {
+      "heading": "方案对比",
+      "featureCol": "功能",
+      "priority": "优先",
+      "rows": {
+        "vatPrep": "增值税申报表准备",
+        "incomeTax": "个人所得税 / 自我评估",
+        "corpTax": "公司税（CT600）",
+        "mtdSubmissions": "MTD 季度提交",
+        "deadlineReminders": "截止日期提醒",
+        "guidance": "通俗易懂的指引",
+        "emailSupport": "邮件支持"
+      }
+    },
+    "faqHeading": "价格常见问题",
+    "cta": {
+      "title": "准备好放心申报了吗？",
+      "subtitle": "立即创建您的免费账户 -  - 在提交之前无需信用卡。",
+      "button": "立即免费开始"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "使用流程 | TaxCorn",
+      "description": "了解 TaxCorn 的具体使用流程：创建账户、安全连接 HMRC、准备申报表、审核并提交 -  - 五个简单步骤。"
+    },
+    "hero": {
+      "title": "TaxCorn 的使用流程",
+      "subtitle": "从注册到提交，五个简单步骤。没有专业术语，无需猜测。"
+    },
+    "steps": {
+      "create": {
+        "title": "创建您的免费账户",
+        "desc": "使用您的邮箱在一分钟内完成注册 -  - 无需信用卡。向我们简单介绍您的业务，以便为您定制专属控制面板。"
+      },
+      "connect": {
+        "title": "连接 HMRC",
+        "desc": "使用 HMRC 自身的 OAuth 登录，安全地关联您的 Government Gateway 账户。您的登录凭据绝不会经过 TaxCorn 的服务器。"
+      },
+      "prepare": {
+        "title": "准备您的申报表",
+        "desc": "输入您的数据，每个填写项都有实时验证和通俗易懂的帮助说明。在您提交之前，我们会标记出任何看起来有问题的地方。"
+      },
+      "review": {
+        "title": "放心审核",
+        "desc": "在发送任何内容之前，查看您即将申报内容的完整摘要，并与 HMRC 的要求逐项对照。"
+      },
+      "submit": {
+        "title": "几分钟内提交",
+        "desc": "直接发送至 HMRC 的 Making Tax Digital API，即时收到确认信息和参考编号。"
+      }
+    },
+    "security": {
+      "heading": "基于银行级安全标准构建",
+      "subtitle": "您的 HMRC 连接和财务数据在每一步都受到保护。",
+      "oauth": {
+        "title": "始终采用 OAuth 2.0",
+        "desc": "您在 HMRC 自己的网站上登录 HMRC。TaxCorn 仅会收到一个限定范围的权限令牌，绝不会获取您的密码。"
+      },
+      "encryption": {
+        "title": "256 位加密",
+        "desc": "所有传输中的数据均通过 256 位 SSL 保护，您的 HMRC 令牌在存储时使用 AES-256 加密。"
+      },
+      "noSell": {
+        "title": "我们绝不出售您的数据",
+        "desc": "您的财务信息归您所有。我们完全符合 GDPR 规定，绝不与第三方共享或出售您的数据。"
+      }
+    },
+    "calendar": {
+      "heading": "2025/26 年度 MTD 截止日期日历",
+      "subtitle": "2025/26 税务年度的季度个人所得税 MTD 更新截止日期。",
+      "q1": "第一季度：2025 年 4 月 6 日 – 7 月 5 日",
+      "q2": "第二季度：2025 年 7 月 6 日 – 10 月 5 日",
+      "q3": "第三季度：2025 年 10 月 6 日 – 2026 年 1 月 5 日",
+      "q4": "第四季度：2026 年 1 月 6 日 – 4 月 5 日"
+    },
+    "cta": {
+      "title": "亲自体验一下",
+      "subtitle": "创建免费账户，两分钟内连接 HMRC。",
+      "button": "免费开始使用"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "关于我们 | TaxCorn",
+      "description": "TaxCorn 致力于让英国个体经营者、房东和小型企业的税务申报变得简单、诚信、无压力。"
+    },
+    "hero": {
+      "title": "税务申报，做得对",
+      "desc": "TaxCorn 源于一个简单的想法：申报税务不应该像做苦差事一样，更不应该需要会计学位才能完成。我们打造了自己一直期待的工具 -  - 通俗易懂的语言、诚信透明的定价，以及一站式直接向 HMRC 提交申报。"
+    },
+    "values": {
+      "heading": "我们的坚持",
+      "plainEnglish": {
+        "title": "始终使用通俗语言",
+        "desc": "没有专业术语，没有让人费解的 HMRC 官方用语。我们用像跟朋友聊天一样的语言解释每一个填写项。"
+      },
+      "honestPricing": {
+        "title": "诚信定价",
+        "desc": "预先明示的单一公平价格。提交时不会有隐藏费用，也不会有意外收费。"
+      },
+      "realPeople": {
+        "title": "为真实的普通人打造",
+        "desc": "个体经营者、房东和小企业主 -  - 而非会计师。TaxCorn 就是为您而生。"
+      }
+    },
+    "story": {
+      "heading": "我们的故事",
+      "p1": "TaxCorn 的诞生源于我们看到太多小企业主每年为税务软件支付数百英镑，却仍然搞不清楚自己实际提交的是什么内容。",
+      "p2": "我们着手打造一个兼容 HMRC Making Tax Digital 的平台，价格仅为原来的一小部分，用通俗易懂的语言解释每一个数字，并让您完全掌控自己与 HMRC 的连接 -  - 使用安全的 OAuth，绝不共享您的 Government Gateway 密码。",
+      "p3": "如今，TaxCorn 正帮助英国各地的个体经营者、房东和小型有限公司放心申报增值税、个人所得税和公司税 -  - 享受 VIP 级服务，却无需支付 VIP 级价格。"
+    },
+    "cta": {
+      "title": "加入数千名以更智能方式申报税务的用户",
+      "button": "免费开始使用"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "联系我们 | TaxCorn",
+      "description": "联系 TaxCorn 团队 -  - 我们随时为您解答关于增值税、个人所得税和公司税申报的问题。"
+    },
+    "hero": {
+      "title": "联系我们",
+      "subtitle": "对价格方案、申报流程或您的账户有疑问？我们很乐意为您提供帮助。"
+    },
+    "items": {
+      "email": {
+        "title": "给我们发邮件",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "在线客服",
+        "desc": "登录后可在控制面板中使用"
+      },
+      "response": {
+        "title": "响应时间",
+        "desc": "我们会在一个工作日内回复"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "姓名",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "电子邮箱",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "主题",
+    "subjectPlaceholder": "关于增值税申报的问题",
+    "message": "留言内容",
+    "messagePlaceholder": "告诉我们可以如何帮助您……",
+    "send": "发送消息",
+    "sending": "发送中……",
+    "sendAnother": "再发送一条消息",
+    "successTitle": "消息已发送",
+    "successDesc": "感谢您的联系 -  - 我们会在一个工作日内回复您。",
+    "toastSuccess": "消息已发送 -  - 我们会在一个工作日内回复您。",
+    "validation": {
+      "name": "请输入您的姓名",
+      "email": "请输入有效的电子邮箱地址",
+      "subject": "请输入主题",
+      "message": "请输入至少 10 个字符的留言内容"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "博客 | TaxCorn",
+      "description": "来自 TaxCorn 团队的关于增值税、个人所得税、公司税和 Making Tax Digital 的通俗易懂指南。"
+    },
+    "hero": {
+      "title": "TaxCorn 博客",
+      "subtitle": "关于增值税、个人所得税、公司税和 Making Tax Digital 的通俗易懂指南。"
+    },
+    "readMore": "阅读更多",
+    "newsletter": {
+      "heading": "不错过任何截止日期或指南",
+      "subtitle": "大约每月一次，将通俗易懂的税务小贴士和截止日期提醒发送到您的邮箱。"
+    },
+    "post": {
+      "notFoundTitle": "未找到文章 | TaxCorn",
+      "backToBlog": "返回博客",
+      "relatedHeading": "相关文章"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "you@example.com",
+    "ariaLabel": "电子邮箱",
+    "subscribe": "订阅",
+    "toastSuccess": "订阅成功！留意您邮箱中的税务小贴士。"
+  },
+  "login": {
+    "meta": {
+      "title": "登录 | TaxCorn"
+    },
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "例如 sarah@example.co.uk",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "输入您的密码",
+    "forgotPassword": "忘记密码？",
+    "rememberMe": "记住我",
+    "loggingIn": "正在登录……",
+    "logIn": "登录",
+    "or": "或",
+    "continueGoogle": "使用 Google 继续",
+    "googleComingSoon": "Google 登录功能即将上线。",
+    "noAccount": "还没有账户？",
+    "getStartedFree": "免费开始使用",
+    "sslEncrypted": "SSL 加密",
+    "gdprCompliant": "符合 GDPR 规定",
+    "sideBadge": "深受英国企业信赖",
+    "sideTitle": "几分钟内完成英国税务申报",
+    "sideSubtitle": "增值税、个人所得税和公司税，直接向 HMRC 申报 -  - 语言通俗易懂，没有专业术语，没有意外。",
+    "toastWelcome": "欢迎回来！正在跳转至您的控制面板……",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "validation": {
+      "email": "请输入有效的电子邮箱地址",
+      "password": "请输入您的密码",
+      "invalidCredentials": "邮箱或密码不正确。"
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "创建您的免费账户 | TaxCorn",
+      "description": "几分钟内注册 TaxCorn -  - 无需信用卡。连接 HMRC，立即开始申报增值税、个人所得税或公司税。"
+    },
+    "stepLabels": {
+      "account": "您的账户",
+      "business": "您的企业",
+      "services": "您的服务"
+    },
+    "success": {
+      "title": "欢迎加入 TaxCorn！",
+      "subtitle": "您的免费账户已创建成功。正在跳转至登录页面……"
+    },
+    "toastSuccess": "账户创建成功！正在跳转至登录页面……",
+    "step1": {
+      "fullName": "姓名",
+      "fullNamePlaceholder": "例如 Sarah Mitchell",
+      "email": "电子邮箱",
+      "emailPlaceholder": "例如 sarah@example.co.uk",
+      "password": "密码",
+      "passwordPlaceholder": "创建一个密码",
+      "confirmPassword": "确认密码",
+      "confirmPasswordPlaceholder": "请再次输入您的密码",
+      "agreeTerms": "我同意<terms>服务条款</terms>和<privacy>隐私政策</privacy>",
+      "continue": "继续",
+      "or": "或",
+      "signUpGoogle": "使用 Google 注册",
+      "googleComingSoon": "Google 注册功能即将上线。",
+      "strength": {
+        "tooWeak": "非常弱",
+        "weak": "弱",
+        "fair": "一般",
+        "good": "良好",
+        "strong": "强"
+      },
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码",
+      "validation": {
+        "fullName": "请输入您的姓名",
+        "email": "请输入有效的电子邮箱地址",
+        "password": "密码长度至少为 8 个字符",
+        "confirmPassword": "两次输入的密码不一致",
+        "agreeTerms": "您必须同意服务条款和隐私政策"
+      }
+    },
+    "step2": {
+      "businessName": "企业 / 经营名称",
+      "businessNamePlaceholder": "例如 Osei Plumbing & Heating",
+      "businessType": "企业类型",
+      "businessTypePlaceholder": "请选择企业类型",
+      "businessTypes": {
+        "soleTrader": "个体经营者",
+        "limitedCompany": "有限公司",
+        "landlord": "房东",
+        "partnership": "合伙企业"
+      },
+      "utr": "UTR 编号（选填）",
+      "utrPlaceholder": "例如 1234567890",
+      "vatNumber": "增值税注册编号（选填）",
+      "vatNumberPlaceholder": "例如 GB123456789",
+      "companyNumber": "公司注册编号",
+      "companyNumberPlaceholder": "例如 12345678",
+      "back": "返回",
+      "continue": "继续",
+      "validation": {
+        "businessName": "请输入您的企业或经营名称",
+        "businessType": "请选择企业类型"
+      }
+    },
+    "step3": {
+      "servicesLabel": "您需要申报哪些税种？",
+      "services": {
+        "vat": "增值税申报",
+        "incomeTax": "个人所得税 / 自我评估",
+        "corpTax": "公司税（CT600）"
+      },
+      "bundlePrice": "组合套餐价格",
+      "estimatedTotal": "预估总额",
+      "bundleSavings": "选择增值税 + 个人所得税组合套餐，每年可节省 £9.99",
+      "noCardNote": "无需信用卡 -  - 免费开始使用，仅在提交时付费。",
+      "back": "返回",
+      "createAccount": "创建免费账户",
+      "validation": {
+        "services": "请至少选择一项服务"
+      }
+    },
+    "alreadyHaveAccount": "已经有账户了？",
+    "logIn": "登录"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "忘记密码 | TaxCorn"
+    },
+    "title": "忘记密码了？",
+    "subtitle": "输入您的电子邮箱地址，我们会向您发送重置密码的链接。",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "例如 sarah@example.co.uk",
+    "sendResetLink": "发送重置链接",
+    "sending": "发送中……",
+    "backToLogin": "返回登录",
+    "sentTitle": "请查收您的邮箱",
+    "sentDesc": "我们已向 {email} 发送了密码重置链接，该链接将在 60 分钟后失效。",
+    "validation": {
+      "email": "请输入有效的电子邮箱地址"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "重置密码 | TaxCorn"
+    },
+    "title": "设置新密码",
+    "subtitle": "请选择一个至少包含 8 个字符的高强度密码。",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "输入新密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "请再次输入您的密码",
+    "resetPassword": "重置密码",
+    "resetting": "正在重置……",
+    "toastSuccess": "您的密码已重置。",
+    "doneTitle": "密码重置成功",
+    "doneDesc": "正在跳转至登录页面……",
+    "backToLogin": "返回登录",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "validation": {
+      "password": "密码长度至少为 8 个字符",
+      "confirmPassword": "请确认您的密码",
+      "passwordsMismatch": "两次输入的密码不一致"
+    }
+  },
+  "notFound": {
+    "title": "看起来这个页面走错了方向",
+    "subtitle": "让我们带您回到正轨。",
+    "goHome": "返回首页",
+    "goDashboard": "前往控制面板"
+  },
+  "error": {
+    "title": "我们这边出了点问题",
+    "subtitle": "我们的团队已收到通知。请重试，或联系 <email>support@taxcorn.co.uk</email>。",
+    "tryAgain": "重试",
+    "goHome": "返回首页"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {已逾期 # 天} other {已逾期 # 天}}",
+    "dueToday": "今天截止",
+    "remaining": "{count, plural, one {剩余 # 天} other {剩余 # 天}}",
+    "dueLabel": "截止日期 {date}",
+    "startReturn": "开始申报"
+  }
+}

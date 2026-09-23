@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Dechrau Arni",
+    "getStartedFree": "Dechrau Am Ddim",
+    "login": "Mewngofnodi",
+    "logIn": "Mewngofnodi",
+    "signIn": "Mewngofnodi",
+    "slogan": "Cyflwynwch Eich Trethi DU Mewn Munudau",
+    "startFreeToday": "Dechreuwch Am Ddim Heddiw",
+    "dashboard": "Dangosfwrdd"
+  },
+  "nav": {
+    "howItWorks": "Sut Mae'n Gweithio",
+    "pricing": "Prisiau",
+    "resources": "Adnoddau",
+    "about": "Amdanom Ni",
+    "contact": "Cysylltu"
+  },
+  "footer": {
+    "tagline": "Cyflwynwch Eich Trethi DU Mewn Munudau",
+    "description": "Cyflwyno trethi safon premiwm, mewn Saesneg clir, ar gyfer unig fasnachwyr, landlordiaid a busnesau bach ledled y DU.",
+    "columns": {
+      "product": {
+        "title": "Cynnyrch",
+        "features": "Nodweddion",
+        "pricing": "Prisiau",
+        "howItWorks": "Sut Mae'n Gweithio",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Cymorth",
+        "helpCentre": "Canolfan Gymorth",
+        "contact": "Cysylltu",
+        "systemStatus": "Statws y System"
+      },
+      "legal": {
+        "title": "Cyfreithiol",
+        "privacyPolicy": "Polisi Preifatrwydd",
+        "termsOfService": "Telerau Gwasanaeth",
+        "cookiePolicy": "Polisi Cwcis"
+      },
+      "company": {
+        "title": "Cwmni",
+        "about": "Amdanom Ni",
+        "security": "Diogelwch"
+      }
+    },
+    "copyright": "© 2026 TaxCorn - taxcorn.co.uk. Cedwir pob hawl.",
+    "trust": {
+      "mtd": "Yn barod ar gyfer Making Tax Digital",
+      "ssl": "SSL 256-did",
+      "gdpr": "Yn Cydymffurfio â GDPR"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | Cyflwynwch Eich Trethi DU Mewn Munudau",
+      "description": "Y ffordd gallach a symlach o gyflwyno TAW, Treth Incwm a Threth Gorfforaeth yn uniongyrchol i CThEM. O £19.99/flwyddyn, yn cydymffurfio â MTD CThEM, dim angen cerdyn i ddechrau."
+    },
+    "hero": {
+      "title": "Cyflwynwch Eich Trethi DU Mewn Munudau",
+      "subtitle": "Y ffordd gallach a symlach o gyflwyno TAW, Treth Incwm a Threth Gorfforaeth yn uniongyrchol i CThEM - Saesneg clir, dim jargon, dim syrpreisys.",
+      "ctaPrimary": "Dechrau Am Ddim",
+      "ctaSecondary": "Gweld Sut Mae'n Gweithio"
+    },
+    "trust": {
+      "mtd": "Yn barod ar gyfer Making Tax Digital",
+      "encryption": "Amgryptio 256-did",
+      "noCard": "Dim Angen Cerdyn",
+      "gdpr": "Yn Cydymffurfio â GDPR"
+    },
+    "services": {
+      "heading": "Popeth sydd ei angen arnoch i gydymffurfio",
+      "subheading": "Tri gwasanaeth, un platfform syml. Paratowch am ddim, talwch dim ond wrth gyflwyno.",
+      "vat": {
+        "title": "Ffurflenni TAW",
+        "desc": "Cyflwynwch eich ffurflen TAW chwarterol yn uniongyrchol i CThEM gyda chanllawiau Saesneg clir ar gyfer pob blwch.",
+        "price": "o £19.99/flwyddyn"
+      },
+      "incomeTax": {
+        "title": "Treth Incwm",
+        "desc": "Hunanasesiad a diweddariadau chwarterol MTD ar gyfer unig fasnachwyr a landlordiaid, wedi'u symleiddio.",
+        "price": "o £19.99/flwyddyn"
+      },
+      "corpTax": {
+        "title": "Treth Gorfforaeth",
+        "desc": "Cyflwynwch eich CT600 yn hyderus - llwythwch eich cyfrifon i fyny a gadewch weddill y gwaith i ni.",
+        "price": "£49.99/cyflwyniad"
+      }
+    },
+    "pricingPreview": {
+      "badge": "O £19.99/flwyddyn",
+      "title": "Cyflwyno trethi premiwm, prisiau gonest",
+      "subtitle": "Dim ffioedd cudd. Dim angen cerdyn i baratoi. Gwelwch yn union beth fyddwch chi'n ei dalu cyn cyflwyno unrhyw beth i CThEM.",
+      "cta": "Gweld Y Prisiau Llawn"
+    },
+    "howItWorks": {
+      "heading": "Tri cham. Dyna i gyd.",
+      "connect": {
+        "title": "Cysylltu â CThEM",
+        "desc": "Cysylltwch eich cyfrif Porth y Llywodraeth yn ddiogel mewn llai na munud."
+      },
+      "prepare": {
+        "title": "Paratoi'r Ffurflen",
+        "desc": "Rhowch eich ffigurau gyda gwiriadau amser real a chymorth Saesneg clir ar bob cam."
+      },
+      "submit": {
+        "title": "Cyflwyno Mewn Munudau",
+        "desc": "Anfonwch yn uniongyrchol i CThEM a chael eich rhif cyfeirnod ar unwaith."
+      }
+    },
+    "testimonials": {
+      "heading": "Yn cael ei ymddiried gan fusnesau'r DU",
+      "sarah": {
+        "role": "Unig Fasnachwr, Bryste",
+        "quote": "Roeddwn i arfer arswydo ffurflenni TAW. Cyflwynodd TaxCorn fy un i mewn llai na deg munud, a deallais i wir bob blwch roeddwn i'n ei lenwi."
+      },
+      "james": {
+        "role": "Landlord, Manceinion",
+        "quote": "O'r diwedd, teclyn treth sy'n siarad Saesneg clir. Mae'r atgoffion terfyn amser ar eu pen eu hunain wedi fy achub rhag cosb ddwywaith."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "Roedd cysylltu â CThEM yn teimlo'n wirioneddol ddiogel ac mae'r tîm cyfan wrth eu bodd pa mor gyflym yw cyflwyno Treth Gorfforaeth erbyn hyn."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Peidiwch â cholli eich terfyn amser MTD nesaf",
+      "periodTitle": "Diweddariad Chwarterol Treth Incwm - 2025/26, Ch1"
+    },
+    "faqHeading": "Cwestiynau cyffredin",
+    "cta": {
+      "title": "Cael triniaeth VIP ar gyfer eich trethi",
+      "subtitle": "Dechreuwch am ddim heddiw - dim angen cerdyn, paratowch eich ffurflen mewn munudau.",
+      "button": "Dechreuwch Am Ddim Heddiw"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "Beth yw Troi Treth yn Ddigidol (MTD)?",
+        "a": "Mae MTD yn fenter gan CThEM sy'n ei gwneud yn ofynnol i fusnesau cofrestredig ar gyfer TAW, ac o Ebrill 2026 ymlaen, i lawer o unig fasnachwyr a landlordiaid, gadw cofnodion digidol a chyflwyno ffurflenni treth gan ddefnyddio meddalwedd gymeradwy fel TaxCorn."
+      },
+      "recognition": {
+        "q": "A yw TaxCorn wedi'i gydnabod yn swyddogol gan CThEM?",
+        "a": "Ydy. Mae TaxCorn wedi'i adeiladu yn erbyn API Troi Treth yn Ddigidol CThEM ac yn dilyn holl'r safonau atal twyll a diogelwch gofynnol ar gyfer meddalwedd sy'n cydymffurfio â MTD."
+      },
+      "card": {
+        "q": "A oes angen cerdyn credyd arnaf i gofrestru?",
+        "a": "Nac oes. Gallwch greu cyfrif am ddim, cysylltu â'ch Porth y Llywodraeth CThEM, a pharatoi eich ffurflen heb roi unrhyw fanylion cerdyn. Dim ond wrth i chi fod yn barod i gyflwyno y byddwch chi'n talu."
+      },
+      "cost": {
+        "q": "Faint mae TaxCorn yn ei gostio?",
+        "a": "Mae TAW neu Dreth Incwm ar eu pen eu hunain yn dechrau o £19.99/flwyddyn, mae'r pecyn TAW + Treth Incwm yn £29.99/flwyddyn, ac mae Treth Gorfforaeth (CT600) yn £49.99 y cyflwyniad heb angen tanysgrifiad."
+      },
+      "dataSafety": {
+        "q": "A yw fy nata'n ddiogel gyda TaxCorn?",
+        "a": "Ydy. Rydym yn defnyddio amgryptio SSL 256-did ar gyfer holl ddata wrth deithio, amgryptio AES-256 ar gyfer tocynnau CThEM sydd wedi'u storio, ac nid ydym byth yn gwerthu eich data. Rydym yn cydymffurfio'n llawn â GDPR."
+      },
+      "gatewayPassword": {
+        "q": "A yw TaxCorn yn gweld fy nghyfrinair Porth y Llywodraeth?",
+        "a": "Byth. Mae eich mewngofnodi CThEM yn digwydd yn uniongyrchol ar wefan CThEM ei hun trwy OAuth 2.0 diogel. Dim ond tocyn caniatâd y mae TaxCorn yn ei dderbyn, byth eich cyfrinair."
+      },
+      "mobile": {
+        "q": "A allaf ddefnyddio TaxCorn ar fy ffôn?",
+        "a": "Gallwch. Mae TaxCorn wedi'i optimeiddio'n llawn ar gyfer symudol fel y gallwch baratoi a chyflwyno ffurflenni o'ch ffôn, tabled neu gyfrifiadur bwrdd gwaith gyda'r un profiad gwych."
+      },
+      "deadlineMiss": {
+        "q": "Beth sy'n digwydd os byddaf yn colli terfyn amser?",
+        "a": "Mae TaxCorn yn anfon atgoffion e-bost 30, 7 ac 1 diwrnod cyn pob terfyn amser fel na chewch eich dal allan byth. Os byddwch chi'n colli un, byddwn ni'n eich helpu i gyflwyno cyn gynted â phosibl i leihau unrhyw gosb."
+      },
+      "disconnect": {
+        "q": "A allaf ddatgysylltu fy nghyfrif CThEM ar unrhyw adeg?",
+        "a": "Gallwch, gallwch ddiddymu'r cysylltiad ar unrhyw adeg o'ch dangosfwrdd. Nid yw gwneud hynny'n effeithio ar eich hanes cyflwyno na'ch cyfrif."
+      },
+      "moneyBack": {
+        "q": "A ydych chi'n cynnig gwarant ad-dalu arian?",
+        "a": "Ydym - mae pob cynllun taledig yn dod gyda gwarant ad-dalu arian 30 diwrnod, dim cwestiynau'n cael eu gofyn."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Prisiau | TaxCorn",
+      "description": "Prisiau gonest, tryloyw ar gyfer cyflwyno TAW, Treth Incwm a Threth Gorfforaeth. O £19.99/flwyddyn, dim angen cerdyn i ddechrau, gwarant ad-dalu arian 30 diwrnod."
+    },
+    "hero": {
+      "title": "Prisiau gonest, tryloyw",
+      "subtitle": "Dim ffioedd cudd. Dim syrpreisys. Paratowch eich ffurflen am ddim - dim ond talu wrth i chi fod yn barod i gyflwyno i CThEM."
+    },
+    "guarantee": "Gwarant ad-dalu arian 30 diwrnod, dim cwestiynau'n cael eu gofyn",
+    "plans": {
+      "vat": {
+        "name": "TAW Yn Unig",
+        "desc": "Ar gyfer busnesau cofrestredig ar gyfer TAW sy'n cyflwyno ffurflenni MTD chwarterol.",
+        "features": [
+          "Paratoi ffurflenni TAW diderfyn",
+          "Cyflwyniadau MTD chwarterol i CThEM",
+          "Atgoffion terfyn amser",
+          "Canllawiau blwch Saesneg clir",
+          "Cymorth e-bost"
+        ],
+        "cta": "Dechrau Arni"
+      },
+      "incomeTax": {
+        "name": "Treth Incwm Yn Unig",
+        "desc": "Ar gyfer unig fasnachwyr a landlordiaid sy'n cyflwyno Hunanasesiad / MTD.",
+        "features": [
+          "Paratoi Hunanasesiad",
+          "Diweddariadau chwarterol MTD",
+          "Atgoffion terfyn amser",
+          "Canllawiau Saesneg clir",
+          "Cymorth e-bost"
+        ],
+        "cta": "Dechrau Arni"
+      },
+      "bundle": {
+        "name": "Pecyn",
+        "desc": "TAW + Treth Incwm gyda'i gilydd, am un ffi flynyddol syml.",
+        "features": [
+          "Popeth sydd yn TAW Yn Unig",
+          "Popeth sydd yn Treth Incwm Yn Unig",
+          "Cymorth e-bost blaenoriaeth",
+          "Arbedwch £9.99/flwyddyn o gymharu â phrynu ar wahân"
+        ],
+        "cta": "Dechrau Arni",
+        "badge": "Gwerth Gorau"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Cyflwyno Treth Gorfforaeth ar gyfer cwmnïau cyfyngedig. Dim tanysgrifiad.",
+        "features": [
+          "Paratoi a chyflwyno CT600",
+          "Llwythwch eich cyfrifon i fyny, gadewch weddill y gwaith i ni",
+          "Ffi unigol fesul cyflwyniad",
+          "Cymorth e-bost"
+        ],
+        "cta": "Dechrau Arni"
+      }
+    },
+    "comparison": {
+      "heading": "Cymharwch gynlluniau",
+      "featureCol": "Nodwedd",
+      "priority": "Blaenoriaeth",
+      "rows": {
+        "vatPrep": "Paratoi ffurflen TAW",
+        "incomeTax": "Treth Incwm / Hunanasesiad",
+        "corpTax": "Treth Gorfforaeth (CT600)",
+        "mtdSubmissions": "Cyflwyniadau chwarterol MTD",
+        "deadlineReminders": "Atgoffion terfyn amser",
+        "guidance": "Canllawiau Saesneg clir",
+        "emailSupport": "Cymorth e-bost"
+      }
+    },
+    "faqHeading": "Cwestiynau am brisiau",
+    "cta": {
+      "title": "Barod i gyflwyno'n hyderus?",
+      "subtitle": "Crëwch eich cyfrif am ddim heddiw - dim angen cerdyn tan i chi gyflwyno.",
+      "button": "Dechreuwch Am Ddim Heddiw"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "Sut Mae'n Gweithio | TaxCorn",
+      "description": "Gwelwch yn union sut mae TaxCorn yn gweithio: creu cyfrif, cysylltu â CThEM yn ddiogel, paratoi eich ffurflen, adolygu, a chyflwyno - mewn pum cam syml."
+    },
+    "hero": {
+      "title": "Sut mae TaxCorn yn gweithio",
+      "subtitle": "Pum cam syml o gofrestru i gyflwyno. Dim jargon, dim dyfalu."
+    },
+    "steps": {
+      "create": {
+        "title": "Crëwch eich cyfrif am ddim",
+        "desc": "Cofrestrwch mewn llai na munud gyda'ch e-bost - dim angen cerdyn. Dywedwch ychydig wrthym am eich busnes fel y gallwn deilwra eich dangosfwrdd."
+      },
+      "connect": {
+        "title": "Cysylltu â CThEM",
+        "desc": "Cysylltwch eich cyfrif Porth y Llywodraeth yn ddiogel gan ddefnyddio mewngofnodi OAuth CThEM ei hun. Nid yw eich manylion mewngofnodi byth yn cyffwrdd â gweinyddion TaxCorn."
+      },
+      "prepare": {
+        "title": "Paratowch eich ffurflen",
+        "desc": "Rhowch eich ffigurau gyda dilysu amser real a chymorth Saesneg clir ar bob blwch. Rydym yn nodi unrhyw beth sy'n edrych o'i le cyn i chi gyflwyno."
+      },
+      "review": {
+        "title": "Adolygwch yn hyderus",
+        "desc": "Gwelwch grynodeb llawn o'r hyn rydych chi ar fin ei gyflwyno, ochr yn ochr â gofynion CThEM, cyn i unrhyw beth gael ei anfon."
+      },
+      "submit": {
+        "title": "Cyflwyno mewn munudau",
+        "desc": "Anfonwch yn uniongyrchol i API Troi Treth yn Ddigidol CThEM a derbyn eich cadarnhad a'ch rhif cyfeirnod ar unwaith."
+      }
+    },
+    "security": {
+      "heading": "Wedi'i adeiladu ar ddiogelwch safon banc",
+      "subtitle": "Mae eich cysylltiad CThEM a'ch data ariannol wedi'u diogelu ar bob cam.",
+      "oauth": {
+        "title": "OAuth 2.0, bob amser",
+        "desc": "Rydych chi'n mewngofnodi i CThEM ar wefan CThEM ei hun. Dim ond tocyn caniatâd cwmpas cyfyngedig y mae TaxCorn byth yn ei dderbyn, byth eich cyfrinair."
+      },
+      "encryption": {
+        "title": "Amgryptio 256-did",
+        "desc": "Mae holl ddata wrth deithio wedi'i ddiogelu â SSL 256-did, ac mae eich tocynnau CThEM wedi'u hamgryptio wrth eu storio ag AES-256."
+      },
+      "noSell": {
+        "title": "Nid ydym byth yn gwerthu eich data",
+        "desc": "Eich data ariannol chi yw e. Rydym yn cydymffurfio'n llawn â GDPR ac nid ydym byth yn rhannu na gwerthu eich data i drydydd partïon."
+      }
+    },
+    "calendar": {
+      "heading": "Calendr terfynau amser MTD 2025/26",
+      "subtitle": "Terfynau amser diweddariad chwarterol MTD Treth Incwm ar gyfer blwyddyn dreth 2025/26.",
+      "q1": "Ch1: 6 Ebr – 5 Gorff 2025",
+      "q2": "Ch2: 6 Gorff – 5 Hyd 2025",
+      "q3": "Ch3: 6 Hyd 2025 – 5 Ion 2026",
+      "q4": "Ch4: 6 Ion – 5 Ebr 2026"
+    },
+    "cta": {
+      "title": "Gwelwch drosoch eich hun",
+      "subtitle": "Crëwch gyfrif am ddim a chysylltu â CThEM mewn llai na dau funud.",
+      "button": "Dechrau Am Ddim"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Amdanom Ni | TaxCorn",
+      "description": "Crëwyd TaxCorn i wneud cyflwyno trethi'r DU yn syml, gonest a di-straen ar gyfer unig fasnachwyr, landlordiaid a busnesau bach."
+    },
+    "hero": {
+      "title": "Cyflwyno trethi, wedi'i wneud yn iawn",
+      "desc": "Sefydlwyd TaxCorn ar syniad syml: ni ddylai cyflwyno eich ffurflen dreth deimlo fel tasg ddiflas, ac yn bendant ni ddylai fod angen gradd mewn cyfrifeg. Fe wnaethom adeiladu'r teclyn roeddem yn dymuno oedd yn bodoli - Saesneg clir, prisiau gonest, a chyflwyno uniongyrchol i CThEM, i gyd mewn un lle."
+    },
+    "values": {
+      "heading": "Yr hyn rydym yn sefyll drosto",
+      "plainEnglish": {
+        "title": "Saesneg clir, bob amser",
+        "desc": "Dim jargon, dim iaith CThEM ddryslyd. Rydym yn esbonio pob blwch mewn iaith y byddech chi'n ei defnyddio gyda ffrind."
+      },
+      "honestPricing": {
+        "title": "Prisiau gonest",
+        "desc": "Un pris teg, wedi'i ddangos ymlaen llaw. Dim ffioedd cudd, dim taliadau annisgwyl pan fyddwch chi'n barod i gyflwyno."
+      },
+      "realPeople": {
+        "title": "Wedi'i adeiladu ar gyfer pobl go iawn",
+        "desc": "Unig fasnachwyr, landlordiaid a pherchnogion busnesau bach - nid cyfrifwyr. Mae TaxCorn wedi'i wneud ar eich cyfer chi."
+      }
+    },
+    "story": {
+      "heading": "Ein stori",
+      "p1": "Dechreuodd TaxCorn ar ôl gweld gormod o berchnogion busnesau bach yn talu cannoedd o bunnoedd y flwyddyn am feddalwedd dreth a oedd yn dal i'w gadael yn ddryslyd am yr hyn roedden nhw'n ei gyflwyno mewn gwirionedd.",
+      "p2": "Aethom ati i adeiladu platfform sy'n cydymffurfio â Throi Treth yn Ddigidol CThEM sy'n costio ffracsiwn o'r pris, sy'n esbonio pob ffigwr mewn Saesneg clir, ac sy'n rhoi rheolaeth i chi dros eich cysylltiad eich hun â CThEM - gan ddefnyddio OAuth diogel, byth yn rhannu eich cyfrinair Porth y Llywodraeth.",
+      "p3": "Heddiw, mae TaxCorn yn helpu unig fasnachwyr, landlordiaid a chwmnïau cyfyngedig bach ledled y DU i gyflwyno TAW, Treth Incwm a Threth Gorfforaeth yn hyderus - triniaeth VIP, heb y pris VIP."
+    },
+    "cta": {
+      "title": "Ymunwch â miloedd sy'n cyflwyno'r ffordd gallach",
+      "button": "Dechrau Am Ddim"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Cysylltu â Ni | TaxCorn",
+      "description": "Cysylltwch â thîm TaxCorn - rydym yma i helpu gyda chwestiynau am gyflwyno TAW, Treth Incwm a Threth Gorfforaeth."
+    },
+    "hero": {
+      "title": "Cysylltwch â ni",
+      "subtitle": "Cwestiynau am brisiau, cyflwyno, neu eich cyfrif? Rydym yn hapus i helpu."
+    },
+    "items": {
+      "email": {
+        "title": "E-bostiwch ni",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Sgwrs fyw",
+        "desc": "Ar gael yn eich dangosfwrdd unwaith y byddwch wedi mewngofnodi"
+      },
+      "response": {
+        "title": "Amser ymateb",
+        "desc": "Rydym yn ateb o fewn un diwrnod gwaith"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Enw llawn",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "Cyfeiriad e-bost",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Pwnc",
+    "subjectPlaceholder": "Cwestiwn am gyflwyno TAW",
+    "message": "Neges",
+    "messagePlaceholder": "Dywedwch wrthym sut allwn ni helpu...",
+    "send": "Anfon Neges",
+    "sending": "Yn anfon...",
+    "sendAnother": "Anfon neges arall",
+    "successTitle": "Neges wedi'i hanfon",
+    "successDesc": "Diolch am gysylltu - byddwn yn ateb o fewn un diwrnod gwaith.",
+    "toastSuccess": "Neges wedi'i hanfon - byddwn yn ateb o fewn un diwrnod gwaith.",
+    "validation": {
+      "name": "Rhowch eich enw llawn",
+      "email": "Rhowch gyfeiriad e-bost dilys",
+      "subject": "Rhowch bwnc",
+      "message": "Rhowch neges o leiaf 10 nod o hyd"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "Canllawiau Saesneg clir ar TAW, Treth Incwm, Treth Gorfforaeth a Throi Treth yn Ddigidol gan dîm TaxCorn."
+    },
+    "hero": {
+      "title": "Blog TaxCorn",
+      "subtitle": "Canllawiau Saesneg clir ar TAW, Treth Incwm, Treth Gorfforaeth a Throi Treth yn Ddigidol."
+    },
+    "readMore": "Darllen mwy",
+    "newsletter": {
+      "heading": "Peidiwch byth â cholli terfyn amser na chanllaw",
+      "subtitle": "Cewch awgrymiadau treth Saesneg clir ac atgoffion terfyn amser yn eich mewnflwch, tua unwaith y mis."
+    },
+    "post": {
+      "notFoundTitle": "Erthygl Heb Ei Chanfod | TaxCorn",
+      "backToBlog": "Yn ôl i'r blog",
+      "relatedHeading": "Erthyglau cysylltiedig"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "you@example.com",
+    "ariaLabel": "Cyfeiriad e-bost",
+    "subscribe": "Tanysgrifio",
+    "toastSuccess": "Rydych wedi tanysgrifio! Cadwch olwg am awgrymiadau treth yn eich mewnflwch."
+  },
+  "login": {
+    "meta": {
+      "title": "Mewngofnodi | TaxCorn"
+    },
+    "emailLabel": "Cyfeiriad e-bost",
+    "emailPlaceholder": "e.e. sarah@example.co.uk",
+    "passwordLabel": "Cyfrinair",
+    "passwordPlaceholder": "Rhowch eich cyfrinair",
+    "forgotPassword": "Wedi anghofio'ch cyfrinair?",
+    "rememberMe": "Cofiwch fi",
+    "loggingIn": "Yn mewngofnodi...",
+    "logIn": "Mewngofnodi",
+    "or": "neu",
+    "continueGoogle": "Parhau gyda Google",
+    "googleComingSoon": "Bydd mewngofnodi Google ar gael yn fuan.",
+    "noAccount": "Dim cyfrif?",
+    "getStartedFree": "Dechrau am ddim",
+    "sslEncrypted": "Wedi'i Amgryptio â SSL",
+    "gdprCompliant": "Yn Cydymffurfio â GDPR",
+    "sideBadge": "Yn cael ei ymddiried gan fusnesau'r DU",
+    "sideTitle": "Cyflwynwch Eich Trethi DU Mewn Munudau",
+    "sideSubtitle": "TAW, Treth Incwm a Threth Gorfforaeth, wedi'u cyflwyno'n uniongyrchol i CThEM - Saesneg clir, dim jargon, dim syrpreisys.",
+    "toastWelcome": "Croeso'n ôl! Yn ailgyfeirio i'ch dangosfwrdd...",
+    "showPassword": "Dangos cyfrinair",
+    "hidePassword": "Cuddio cyfrinair",
+    "validation": {
+      "email": "Rhowch gyfeiriad e-bost dilys",
+      "password": "Rhowch eich cyfrinair",
+      "invalidCredentials": "Cyfeiriad e-bost neu gyfrinair anghywir."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Crëwch Eich Cyfrif Am Ddim | TaxCorn",
+      "description": "Cofrestrwch ar gyfer TaxCorn mewn munudau - dim angen cerdyn. Cysylltwch â CThEM a dechrau cyflwyno TAW, Treth Incwm neu Dreth Gorfforaeth heddiw."
+    },
+    "stepLabels": {
+      "account": "Eich Cyfrif",
+      "business": "Eich Busnes",
+      "services": "Eich Gwasanaethau"
+    },
+    "success": {
+      "title": "Croeso i TaxCorn!",
+      "subtitle": "Mae eich cyfrif am ddim wedi'i greu. Yn eich ailgyfeirio i fewngofnodi..."
+    },
+    "toastSuccess": "Cyfrif wedi'i greu! Yn ailgyfeirio i fewngofnodi...",
+    "step1": {
+      "fullName": "Enw llawn",
+      "fullNamePlaceholder": "e.e. Sarah Mitchell",
+      "email": "Cyfeiriad e-bost",
+      "emailPlaceholder": "e.e. sarah@example.co.uk",
+      "password": "Cyfrinair",
+      "passwordPlaceholder": "Crëwch gyfrinair",
+      "confirmPassword": "Cadarnhau cyfrinair",
+      "confirmPasswordPlaceholder": "Ailrowch eich cyfrinair",
+      "agreeTerms": "Rwy'n cytuno i'r <terms>Telerau Gwasanaeth</terms> a'r <privacy>Polisi Preifatrwydd</privacy>",
+      "continue": "Parhau",
+      "or": "neu",
+      "signUpGoogle": "Cofrestrwch gyda Google",
+      "googleComingSoon": "Bydd cofrestru Google ar gael yn fuan.",
+      "strength": {
+        "tooWeak": "Rhy wan",
+        "weak": "Gwan",
+        "fair": "Gweddol",
+        "good": "Da",
+        "strong": "Cryf"
+      },
+      "showPassword": "Dangos cyfrinair",
+      "hidePassword": "Cuddio cyfrinair",
+      "validation": {
+        "fullName": "Rhowch eich enw llawn",
+        "email": "Rhowch gyfeiriad e-bost dilys",
+        "password": "Rhaid i'r cyfrinair fod o leiaf 8 nod",
+        "confirmPassword": "Nid yw'r cyfrineiriau'n cyfateb",
+        "agreeTerms": "Rhaid i chi gytuno i'r Telerau a'r Polisi Preifatrwydd"
+      }
+    },
+    "step2": {
+      "businessName": "Enw busnes / masnachu",
+      "businessNamePlaceholder": "e.e. Osei Plumbing & Heating",
+      "businessType": "Math o fusnes",
+      "businessTypePlaceholder": "Dewiswch fath o fusnes",
+      "businessTypes": {
+        "soleTrader": "Unig Fasnachwr",
+        "limitedCompany": "Cwmni Cyfyngedig",
+        "landlord": "Landlord",
+        "partnership": "Partneriaeth"
+      },
+      "utr": "Rhif UTR (dewisol)",
+      "utrPlaceholder": "e.e. 1234567890",
+      "vatNumber": "Rhif cofrestru TAW (dewisol)",
+      "vatNumberPlaceholder": "e.e. GB123456789",
+      "companyNumber": "Rhif cofrestru cwmni",
+      "companyNumberPlaceholder": "e.e. 12345678",
+      "back": "Yn ôl",
+      "continue": "Parhau",
+      "validation": {
+        "businessName": "Rhowch enw eich busnes neu enw masnachu",
+        "businessType": "Dewiswch fath o fusnes"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Pa drethi sydd angen i chi eu cyflwyno?",
+      "services": {
+        "vat": "Ffurflenni TAW",
+        "incomeTax": "Treth Incwm / Hunanasesiad",
+        "corpTax": "Treth Gorfforaeth (CT600)"
+      },
+      "bundlePrice": "Pris pecyn",
+      "estimatedTotal": "Cyfanswm amcangyfrifedig",
+      "bundleSavings": "Rydych chi'n arbed £9.99/flwyddyn gyda phecyn TAW + Treth Incwm",
+      "noCardNote": "Dim angen cerdyn - dechreuwch am ddim a thalwch dim ond wrth i chi gyflwyno.",
+      "back": "Yn ôl",
+      "createAccount": "Creu Cyfrif Am Ddim",
+      "validation": {
+        "services": "Dewiswch o leiaf un gwasanaeth"
+      }
+    },
+    "alreadyHaveAccount": "Cyfrif gennych chi'n barod?",
+    "logIn": "Mewngofnodi"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Wedi Anghofio Cyfrinair | TaxCorn"
+    },
+    "title": "Wedi anghofio'ch cyfrinair?",
+    "subtitle": "Rhowch eich cyfeiriad e-bost a byddwn yn anfon dolen atoch i'w ailosod.",
+    "emailLabel": "Cyfeiriad e-bost",
+    "emailPlaceholder": "e.e. sarah@example.co.uk",
+    "sendResetLink": "Anfon Dolen Ailosod",
+    "sending": "Yn anfon...",
+    "backToLogin": "Yn ôl i Fewngofnodi",
+    "sentTitle": "Gwiriwch eich e-bost",
+    "sentDesc": "Rydym wedi anfon dolen ailosod cyfrinair i {email}. Mae'r ddolen yn dod i ben mewn 60 munud.",
+    "validation": {
+      "email": "Rhowch gyfeiriad e-bost dilys"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Ailosod Cyfrinair | TaxCorn"
+    },
+    "title": "Gosodwch gyfrinair newydd",
+    "subtitle": "Dewiswch gyfrinair cryf gydag o leiaf 8 nod.",
+    "newPassword": "Cyfrinair newydd",
+    "newPasswordPlaceholder": "Rhowch gyfrinair newydd",
+    "confirmPassword": "Cadarnhau cyfrinair",
+    "confirmPasswordPlaceholder": "Ailrowch eich cyfrinair",
+    "resetPassword": "Ailosod Cyfrinair",
+    "resetting": "Yn ailosod...",
+    "toastSuccess": "Mae eich cyfrinair wedi'i ailosod.",
+    "doneTitle": "Cyfrinair wedi'i ailosod",
+    "doneDesc": "Yn eich ailgyfeirio i fewngofnodi...",
+    "backToLogin": "Yn ôl i Fewngofnodi",
+    "showPassword": "Dangos cyfrinair",
+    "hidePassword": "Cuddio cyfrinair",
+    "validation": {
+      "password": "Rhaid i'r cyfrinair fod o leiaf 8 nod",
+      "confirmPassword": "Cadarnhewch eich cyfrinair",
+      "passwordsMismatch": "Nid yw'r cyfrineiriau'n cyfateb"
+    }
+  },
+  "notFound": {
+    "title": "Mae'n edrych fel bod y dudalen hon wedi mynd ar goll",
+    "subtitle": "Gadewch i ni eich cael yn ôl ar y trywydd iawn.",
+    "goHome": "Ewch i'r Hafan",
+    "goDashboard": "Ewch i'r Dangosfwrdd"
+  },
+  "error": {
+    "title": "Aeth rhywbeth o'i le ar ein pen ni",
+    "subtitle": "Mae ein tîm wedi cael gwybod. Ceisiwch eto neu cysylltwch â <email>support@taxcorn.co.uk</email>.",
+    "tryAgain": "Ceisiwch Eto",
+    "goHome": "Ewch i'r Hafan"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {# diwrnod yn hwyr} other {# diwrnod yn hwyr}}",
+    "dueToday": "Yn ddyledus heddiw",
+    "remaining": "{count, plural, one {# diwrnod yn weddill} other {# diwrnod yn weddill}}",
+    "dueLabel": "yn ddyledus {date}",
+    "startReturn": "Dechrau Ffurflen"
+  }
+}

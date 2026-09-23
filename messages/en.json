@@ -1,0 +1,611 @@
+{
+  "common": {
+    "getStarted": "Get Started",
+    "getStartedFree": "Get Started Free",
+    "login": "Log In",
+    "logIn": "Log In",
+    "signIn": "Sign In",
+    "slogan": "File Your UK Taxes in Minutes",
+    "startFreeToday": "Start Free Today",
+    "dashboard": "Dashboard"
+  },
+  "nav": {
+    "howItWorks": "How It Works",
+    "pricing": "Pricing",
+    "resources": "Resources",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "File Your UK Taxes in Minutes",
+    "description": "Premium, plain-English tax filing for sole traders, landlords and small businesses across the UK.",
+    "columns": {
+      "product": {
+        "title": "Product",
+        "features": "Features",
+        "pricing": "Pricing",
+        "howItWorks": "How It Works",
+        "blog": "Blog"
+      },
+      "support": {
+        "title": "Support",
+        "helpCentre": "Help Centre",
+        "contact": "Contact",
+        "systemStatus": "System Status"
+      },
+      "legal": {
+        "title": "Legal",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service",
+        "cookiePolicy": "Cookie Policy"
+      },
+      "company": {
+        "title": "Company",
+        "about": "About",
+        "security": "Security"
+      }
+    },
+    "copyright": "© 2026 TaxCorn · taxcorn.co.uk. All rights reserved.",
+    "trust": {
+      "mtd": "Making Tax Digital Ready",
+      "ssl": "256-bit SSL",
+      "gdpr": "GDPR Compliant"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "TaxCorn | File Your UK Taxes in Minutes",
+      "description": "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. From £19.99/year, built for Making Tax Digital, no card required to start."
+    },
+    "hero": {
+      "title": "File Your UK Taxes in Minutes",
+      "subtitle": "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Plain English, no jargon, no surprises.",
+      "ctaPrimary": "Get Started Free",
+      "ctaSecondary": "See How It Works"
+    },
+    "trust": {
+      "mtd": "Making Tax Digital Ready",
+      "encryption": "256-bit Encryption",
+      "noCard": "No Card Required",
+      "gdpr": "GDPR Compliant"
+    },
+    "services": {
+      "heading": "Everything you need to stay compliant",
+      "subheading": "Three services, one simple platform. Prepare for free, pay only when you submit.",
+      "vat": {
+        "title": "VAT Returns",
+        "desc": "Submit your quarterly VAT return straight to HMRC with plain-English guidance at every box.",
+        "price": "from £19.99/yr"
+      },
+      "incomeTax": {
+        "title": "Income Tax",
+        "desc": "Self Assessment and MTD quarterly updates for sole traders and landlords, made simple.",
+        "price": "from £19.99/yr"
+      },
+      "corpTax": {
+        "title": "Corporation Tax",
+        "desc": "File your CT600 with confidence: upload your accounts and we handle the rest.",
+        "price": "£49.99/filing"
+      }
+    },
+    "pricingPreview": {
+      "badge": "From £19.99/year",
+      "title": "Premium tax filing, honest pricing",
+      "subtitle": "No hidden fees. No card required to prepare. See exactly what you'll pay before you submit anything to HMRC.",
+      "cta": "View Full Pricing"
+    },
+    "howItWorks": {
+      "heading": "Three steps. That's it.",
+      "connect": {
+        "title": "Connect HMRC",
+        "desc": "Securely link your Government Gateway account in under a minute."
+      },
+      "prepare": {
+        "title": "Prepare Return",
+        "desc": "Enter your figures with real-time checks and plain English help at every step."
+      },
+      "submit": {
+        "title": "Submit in Minutes",
+        "desc": "Send directly to HMRC and get your reference number instantly."
+      }
+    },
+    "testimonials": {
+      "heading": "Trusted by UK businesses",
+      "sarah": {
+        "role": "Sole Trader, Bristol",
+        "quote": "I used to dread VAT returns. TaxCorn had mine submitted in under ten minutes, and I actually understood every box I was filling in."
+      },
+      "james": {
+        "role": "Landlord, Manchester",
+        "quote": "Finally a tax tool that speaks plain English. The deadline reminders alone have saved me from a penalty twice."
+      },
+      "priya": {
+        "role": "Smith Plumbing Ltd",
+        "quote": "Connecting to HMRC felt genuinely secure and the whole team loves how fast Corporation Tax filing is now."
+      }
+    },
+    "deadlineBanner": {
+      "heading": "Don't miss your next MTD deadline",
+      "periodTitle": "Income Tax Quarterly Update: 2025/26, Q1"
+    },
+    "faqHeading": "Frequently asked questions",
+    "cta": {
+      "title": "Get VIP treatment for your taxes",
+      "subtitle": "Start free today. No card required, prepare your return in minutes.",
+      "button": "Start Free Today"
+    }
+  },
+  "faq": {
+    "items": {
+      "mtd": {
+        "q": "What is Making Tax Digital (MTD)?",
+        "a": "MTD is HMRC's initiative requiring VAT-registered businesses and, from April 2026, many sole traders and landlords, to keep digital records and submit tax returns using approved software like TaxCorn."
+      },
+      "recognition": {
+        "q": "Is TaxCorn officially recognised by HMRC?",
+        "a": "Yes. TaxCorn is built against HMRC's Making Tax Digital API and follows all required fraud prevention and security standards for MTD-compatible software."
+      },
+      "card": {
+        "q": "Do I need a credit card to sign up?",
+        "a": "No. You can create a free account, connect your HMRC Government Gateway, and prepare your return without entering any card details. You only pay when you're ready to submit."
+      },
+      "cost": {
+        "q": "How much does TaxCorn cost?",
+        "a": "VAT or Income Tax alone starts from £19.99/year, the VAT + Income Tax bundle is £29.99/year, and Corporation Tax (CT600) is £49.99 per filing with no subscription required."
+      },
+      "dataSafety": {
+        "q": "Is my data safe with TaxCorn?",
+        "a": "Yes. We use 256-bit SSL encryption for all data in transit, AES-256 encryption for stored HMRC tokens, and we never sell your data. We are fully GDPR compliant."
+      },
+      "gatewayPassword": {
+        "q": "Does TaxCorn see my Government Gateway password?",
+        "a": "Never. Your HMRC login happens directly on HMRC's own site via secure OAuth 2.0. TaxCorn only receives a permission token, never your password."
+      },
+      "mobile": {
+        "q": "Can I use TaxCorn on my phone?",
+        "a": "Yes. TaxCorn is fully mobile-optimised so you can prepare and submit returns from your phone, tablet or desktop with the same great experience."
+      },
+      "deadlineMiss": {
+        "q": "What happens if I miss a deadline?",
+        "a": "TaxCorn sends email reminders 30, 7 and 1 day before every deadline so you're never caught out. If you do miss one, we'll help you file as soon as possible to minimise any penalty."
+      },
+      "disconnect": {
+        "q": "Can I disconnect my HMRC account at any time?",
+        "a": "Yes, you can revoke the connection at any time from your dashboard. Doing so does not affect your filing history or account."
+      },
+      "moneyBack": {
+        "q": "Do you offer a money-back guarantee?",
+        "a": "Yes, every paid plan comes with a 30-day money-back guarantee, no questions asked."
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Pricing | TaxCorn",
+      "description": "Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing. From £19.99/year, no card required to start, 30-day money-back guarantee."
+    },
+    "hero": {
+      "title": "Honest, transparent pricing",
+      "subtitle": "No hidden fees. No surprises. Prepare your return for free, and only pay when you're ready to submit to HMRC."
+    },
+    "guarantee": "30-day money-back guarantee, no questions asked",
+    "plans": {
+      "vat": {
+        "name": "VAT Only",
+        "desc": "For VAT-registered businesses filing quarterly MTD returns.",
+        "features": [
+          "Unlimited VAT return preparation",
+          "Quarterly MTD submissions to HMRC",
+          "Deadline reminders",
+          "Plain-English box guidance",
+          "Email support"
+        ],
+        "cta": "Get Started"
+      },
+      "incomeTax": {
+        "name": "Income Tax Only",
+        "desc": "For sole traders and landlords filing Self Assessment / MTD.",
+        "features": [
+          "Self Assessment preparation",
+          "MTD quarterly updates",
+          "Deadline reminders",
+          "Plain-English guidance",
+          "Email support"
+        ],
+        "cta": "Get Started"
+      },
+      "bundle": {
+        "name": "Bundle",
+        "desc": "VAT + Income Tax together, for one simple annual fee.",
+        "features": [
+          "Everything in VAT Only",
+          "Everything in Income Tax Only",
+          "Priority email support",
+          "Save £9.99/yr vs buying separately"
+        ],
+        "cta": "Get Started",
+        "badge": "Best Value"
+      },
+      "ct600": {
+        "name": "CT600",
+        "desc": "Corporation Tax filing for limited companies. No subscription.",
+        "features": [
+          "CT600 preparation & submission",
+          "Upload accounts, we handle the rest",
+          "One-off fee per filing",
+          "Email support"
+        ],
+        "cta": "Get Started"
+      }
+    },
+    "comparison": {
+      "heading": "Compare plans",
+      "featureCol": "Feature",
+      "priority": "Priority",
+      "rows": {
+        "vatPrep": "VAT return preparation",
+        "incomeTax": "Income Tax / Self Assessment",
+        "corpTax": "Corporation Tax (CT600)",
+        "mtdSubmissions": "MTD quarterly submissions",
+        "deadlineReminders": "Deadline reminders",
+        "guidance": "Plain-English guidance",
+        "emailSupport": "Email support"
+      }
+    },
+    "faqHeading": "Pricing questions",
+    "cta": {
+      "title": "Ready to file with confidence?",
+      "subtitle": "Create your free account today. No card required until you submit.",
+      "button": "Start Free Today"
+    }
+  },
+  "howItWorksPage": {
+    "meta": {
+      "title": "How It Works | TaxCorn",
+      "description": "See exactly how TaxCorn works: create an account, connect HMRC securely, prepare your return, review it, then submit, all in five simple steps."
+    },
+    "hero": {
+      "title": "How TaxCorn works",
+      "subtitle": "Five simple steps from sign-up to submission. No jargon, no guesswork."
+    },
+    "steps": {
+      "create": {
+        "title": "Create your free account",
+        "desc": "Sign up in under a minute with your email, no card required. Tell us a little about your business so we can tailor your dashboard."
+      },
+      "connect": {
+        "title": "Connect to HMRC",
+        "desc": "Securely link your Government Gateway account using HMRC's own OAuth login. Your credentials never touch TaxCorn's servers."
+      },
+      "prepare": {
+        "title": "Prepare your return",
+        "desc": "Enter your figures with real-time validation and plain-English help at every box. We flag anything that looks off before you submit."
+      },
+      "review": {
+        "title": "Review with confidence",
+        "desc": "See a full summary of what you're about to file, side by side with HMRC's requirements, before anything is sent."
+      },
+      "submit": {
+        "title": "Submit in minutes",
+        "desc": "Send directly to HMRC's Making Tax Digital API and receive your confirmation and reference number instantly."
+      }
+    },
+    "security": {
+      "heading": "Built on bank-grade security",
+      "subtitle": "Your HMRC connection and financial data are protected at every step.",
+      "oauth": {
+        "title": "OAuth 2.0, always",
+        "desc": "You log into HMRC on HMRC's own site. TaxCorn only ever receives a limited-scope permission token, never your password."
+      },
+      "encryption": {
+        "title": "256-bit encryption",
+        "desc": "All data in transit is protected with 256-bit SSL, and your HMRC tokens are encrypted at rest with AES-256."
+      },
+      "noSell": {
+        "title": "We never sell your data",
+        "desc": "Your financial information is yours. We're fully GDPR compliant and never share or sell your data to third parties."
+      }
+    },
+    "calendar": {
+      "heading": "2025/26 MTD deadline calendar",
+      "subtitle": "Quarterly Income Tax MTD update deadlines for the 2025/26 tax year.",
+      "q1": "Q1: 6 Apr – 5 Jul 2025",
+      "q2": "Q2: 6 Jul – 5 Oct 2025",
+      "q3": "Q3: 6 Oct 2025 – 5 Jan 2026",
+      "q4": "Q4: 6 Jan – 5 Apr 2026"
+    },
+    "cta": {
+      "title": "See it for yourself",
+      "subtitle": "Create a free account and connect HMRC in under two minutes.",
+      "button": "Get Started Free"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About Us | TaxCorn",
+      "description": "TaxCorn was built to make UK tax filing simple, honest and stress-free for sole traders, landlords and small businesses."
+    },
+    "hero": {
+      "title": "Tax filing, done right",
+      "desc": "TaxCorn was founded on a simple idea: filing your tax return shouldn't feel like a chore, and it definitely shouldn't require a degree in accountancy. So we built the tool we wished existed, with plain English, honest pricing and direct HMRC submission all in one place."
+    },
+    "values": {
+      "heading": "What we stand for",
+      "plainEnglish": {
+        "title": "Plain English, always",
+        "desc": "No jargon, no confusing HMRC-speak. We explain every box in language you'd use with a friend."
+      },
+      "honestPricing": {
+        "title": "Honest pricing",
+        "desc": "One fair price, shown upfront. No hidden fees, no surprise charges when you're ready to submit."
+      },
+      "realPeople": {
+        "title": "Built for real people",
+        "desc": "Sole traders, landlords and small business owners, not accountants. TaxCorn is made for you."
+      }
+    },
+    "story": {
+      "heading": "Our story",
+      "p1": "TaxCorn started after watching too many small business owners pay hundreds of pounds a year for tax software that still left them confused about what they were actually submitting.",
+      "p2": "We set out to build an HMRC Making Tax Digital compatible platform that costs a fraction of the price, explains every figure in plain English, and puts you in control of your own connection to HMRC, using secure OAuth so we never see your Government Gateway password.",
+      "p3": "Today, TaxCorn helps sole traders, landlords and small limited companies across the UK file VAT, Income Tax and Corporation Tax with confidence. VIP treatment, without the VIP price tag."
+    },
+    "cta": {
+      "title": "Join thousands filing the smarter way",
+      "button": "Get Started Free"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact Us | TaxCorn",
+      "description": "Get in touch with the TaxCorn team. We're here to help with questions about VAT, Income Tax and Corporation Tax filing."
+    },
+    "hero": {
+      "title": "Get in touch",
+      "subtitle": "Questions about pricing, filing, or your account? We're happy to help."
+    },
+    "items": {
+      "email": {
+        "title": "Email us",
+        "desc": "support@taxcorn.co.uk"
+      },
+      "chat": {
+        "title": "Live chat",
+        "desc": "Available in your dashboard once logged in"
+      },
+      "response": {
+        "title": "Response time",
+        "desc": "We reply within one business day"
+      }
+    }
+  },
+  "contactForm": {
+    "fullName": "Full name",
+    "namePlaceholder": "Sarah Mitchell",
+    "email": "Email address",
+    "emailPlaceholder": "sarah@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "Question about VAT filing",
+    "message": "Message",
+    "messagePlaceholder": "Tell us how we can help...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "sendAnother": "Send another message",
+    "successTitle": "Message sent",
+    "successDesc": "Thanks for reaching out. We'll get back to you within one business day.",
+    "toastSuccess": "Message sent. We'll get back to you within one business day.",
+    "validation": {
+      "name": "Please enter your full name",
+      "email": "Please enter a valid email address",
+      "subject": "Please enter a subject",
+      "message": "Please enter a message of at least 10 characters"
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog | TaxCorn",
+      "description": "Plain-English guides on VAT, Income Tax, Corporation Tax and Making Tax Digital from the TaxCorn team."
+    },
+    "hero": {
+      "title": "The TaxCorn Blog",
+      "subtitle": "Plain-English guides on VAT, Income Tax, Corporation Tax and Making Tax Digital."
+    },
+    "readMore": "Read more",
+    "newsletter": {
+      "heading": "Never miss a deadline or a guide",
+      "subtitle": "Get plain-English tax tips and deadline reminders in your inbox, roughly once a month."
+    },
+    "post": {
+      "notFoundTitle": "Article Not Found | TaxCorn",
+      "backToBlog": "Back to blog",
+      "relatedHeading": "Related articles"
+    }
+  },
+  "newsletterForm": {
+    "placeholder": "you@example.com",
+    "ariaLabel": "Email address",
+    "subscribe": "Subscribe",
+    "toastSuccess": "You're subscribed! Look out for tax tips in your inbox."
+  },
+  "login": {
+    "meta": {
+      "title": "Log In | TaxCorn"
+    },
+    "emailLabel": "Email address",
+    "emailPlaceholder": "e.g. sarah@example.co.uk",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "forgotPassword": "Forgot your password?",
+    "rememberMe": "Remember me",
+    "loggingIn": "Logging in...",
+    "logIn": "Log In",
+    "or": "or",
+    "continueGoogle": "Continue with Google",
+    "googleComingSoon": "Google sign-in is coming soon.",
+    "noAccount": "Don't have an account?",
+    "getStartedFree": "Get started free",
+    "sslEncrypted": "SSL Encrypted",
+    "gdprCompliant": "GDPR Compliant",
+    "sideBadge": "Trusted by UK businesses",
+    "sideTitle": "File Your UK Taxes in Minutes",
+    "sideSubtitle": "VAT, Income Tax and Corporation Tax, filed directly to HMRC. Plain English, no jargon, no surprises.",
+    "toastWelcome": "Welcome back! Redirecting to your dashboard...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "validation": {
+      "email": "Please enter a valid email address",
+      "password": "Please enter your password",
+      "invalidCredentials": "Incorrect email or password."
+    }
+  },
+  "register": {
+    "meta": {
+      "title": "Create Your Free Account | TaxCorn",
+      "description": "Sign up for TaxCorn in minutes, no card required. Connect HMRC and start filing VAT, Income Tax or Corporation Tax today."
+    },
+    "stepLabels": {
+      "account": "Your Account",
+      "business": "Your Business",
+      "services": "Your Services"
+    },
+    "success": {
+      "title": "Welcome to TaxCorn!",
+      "subtitle": "Your free account has been created. Redirecting you to log in..."
+    },
+    "toastSuccess": "Account created! Redirecting to login...",
+    "step1": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Sarah Mitchell",
+      "email": "Email address",
+      "emailPlaceholder": "e.g. sarah@example.co.uk",
+      "password": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "agreeTerms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>",
+      "continue": "Continue",
+      "or": "or",
+      "signUpGoogle": "Sign up with Google",
+      "googleComingSoon": "Google sign-up is coming soon.",
+      "strength": {
+        "tooWeak": "Too weak",
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "validation": {
+        "fullName": "Please enter your full name",
+        "email": "Please enter a valid email address",
+        "password": "Password must be at least 8 characters",
+        "confirmPassword": "Passwords do not match",
+        "agreeTerms": "You must agree to the Terms and Privacy Policy"
+      }
+    },
+    "step2": {
+      "businessName": "Business / trading name",
+      "businessNamePlaceholder": "e.g. Osei Plumbing & Heating",
+      "businessType": "Business type",
+      "businessTypePlaceholder": "Select business type",
+      "businessTypes": {
+        "soleTrader": "Sole Trader",
+        "limitedCompany": "Limited Company",
+        "landlord": "Landlord",
+        "partnership": "Partnership"
+      },
+      "utr": "UTR number (optional)",
+      "utrPlaceholder": "e.g. 1234567890",
+      "vatNumber": "VAT registration number (optional)",
+      "vatNumberPlaceholder": "e.g. GB123456789",
+      "companyNumber": "Company registration number",
+      "companyNumberPlaceholder": "e.g. 12345678",
+      "back": "Back",
+      "continue": "Continue",
+      "validation": {
+        "businessName": "Please enter your business or trading name",
+        "businessType": "Please select a business type"
+      }
+    },
+    "step3": {
+      "servicesLabel": "Which taxes do you need to file?",
+      "services": {
+        "vat": "VAT Returns",
+        "incomeTax": "Income Tax / Self Assessment",
+        "corpTax": "Corporation Tax (CT600)"
+      },
+      "bundlePrice": "Bundle price",
+      "estimatedTotal": "Estimated total",
+      "bundleSavings": "You're saving £9.99/yr with the VAT + Income Tax bundle",
+      "noCardNote": "No card required. Start free and pay only when you submit.",
+      "back": "Back",
+      "createAccount": "Create Free Account",
+      "validation": {
+        "services": "Please select at least one service"
+      }
+    },
+    "alreadyHaveAccount": "Already have an account?",
+    "logIn": "Log in"
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Forgot Password | TaxCorn"
+    },
+    "title": "Forgot your password?",
+    "subtitle": "Enter your email address and we'll send you a link to reset it.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "e.g. sarah@example.co.uk",
+    "sendResetLink": "Send Reset Link",
+    "sending": "Sending...",
+    "backToLogin": "Back to Login",
+    "sentTitle": "Check your email",
+    "sentDesc": "We've sent a password reset link to {email}. The link expires in 60 minutes.",
+    "validation": {
+      "email": "Please enter a valid email address"
+    }
+  },
+  "resetPassword": {
+    "meta": {
+      "title": "Reset Password | TaxCorn"
+    },
+    "title": "Set a new password",
+    "subtitle": "Choose a strong password with at least 8 characters.",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "Enter a new password",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "resetPassword": "Reset Password",
+    "resetting": "Resetting...",
+    "toastSuccess": "Your password has been reset.",
+    "doneTitle": "Password reset",
+    "doneDesc": "Redirecting you to log in...",
+    "backToLogin": "Back to Login",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "validation": {
+      "password": "Password must be at least 8 characters",
+      "confirmPassword": "Please confirm your password",
+      "passwordsMismatch": "Passwords do not match"
+    }
+  },
+  "notFound": {
+    "title": "Looks like this page took a wrong turn",
+    "subtitle": "Let's get you back on track.",
+    "goHome": "Go to Homepage",
+    "goDashboard": "Go to Dashboard"
+  },
+  "error": {
+    "title": "Something went wrong on our end",
+    "subtitle": "Our team has been notified. Please try again or contact <email>support@taxcorn.co.uk</email>.",
+    "tryAgain": "Try Again",
+    "goHome": "Go to Homepage"
+  },
+  "deadlineCountdown": {
+    "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+    "dueToday": "Due today",
+    "remaining": "{count, plural, one {# day remaining} other {# days remaining}}",
+    "dueLabel": "due {date}",
+    "startReturn": "Start Return"
+  }
+}
