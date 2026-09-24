@@ -6,48 +6,41 @@ import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import { PublicHeader } from "@/components/shared/public-header";
 import { PublicFooter } from "@/components/shared/public-footer";
 import { Badge } from "@/components/ui/badge";
-import { BLOG_POSTS, getPostBySlug } from "@/lib/blog-data";
+import { prisma } from "@/lib/prisma";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+export const revalidate = 0;
+
+function formatDate(d: Date) {
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+function readTime(html: string) {
+  const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 200))} min read`;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await prisma.blogPost.findFirst({ where: { slug, status: "PUBLISHED" } });
   if (!post) {
     const t = await getTranslations("blog");
     return { title: t("post.notFoundTitle") };
   }
-  return {
-    title: `${post.title} | TaxCorn Blog`,
-    description: post.excerpt,
-  };
+  return { title: `${post.title} | TaxCorn Blog`, description: post.excerpt };
 }
 
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await prisma.blogPost.findFirst({ where: { slug, status: "PUBLISHED" }, include: { author: true } });
   if (!post) notFound();
   const t = await getTranslations("blog");
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = await prisma.blogPost.findMany({
+    where: { status: "PUBLISHED", slug: { not: post.slug } },
+    orderBy: { publishedAt: "desc" },
+    take: 2,
+    select: { slug: true, title: true, excerpt: true },
+  });
 
   return (
     <div className="flex flex-1 flex-col">
@@ -72,23 +65,24 @@ export default async function BlogPostPage({
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <User className="h-4 w-4" aria-hidden="true" />
-                {post.author}
+                {post.author?.name ?? "TaxCorn Team"}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" aria-hidden="true" />
-                {formatDate(post.date)}
+                {formatDate(post.publishedAt ?? post.createdAt)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4" aria-hidden="true" />
-                {post.readTime}
+                {readTime(post.contentHtml)}
               </span>
             </div>
 
-            <div className="mt-10 flex flex-col gap-5 text-base leading-relaxed text-foreground/90">
-              {post.content.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
+            {post.coverImage && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={post.coverImage} alt={post.title} className="mt-8 w-full rounded-2xl object-cover" />
+            )}
+
+            <div className="blog-content mt-10" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
           </div>
         </article>
 

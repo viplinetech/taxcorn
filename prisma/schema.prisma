@@ -82,6 +82,7 @@ model User {
   selfAssessmentReturns SelfAssessmentReturn[]
   auditLogs             AuditLog[]
   notifications         Notification[]
+  blogPosts             BlogPost[]
 }
 
 model HMRCConnection {
@@ -275,4 +276,45 @@ model Notification {
   isRead    Boolean  @default(false)
   actionUrl String?
   createdAt DateTime @default(now())
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  excerpt     String
+  category    String
+  coverImage  String?
+  contentHtml String     @db.Text
+  status      PostStatus @default(DRAFT)
+  authorId    String?
+  author      User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  active       Boolean  @default(true)
+  subscribedAt DateTime @default(now())
 }

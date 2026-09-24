@@ -37,8 +37,16 @@ export function ContactForm() {
   });
 
   const onSubmit = async (values: ContactValues) => {
-    await new Promise((r) => setTimeout(r, 600));
-    console.log("Contact form submission", values);
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't send your message. Please try again.");
+      return;
+    }
     toast.success(t("toastSuccess"));
     reset();
     setSubmitted(true);
