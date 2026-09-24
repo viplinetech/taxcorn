@@ -39,6 +39,7 @@ yarn-error.log*
 
 # staff-uploaded runtime assets (logos, etc.) - not source, don't commit
 /public/uploads
+/storage
 
 # typescript
 *.tsbuildinfo

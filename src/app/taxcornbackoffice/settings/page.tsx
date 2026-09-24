@@ -13,6 +13,10 @@ export default function BackOfficeSettings() {
   const [indexable, setIndexable] = useState(true);
   const [uploading, setUploading] = useState<"light" | "dark" | null>(null);
   const [loadedIndexable, setLoadedIndexable] = useState(false);
+  const [logoUrls, setLogoUrls] = useState({
+    light: branding.lightLogoUrl,
+    dark: branding.darkLogoUrl,
+  });
 
   // BrandingProvider only carries logos, so pull the crawl-toggle state separately on mount.
   useEffect(() => {
@@ -41,6 +45,10 @@ export default function BackOfficeSettings() {
 
   async function handleUpload(variant: "light" | "dark", file: File) {
     setUploading(variant);
+    // Show the picked file instantly, before the network round-trip even resolves.
+    const objectUrl = URL.createObjectURL(file);
+    setLogoUrls((prev) => ({ ...prev, [variant]: objectUrl }));
+
     const formData = new FormData();
     formData.set("variant", variant);
     formData.set("file", file);
@@ -49,9 +57,13 @@ export default function BackOfficeSettings() {
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       toast.error(body.error ?? "Upload failed.");
+      setLogoUrls((prev) => ({ ...prev, [variant]: variant === "light" ? branding.lightLogoUrl : branding.darkLogoUrl }));
       return;
     }
-    toast.success(`${variant === "light" ? "Light" : "Dark"} logo updated. Refresh to see it everywhere.`);
+    const { url } = await res.json();
+    URL.revokeObjectURL(objectUrl);
+    setLogoUrls((prev) => ({ ...prev, [variant]: url }));
+    toast.success(`${variant === "light" ? "Light" : "Dark"} logo updated.`);
   }
 
   return (
@@ -90,13 +102,13 @@ export default function BackOfficeSettings() {
         <div className="grid gap-6 sm:grid-cols-2">
           <LogoUploader
             label="Light mode logo"
-            currentUrl={branding.lightLogoUrl}
+            currentUrl={logoUrls.light}
             uploading={uploading === "light"}
             onSelect={(file) => handleUpload("light", file)}
           />
           <LogoUploader
             label="Dark mode logo"
-            currentUrl={branding.darkLogoUrl}
+            currentUrl={logoUrls.dark}
             uploading={uploading === "dark"}
             onSelect={(file) => handleUpload("dark", file)}
           />

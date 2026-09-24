@@ -8,7 +8,10 @@ import { logAudit } from "@/lib/audit";
 
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB
 const ALLOWED_TYPES = ["image/png", "image/svg+xml", "image/webp"];
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "branding");
+// Deliberately outside /public: Next.js caches which files exist under public/ at
+// server startup, so an upload written there wouldn't be servable until a restart.
+// Files here are served fresh on every request by /api/branding/logo/[filename].
+const UPLOAD_DIR = path.join(process.cwd(), "storage", "branding");
 
 async function requireStaffApi() {
   const session = await getServerSession(authOptions);
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
   const bytes = Buffer.from(await file.arrayBuffer());
   await writeFile(path.join(UPLOAD_DIR, filename), bytes);
 
-  const publicUrl = `/uploads/branding/${filename}`;
+  const publicUrl = `/api/branding/logo/${filename}`;
   const field = variant === "light" ? "lightLogoUrl" : "darkLogoUrl";
 
   await prisma.siteSettings.upsert({
