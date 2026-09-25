@@ -10,6 +10,7 @@ import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { BrandingProvider } from "@/components/shared/branding-provider";
 import { SessionProvider } from "@/components/shared/session-provider";
 import { getSiteSettings } from "@/lib/site-settings";
+import { getPricingPlans, formatPricePeriod } from "@/lib/pricing";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,11 +26,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { siteIndexable } = await getSiteSettings().catch(() => ({ siteIndexable: true }));
+  const [{ siteIndexable }, plans] = await Promise.all([
+    getSiteSettings().catch(() => ({ siteIndexable: true })),
+    getPricingPlans().catch(() => null),
+  ]);
+  const priceText = plans ? formatPricePeriod(plans.vat, "short") : "£19.99/yr";
   return {
     title: "TaxCorn | File Your UK Taxes in Minutes",
-    description:
-      "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Software built for Making Tax Digital, from £19.99/year.",
+    description: `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Software built for Making Tax Digital, from ${priceText}.`,
     // Second layer alongside robots.txt: an admin toggle in /taxcornbackoffice/settings
     // can take the whole site out of search results (e.g. before a real launch) by
     // flipping SiteSettings.siteIndexable, which this reads on every request.

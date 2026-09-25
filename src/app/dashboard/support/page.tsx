@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   Search, Rocket, Link2, Receipt, FileText, Building2, CreditCard,
@@ -20,6 +20,16 @@ const iconMap: Record<string, typeof Rocket> = {
 
 export default function SupportPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [supportEmail, setSupportEmail] = useState("support@taxcorn.co.uk");
+
+  useEffect(() => {
+    fetch("/api/site-settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.supportEmail) setSupportEmail(data.supportEmail);
+      })
+      .catch(() => {});
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -119,7 +129,7 @@ export default function SupportPage() {
         <Card className="p-5 flex items-center gap-3">
           <Mail className="h-8 w-8 text-[var(--navy)]" />
           <div>
-            <p className="text-sm font-medium">support@taxcorn.co.uk</p>
+            <p className="text-sm font-medium">{supportEmail}</p>
             <p className="text-xs text-muted-foreground">We typically respond within 24 hours.</p>
           </div>
         </Card>

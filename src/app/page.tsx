@@ -33,13 +33,17 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { HeroParallax } from "@/components/shared/hero-parallax";
 import { ProductMockPanel } from "@/components/shared/product-mock-panel";
 import { SectionGlow } from "@/components/shared/section-glow";
-import { FAQS } from "@/lib/faq-data";
+import { getPricingPlans, formatPricePeriod } from "@/lib/pricing";
+import { getPublishedTestimonials } from "@/lib/testimonials";
+import { getPublishedFaqs } from "@/lib/faqs";
 
-export const metadata: Metadata = {
-  title: "TaxCorn | File Your UK Taxes in Minutes",
-  description:
-    "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. From £19.99/year, built for Making Tax Digital, no card required to start.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const plans = await getPricingPlans();
+  return {
+    title: "TaxCorn | File Your UK Taxes in Minutes",
+    description: `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. From ${formatPricePeriod(plans.vat, "short")}, built for Making Tax Digital, no card required to start.`,
+  };
+}
 
 const TRUST_ITEMS = [
   { icon: Landmark, key: "mtd" },
@@ -52,18 +56,21 @@ const SERVICES = [
   {
     icon: Receipt,
     key: "vat",
+    planKey: "vat",
     accent: "teal",
     features: ["MTD-compatible VAT return builder", "Auto box 3 & 5 calculations", "Quarterly deadline reminders"],
   },
   {
     icon: FileCheck2,
     key: "incomeTax",
+    planKey: "incomeTax",
     accent: "link",
     features: ["Quarterly updates + final declaration", "For sole traders and landlords", "Self-employment & property income"],
   },
   {
     icon: Building2,
     key: "corpTax",
+    planKey: "ct600",
     accent: "forest",
     features: ["CT600 preparation and filing", "iXBRL accounts upload", "Companies House filing support"],
   },
@@ -93,12 +100,6 @@ const STEPS = [
   { icon: Send, key: "submit" },
 ] as const;
 
-const TESTIMONIALS = [
-  { name: "Sarah Mitchell", key: "sarah" },
-  { name: "James Okafor", key: "james" },
-  { name: "Priya Shah", key: "priya" },
-] as const;
-
 const accentMap: Record<string, { bg: string; text: string; ring: string }> = {
   teal: { bg: "bg-teal/10", text: "text-teal", ring: "ring-teal/20" },
   link: { bg: "bg-[var(--link)]/10", text: "text-[var(--link)]", ring: "ring-[var(--link)]/20" },
@@ -107,7 +108,11 @@ const accentMap: Record<string, { bg: string; text: string; ring: string }> = {
 
 export default async function Home() {
   const t = await getTranslations("home");
-  const tf = await getTranslations("faq");
+  const [plans, testimonials, faqs] = await Promise.all([
+    getPricingPlans(),
+    getPublishedTestimonials(),
+    getPublishedFaqs("home"),
+  ]);
 
   return (
     <div className="flex flex-1 flex-col overflow-x-clip">
@@ -217,7 +222,8 @@ export default async function Home() {
                           ))}
                         </ul>
                         <p className={`mt-auto font-mono text-sm font-semibold ${accent.text}`}>
-                          {t(`services.${service.key}.price`)}
+                          {plans[service.planKey].period === "filing" ? "" : "from "}
+                          {formatPricePeriod(plans[service.planKey], "short")}
                         </p>
                       </CardContent>
                     </Card>
@@ -349,21 +355,21 @@ export default async function Home() {
               </h2>
             </Reveal>
             <RevealGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
-              {TESTIMONIALS.map((item) => (
-                <RevealItem key={item.key}>
+              {testimonials.map((item) => (
+                <RevealItem key={item.id}>
                   <Card className="h-full rounded-2xl border-border shadow-sm transition-brand hover:-translate-y-1 hover:shadow-md">
                     <CardContent className="flex h-full flex-col gap-4 p-6">
                       <div className="flex gap-0.5 text-teal">
-                        {Array.from({ length: 5 }).map((_, i) => (
+                        {Array.from({ length: item.rating }).map((_, i) => (
                           <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
                         ))}
                       </div>
                       <p className="text-sm italic leading-relaxed text-foreground">
-                        &ldquo;{t(`testimonials.${item.key}.quote`)}&rdquo;
+                        &ldquo;{item.quote}&rdquo;
                       </p>
                       <div className="mt-auto">
                         <p className="text-sm font-semibold text-navy dark:text-white">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">{t(`testimonials.${item.key}.role`)}</p>
+                        <p className="text-xs text-muted-foreground">{item.role}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -380,13 +386,13 @@ export default async function Home() {
               {t("faqHeading")}
             </h2>
             <Accordion type="single" collapsible className="mt-10 w-full">
-              {FAQS.map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <AccordionItem key={faq.id} value={`item-${i}`}>
                   <AccordionTrigger className="min-h-[48px] text-left font-heading text-base text-navy dark:text-white">
-                    {tf(`items.${faq.id}.q`)}
+                    {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                    {tf(`items.${faq.id}.a`)}
+                    {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
               ))}

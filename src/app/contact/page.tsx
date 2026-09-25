@@ -6,6 +6,7 @@ import { PublicFooter } from "@/components/shared/public-footer";
 import { ContactForm } from "./contact-form";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionGlow } from "@/components/shared/section-glow";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "Contact Us | TaxCorn",
@@ -21,6 +22,7 @@ const CONTACT_ITEMS = [
 
 export default async function ContactPage() {
   const t = await getTranslations("contact");
+  const { supportEmail } = await getSiteSettings();
 
   return (
     <div className="flex flex-1 flex-col">
@@ -50,7 +52,7 @@ export default async function ContactPage() {
                         {t(`items.${item.key}.title`)}
                       </h3>
                       <p className="mt-0.5 text-sm text-muted-foreground">
-                        {t(`items.${item.key}.desc`)}
+                        {item.key === "email" ? supportEmail : t(`items.${item.key}.desc`)}
                       </p>
                     </div>
                   </div>

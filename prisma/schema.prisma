@@ -239,15 +239,59 @@ model AuditLog {
 // Singleton row (id always "default") holding site-wide branding assets, editable
 // only from /staff-console/settings by ADMIN/SUPPORT staff.
 model SiteSettings {
-  id            String   @id @default("default")
-  lightLogoUrl  String?
-  darkLogoUrl   String?
+  id              String   @id @default("default")
+  lightLogoUrl    String?
+  darkLogoUrl     String?
   // When false, the whole public site asks search engines not to crawl or index it
   // (robots.txt Disallow: / plus a sitewide noindex meta tag). Defaults to true —
   // crawlable — since that's the normal state for a live marketing site.
-  siteIndexable Boolean  @default(true)
-  updatedAt     DateTime @updatedAt
-  updatedById   String?
+  siteIndexable   Boolean  @default(true)
+  // Site-wide contact/legal details shown on the Contact page, footer and error pages.
+  // Nullable so existing rows keep working without a migration data-fix; callers fall
+  // back to the historical hardcoded values when null (see src/lib/site-settings.ts).
+  supportEmail    String?
+  companyLegalText String? @db.Text
+  // MTD quarterly deadline calendar for the current tax year, admin-edited so it can be
+  // rolled forward each April without a code deploy. Shape: { q1, q2, q3, q4: { from, to, due } }.
+  mtdCalendar     Json?
+  updatedAt       DateTime @updatedAt
+  updatedById     String?
+}
+
+// Editable customer testimonials shown on the homepage. Authored directly in one
+// language by staff (no i18n key), since real customer quotes shouldn't be
+// machine-mirrored across locale files. `order` controls display position.
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  quote       String   @db.Text
+  rating      Int      @default(5)
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+
+  @@index([published, order])
+}
+
+// Editable FAQ entries shown on the homepage and pricing page. Replaces the previous
+// static src/lib/faq-data.ts + messages/*.json faq.items.* pairing — content is
+// authored once by staff rather than duplicated across locale files.
+model FAQ {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String   @db.Text
+  // Which public sections should render this entry: e.g. ["home"], ["pricing"], or both.
+  sections    Json
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+
+  @@index([published, order])
 }
 
 // Editable pricing for each filing product, including the Bundle. `key` matches the

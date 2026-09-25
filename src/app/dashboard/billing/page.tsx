@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Crown, CreditCard, Download } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -8,16 +8,30 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
 import { invoices, mockUser, formatCurrency, formatDate } from "@/lib/mock-data";
+import type { PlanKey, PricingPlanData } from "@/lib/pricing";
+import { formatPrice, formatPricePeriod } from "@/lib/pricing";
 
-const plans = [
-  { name: "VAT Only", price: "£19.99/year" },
-  { name: "Income Tax Only", price: "£19.99/year" },
-  { name: "VAT + Income Tax Bundle", price: "£29.99/year", current: true },
-  { name: "Corporation Tax CT600", price: "£49.99/filing" },
+const PLAN_LABELS: { key: PlanKey; name: string; current?: boolean }[] = [
+  { key: "vat", name: "VAT Only" },
+  { key: "incomeTax", name: "Income Tax Only" },
+  { key: "bundle", name: "VAT + Income Tax Bundle", current: true },
+  { key: "ct600", name: "Corporation Tax CT600" },
 ];
 
 export default function BillingPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [plans, setPlans] = useState<Record<PlanKey, PricingPlanData> | null>(null);
+
+  useEffect(() => {
+    fetch("/api/pricing")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.plans) setPlans(data.plans);
+      })
+      .catch(() => {});
+  }, []);
+
+  const currentPrice = plans?.bundle ? formatPrice(plans.bundle.price) : "£29.99";
 
   return (
     <div className="space-y-6 pb-10">
@@ -32,7 +46,7 @@ export default function BillingPage() {
         </span>
         <p className="text-xs font-medium text-muted-foreground">Current Plan</p>
         <h2 className="mt-1 font-heading text-xl font-bold text-foreground">{mockUser.plan}</h2>
-        <p className="mt-1 font-mono text-2xl font-semibold">£29.99<span className="text-sm text-muted-foreground font-sans"> /year</span></p>
+        <p className="mt-1 font-mono text-2xl font-semibold">{currentPrice}<span className="text-sm text-muted-foreground font-sans"> /year</span></p>
         <p className="mt-2 text-sm text-muted-foreground">Next renewal: 1 Jul 2027 · Includes VAT and Income Tax MTD filing</p>
         <Button className="mt-4 min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">Upgrade Plan</Button>
       </Card>
@@ -86,10 +100,12 @@ export default function BillingPage() {
       <Card className="p-5 md:p-6 space-y-4">
         <h2 className="font-heading text-lg font-semibold">Available Plans</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {plans.map((p) => (
-            <div key={p.name} className={`rounded-lg border p-4 ${p.current ? "border-[var(--teal)] bg-[var(--teal)]/5" : "border-border"}`}>
+          {PLAN_LABELS.map((p) => (
+            <div key={p.key} className={`rounded-lg border p-4 ${p.current ? "border-[var(--teal)] bg-[var(--teal)]/5" : "border-border"}`}>
               <p className="text-sm font-medium">{p.name}</p>
-              <p className="mt-1 font-mono text-lg font-semibold">{p.price}</p>
+              <p className="mt-1 font-mono text-lg font-semibold">
+                {plans ? formatPricePeriod(plans[p.key]) : "…"}
+              </p>
               {p.current ? (
                 <span className="mt-2 inline-block text-xs font-medium text-[var(--teal)]">Current plan</span>
               ) : (

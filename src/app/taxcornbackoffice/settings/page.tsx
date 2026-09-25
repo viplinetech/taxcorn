@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Upload, Globe, EyeOff, ShieldCheck } from "lucide-react";
+import { Upload, Globe, EyeOff, ShieldCheck, Mail, ScrollText, Save, CalendarDays } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
 import { useBranding } from "@/components/shared/branding-provider";
 import { ChangePasswordForm } from "@/components/shared/change-password-form";
+import type { MtdCalendar } from "@/lib/site-settings";
 
 export default function BackOfficeSettings() {
   const branding = useBranding();
@@ -17,13 +21,22 @@ export default function BackOfficeSettings() {
     light: branding.lightLogoUrl,
     dark: branding.darkLogoUrl,
   });
+  const [supportEmail, setSupportEmail] = useState("");
+  const [companyLegalText, setCompanyLegalText] = useState("");
+  const [savingContact, setSavingContact] = useState(false);
+  const [calendar, setCalendar] = useState<MtdCalendar | null>(null);
+  const [savingCalendar, setSavingCalendar] = useState(false);
 
-  // BrandingProvider only carries logos, so pull the crawl-toggle state separately on mount.
+  // BrandingProvider only carries logos, so pull the rest of site settings separately on mount.
   useEffect(() => {
     fetch("/api/staff/site-settings")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data) setIndexable(data.siteIndexable);
+        if (!data) return;
+        setIndexable(data.siteIndexable);
+        setSupportEmail(data.supportEmail ?? "");
+        setCompanyLegalText(data.companyLegalText ?? "");
+        setCalendar(data.mtdCalendar ?? null);
       })
       .finally(() => setLoadedIndexable(true));
   }, []);
@@ -41,6 +54,49 @@ export default function BackOfficeSettings() {
       return;
     }
     toast.success(next ? "Site is now crawlable by search engines." : "Site is now hidden from search engines.");
+  }
+
+  async function saveContactInfo() {
+    if (!supportEmail.trim() || !companyLegalText.trim()) {
+      toast.error("Support email and legal text can't be empty.");
+      return;
+    }
+    setSavingContact(true);
+    const res = await fetch("/api/staff/site-settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ supportEmail, companyLegalText }),
+    });
+    setSavingContact(false);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't save contact details.");
+      return;
+    }
+    toast.success("Contact details updated — live on the site now.");
+  }
+
+  function updateQuarter(index: number, field: "label" | "from" | "to" | "due", value: string) {
+    if (!calendar) return;
+    const quarters = calendar.quarters.map((q, i) => (i === index ? { ...q, [field]: value } : q));
+    setCalendar({ ...calendar, quarters });
+  }
+
+  async function saveCalendar() {
+    if (!calendar) return;
+    setSavingCalendar(true);
+    const res = await fetch("/api/staff/site-settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mtdCalendar: calendar }),
+    });
+    setSavingCalendar(false);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't save the MTD calendar.");
+      return;
+    }
+    toast.success("MTD deadline calendar updated.");
   }
 
   async function handleUpload(variant: "light" | "dark", file: File) {
@@ -115,6 +171,91 @@ export default function BackOfficeSettings() {
         </div>
         <p className="text-xs text-muted-foreground/70">PNG, SVG or WEBP, under 2MB. Leave blank to keep the text wordmark.</p>
       </section>
+
+      <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+          <Mail className="h-4 w-4" /> Contact & legal details
+        </h2>
+        <p className="text-xs text-muted-foreground max-w-md">
+          Shown on the Contact page and in the site footer. Updating this here changes it everywhere at once.
+        </p>
+        <div className="space-y-1.5">
+          <Label>Support email</Label>
+          <Input
+            type="email"
+            value={supportEmail}
+            onChange={(e) => setSupportEmail(e.target.value)}
+            disabled={!loadedIndexable}
+            maxLength={200}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label className="flex items-center gap-1.5">
+            <ScrollText className="h-3.5 w-3.5" /> Footer legal text
+          </Label>
+          <Textarea
+            value={companyLegalText}
+            onChange={(e) => setCompanyLegalText(e.target.value)}
+            disabled={!loadedIndexable}
+            maxLength={1000}
+            rows={2}
+          />
+        </div>
+        <Button onClick={saveContactInfo} disabled={savingContact || !loadedIndexable} className="min-h-[44px] bg-navy text-white hover:bg-navy/90">
+          <Save className="mr-1.5 h-4 w-4" /> {savingContact ? "Saving…" : "Save contact details"}
+        </Button>
+      </section>
+
+      {calendar && (
+        <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+            <CalendarDays className="h-4 w-4" /> MTD deadline calendar — {calendar.taxYearLabel}
+          </h2>
+          <p className="text-xs text-muted-foreground max-w-md">
+            The quarterly period and submission-due dates shown on the homepage. Roll these forward at the start of each tax year.
+          </p>
+          <div className="space-y-1.5">
+            <Label>Tax year label</Label>
+            <Input
+              value={calendar.taxYearLabel}
+              onChange={(e) => setCalendar({ ...calendar, taxYearLabel: e.target.value })}
+              maxLength={20}
+              className="max-w-[160px]"
+            />
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <th className="p-2">Quarter</th>
+                  <th className="p-2">Period from</th>
+                  <th className="p-2">Period to</th>
+                  <th className="p-2">Due</th>
+                </tr>
+              </thead>
+              <tbody>
+                {calendar.quarters.map((q, i) => (
+                  <tr key={q.key} className="border-b border-border/50 last:border-0">
+                    <td className="p-2 font-medium">{q.label}</td>
+                    <td className="p-2">
+                      <Input type="date" value={q.from} onChange={(e) => updateQuarter(i, "from", e.target.value)} className="h-9" />
+                    </td>
+                    <td className="p-2">
+                      <Input type="date" value={q.to} onChange={(e) => updateQuarter(i, "to", e.target.value)} className="h-9" />
+                    </td>
+                    <td className="p-2">
+                      <Input type="date" value={q.due} onChange={(e) => updateQuarter(i, "due", e.target.value)} className="h-9" />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Button onClick={saveCalendar} disabled={savingCalendar} className="min-h-[44px] bg-navy text-white hover:bg-navy/90">
+            <Save className="mr-1.5 h-4 w-4" /> {savingCalendar ? "Saving…" : "Save calendar"}
+          </Button>
+        </section>
+      )}
     </div>
   );
 }

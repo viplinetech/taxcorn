@@ -2,9 +2,11 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheck, Lock, Landmark } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export async function PublicFooter() {
   const t = await getTranslations("footer");
+  const { companyLegalText } = await getSiteSettings();
 
   const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     {
@@ -92,10 +94,7 @@ export async function PublicFooter() {
         </div>
 
         <div className="mt-6 flex flex-col items-center gap-2 pt-2 text-center text-xs text-white/50 sm:flex-row sm:justify-between sm:text-left">
-          <p>
-            Taxcorn.co.uk is a trademark of Unicorn Consulting Group Ltd. Registered in England and Wales,
-            company no. 12986940.
-          </p>
+          <p>{companyLegalText}</p>
           <p>{t("copyright")}</p>
         </div>
       </div>

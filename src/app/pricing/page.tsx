@@ -13,27 +13,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
-import { FAQS } from "@/lib/faq-data";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { SectionGlow } from "@/components/shared/section-glow";
+import { getPricingPlans, PLAN_KEYS, formatPrice } from "@/lib/pricing";
+import { getPublishedFaqs } from "@/lib/faqs";
 
-export const metadata: Metadata = {
-  title: "Pricing | TaxCorn",
-  description:
-    "Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing. From £19.99/year, no card required to start, 30-day money-back guarantee.",
-};
-
-const PLAN_KEYS = ["vat", "incomeTax", "bundle", "ct600"] as const;
-
-const PLAN_META: Record<
-  (typeof PLAN_KEYS)[number],
-  { price: string; period: string; highlight: boolean }
-> = {
-  vat: { price: "£19.99", period: "/year", highlight: false },
-  incomeTax: { price: "£19.99", period: "/year", highlight: false },
-  bundle: { price: "£29.99", period: "/year", highlight: true },
-  ct600: { price: "£49.99", period: "/filing", highlight: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const plans = await getPricingPlans();
+  return {
+    title: "Pricing | TaxCorn",
+    description: `Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing. From ${formatPrice(plans.vat.price)}/year, no card required to start, 30-day money-back guarantee.`,
+  };
+}
 
 const COMPARISON_ROW_KEYS = [
   "vatPrep",
@@ -57,7 +48,7 @@ const COMPARISON_VALUES: (boolean | "priority")[][] = [
 
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
-  const tf = await getTranslations("faq");
+  const [plans, faqs] = await Promise.all([getPricingPlans(), getPublishedFaqs("pricing")]);
 
   const planHeaders = PLAN_KEYS.map((key) => t(`plans.${key}.name`));
 
@@ -78,15 +69,15 @@ export default async function PricingPage() {
 
           <RevealGroup className="relative mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
             {PLAN_KEYS.map((key) => {
-              const meta = PLAN_META[key];
-              const features = t.raw(`plans.${key}.features`) as string[];
-              const badge = key === "bundle" ? t("plans.bundle.badge") : null;
+              const plan = plans[key];
+              const features = plan.features.length > 0 ? plan.features : (t.raw(`plans.${key}.features`) as string[]);
+              const badge = plan.badge;
               return (
                 <RevealItem
                   key={key}
                   className={cn(
                     "relative",
-                    meta.highlight && "lg:-translate-y-2"
+                    plan.highlight && "lg:-translate-y-2"
                   )}
                 >
                   {badge && (
@@ -97,7 +88,7 @@ export default async function PricingPage() {
                   <Card
                     className={cn(
                       "flex h-full flex-col rounded-2xl border-border shadow-sm transition-brand hover:-translate-y-1 hover:shadow-lg",
-                      meta.highlight && "border-2 border-teal shadow-brand"
+                      plan.highlight && "border-2 border-teal shadow-brand"
                     )}
                   >
                   <CardContent className="flex flex-1 flex-col gap-4 p-6">
@@ -107,10 +98,10 @@ export default async function PricingPage() {
                     <p className="text-sm text-muted-foreground">{t(`plans.${key}.desc`)}</p>
                     <div className="flex items-baseline gap-1">
                       <span className="font-mono text-3xl font-bold text-navy dark:text-white">
-                        {meta.price}
+                        {formatPrice(plan.price)}
                       </span>
                       <span className="text-sm text-muted-foreground">
-                        {meta.period}
+                        /{plan.period === "year" ? "year" : "filing"}
                       </span>
                     </div>
                     <ul className="flex flex-1 flex-col gap-2.5">
@@ -128,7 +119,7 @@ export default async function PricingPage() {
                       asChild
                       className={cn(
                         "min-h-[48px] w-full rounded-full font-semibold transition-brand hover:scale-[1.02]",
-                        meta.highlight
+                        plan.highlight
                           ? "bg-brand-gradient text-white shadow-brand"
                           : "bg-navy text-white hover:bg-navy/90"
                       )}
@@ -219,13 +210,13 @@ export default async function PricingPage() {
               {t("faqHeading")}
             </h2>
             <Accordion type="single" collapsible className="mt-10 w-full">
-              {FAQS.slice(2, 6).map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <AccordionItem key={faq.id} value={`item-${i}`}>
                   <AccordionTrigger className="min-h-[48px] text-left font-heading text-base text-navy dark:text-white">
-                    {tf(`items.${faq.id}.q`)}
+                    {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                    {tf(`items.${faq.id}.a`)}
+                    {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
               ))}

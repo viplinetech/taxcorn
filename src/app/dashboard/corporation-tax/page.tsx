@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -80,6 +80,16 @@ export default function CorporationTaxPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [ct600Price, setCt600Price] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/pricing")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.plans?.ct600) setCt600Price(`£${Number(data.plans.ct600.price).toFixed(2)}`);
+      })
+      .catch(() => {});
+  }, []);
 
   const profit = useMemo(
     () => (parseFloat(tradingIncome) || 0) + (parseFloat(gains) || 0) - (parseFloat(deductions) || 0),
@@ -497,7 +507,7 @@ export default function CorporationTaxPage() {
         <p className="text-xs text-muted-foreground">
           Filing scope: <span className="font-medium text-foreground">{FILING_SCOPES.find((f) => f.id === filingScope)?.title}</span>
         </p>
-        <p className="text-xs text-muted-foreground">£49.99 + VAT per filing, no subscription required.</p>
+        <p className="text-xs text-muted-foreground">{ct600Price ?? "£49.99"} + VAT per filing, no subscription required.</p>
       </Card>
     </div>
   );

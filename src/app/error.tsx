@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
@@ -15,10 +15,20 @@ export default function GlobalError({
   reset: () => void;
 }) {
   const t = useTranslations("error");
+  const [supportEmail, setSupportEmail] = useState("support@taxcorn.co.uk");
 
   useEffect(() => {
     console.error(error);
   }, [error]);
+
+  useEffect(() => {
+    fetch("/api/site-settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.supportEmail) setSupportEmail(data.supportEmail);
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="flex min-h-svh flex-1 flex-col items-center justify-center bg-background px-4 py-16 text-center sm:px-6">
@@ -33,10 +43,10 @@ export default function GlobalError({
         {t.rich("subtitle", {
           email: () => (
             <a
-              href="mailto:support@taxcorn.co.uk"
+              href={`mailto:${supportEmail}`}
               className="font-medium text-navy dark:text-white hover:underline"
             >
-              support@taxcorn.co.uk
+              {supportEmail}
             </a>
           ),
         })}

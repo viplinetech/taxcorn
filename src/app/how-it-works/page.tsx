@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { SectionGlow } from "@/components/shared/section-glow";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "How It Works | TaxCorn",
@@ -40,15 +41,20 @@ const SECURITY_ITEMS = [
   { icon: EyeOff, key: "noSell" },
 ] as const;
 
-const CALENDAR_2025_26 = [
-  { key: "q1", due: "2025-08-07" },
-  { key: "q2", due: "2025-11-07" },
-  { key: "q3", due: "2026-02-07" },
-  { key: "q4", due: "2026-05-07" },
-] as const;
+// Fallback if the admin-managed calendar is somehow missing from the database.
+const FALLBACK_CALENDAR = [
+  { key: "q1", due: "2025-08-05" },
+  { key: "q2", due: "2025-11-05" },
+  { key: "q3", due: "2026-02-05" },
+  { key: "q4", due: "2026-05-05" },
+];
 
 export default async function HowItWorksPage() {
   const t = await getTranslations("howItWorksPage");
+  const { mtdCalendar } = await getSiteSettings();
+  const quarters = mtdCalendar?.quarters?.length
+    ? mtdCalendar.quarters.map((q) => ({ key: q.key, due: q.due }))
+    : FALLBACK_CALENDAR;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -148,7 +154,7 @@ export default async function HowItWorksPage() {
               </p>
             </div>
             <div className="mt-10 flex flex-col gap-4">
-              {CALENDAR_2025_26.map((item) => (
+              {quarters.map((item) => (
                 <DeadlineCountdown
                   key={item.key}
                   title={t(`calendar.${item.key}`)}
