@@ -27,7 +27,10 @@ export async function GET() {
   const { error } = await requireStaff();
   if (error) return error;
 
-  const testimonials = await prisma.testimonial.findMany({ orderBy: { order: "asc" } });
+  const testimonials = await prisma.testimonial.findMany({
+    orderBy: { order: "asc" },
+    include: { user: { select: { email: true } } },
+  });
   return NextResponse.json({ testimonials });
 }
 

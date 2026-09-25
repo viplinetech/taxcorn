@@ -83,6 +83,7 @@ model User {
   auditLogs             AuditLog[]
   notifications         Notification[]
   blogPosts             BlogPost[]
+  testimonial           Testimonial?
 }
 
 model HMRCConnection {
@@ -272,6 +273,11 @@ model Testimonial {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   updatedById String?
+  // Set only for a customer-submitted quote (from /dashboard/feedback). Staff-authored
+  // testimonials leave this null. A user has at most one testimonial row — resubmitting
+  // edits it in place and resets `published` to false pending re-approval.
+  userId      String?  @unique
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([published, order])
 }

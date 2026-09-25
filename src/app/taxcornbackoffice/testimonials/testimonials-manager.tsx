@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { Plus, Trash2, Star, Save, ChevronUp, ChevronDown } from "lucide-react";
+import { Plus, Trash2, Star, Save, ChevronUp, ChevronDown, UserRound } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ type Testimonial = {
   rating: number;
   published: boolean;
   order: number;
+  submitterEmail?: string | null;
 };
 
 const EMPTY_DRAFT = { name: "", role: "", quote: "", rating: 5 };
@@ -141,13 +142,18 @@ export function TestimonialsManager({ initial }: { initial: Testimonial[] }) {
           <Card key={item.id} className="rounded-2xl border-border">
             <CardContent className="space-y-4 p-6">
               <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2">
                   <Button variant="ghost" size="icon" disabled={i === 0} onClick={() => move(item.id, -1)} aria-label="Move up">
                     <ChevronUp className="h-4 w-4" />
                   </Button>
                   <Button variant="ghost" size="icon" disabled={i === items.length - 1} onClick={() => move(item.id, 1)} aria-label="Move down">
                     <ChevronDown className="h-4 w-4" />
                   </Button>
+                  {item.submitterEmail && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--info)]/10 px-2 py-0.5 text-xs font-medium text-[var(--info)]">
+                      <UserRound className="h-3 w-3" /> Customer: {item.submitterEmail}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">

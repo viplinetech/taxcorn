@@ -12,6 +12,7 @@ import {
   CreditCard,
   Settings,
   LifeBuoy,
+  MessageSquareQuote,
 } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,7 @@ const navItems = [
   { label: "Filing History", href: "/dashboard/history", icon: FolderClock },
   { label: "Billing", href: "/dashboard/billing", icon: CreditCard },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquareQuote },
   { label: "Support", href: "/dashboard/support", icon: LifeBuoy },
 ];
 

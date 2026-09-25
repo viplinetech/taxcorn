@@ -33,6 +33,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { HeroParallax } from "@/components/shared/hero-parallax";
 import { ProductMockPanel } from "@/components/shared/product-mock-panel";
 import { SectionGlow } from "@/components/shared/section-glow";
+import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 import { getPricingPlans, formatPricePeriod } from "@/lib/pricing";
 import { getPublishedTestimonials } from "@/lib/testimonials";
 import { getPublishedFaqs } from "@/lib/faqs";
@@ -346,38 +347,48 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="bg-card px-4 py-20 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-6xl">
-            <Reveal>
-              <h2 className="text-center font-heading text-2xl font-bold text-navy dark:text-white sm:text-3xl">
-                {t("testimonials.heading")}
-              </h2>
-            </Reveal>
-            <RevealGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
-              {testimonials.map((item) => (
-                <RevealItem key={item.id}>
-                  <Card className="h-full rounded-2xl border-border shadow-sm transition-brand hover:-translate-y-1 hover:shadow-md">
-                    <CardContent className="flex h-full flex-col gap-4 p-6">
-                      <div className="flex gap-0.5 text-teal">
-                        {Array.from({ length: item.rating }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                        ))}
-                      </div>
-                      <p className="text-sm italic leading-relaxed text-foreground">
-                        &ldquo;{item.quote}&rdquo;
-                      </p>
-                      <div className="mt-auto">
-                        <p className="text-sm font-semibold text-navy dark:text-white">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">{item.role}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
+        {/* Testimonials — hidden entirely when there's nothing to show, and shown as a
+            single auto-rotating quote rather than a sparse 3-column grid once there
+            are fewer than 3 published. */}
+        {testimonials.length > 0 && (
+          <section className="bg-card px-4 py-20 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-6xl">
+              <Reveal>
+                <h2 className="text-center font-heading text-2xl font-bold text-navy dark:text-white sm:text-3xl">
+                  {t("testimonials.heading")}
+                </h2>
+              </Reveal>
+              {testimonials.length < 3 ? (
+                <div className="mt-12">
+                  <TestimonialCarousel items={testimonials} />
+                </div>
+              ) : (
+                <RevealGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
+                  {testimonials.map((item) => (
+                    <RevealItem key={item.id}>
+                      <Card className="h-full rounded-2xl border-border shadow-sm transition-brand hover:-translate-y-1 hover:shadow-md">
+                        <CardContent className="flex h-full flex-col gap-4 p-6">
+                          <div className="flex gap-0.5 text-teal">
+                            {Array.from({ length: item.rating }).map((_, i) => (
+                              <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
+                            ))}
+                          </div>
+                          <p className="text-sm italic leading-relaxed text-foreground">
+                            &ldquo;{item.quote}&rdquo;
+                          </p>
+                          <div className="mt-auto">
+                            <p className="text-sm font-semibold text-navy dark:text-white">{item.name}</p>
+                            <p className="text-xs text-muted-foreground">{item.role}</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </RevealItem>
+                  ))}
+                </RevealGroup>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* FAQ */}
         <section className="bg-card px-4 py-20 sm:px-6 lg:px-8">
