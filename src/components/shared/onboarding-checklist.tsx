@@ -7,39 +7,49 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const steps = [
-  {
-    id: 1,
-    title: "Connect your HMRC account",
-    description: "Link your Government Gateway account so we can file on your behalf.",
-    icon: Link2,
-    cta: "Connect HMRC",
-    href: "/dashboard/connect-hmrc",
-    done: false,
-  },
-  {
-    id: 2,
-    title: "Select your tax services",
-    description: "Tell us which taxes you need to file: VAT, Income Tax, or Corporation Tax.",
-    icon: ListChecks,
-    cta: "Choose Services",
-    href: "/dashboard/settings?tab=business",
-    done: false,
-  },
-  {
-    id: 3,
-    title: "File your first return",
-    description: "Once connected, we'll guide you through your first submission.",
-    icon: FileCheck,
-    cta: "Coming soon",
-    href: null,
-    done: false,
-  },
-];
+export function OnboardingChecklist({
+  hmrcConnected,
+  businessDetailsComplete,
+  hasFiledOnce,
+}: {
+  hmrcConnected: boolean;
+  businessDetailsComplete: boolean;
+  hasFiledOnce: boolean;
+}) {
+  const steps = [
+    {
+      id: 1,
+      title: "Connect your HMRC account",
+      description: "Link your Government Gateway account so we can file on your behalf.",
+      icon: Link2,
+      cta: "Connect HMRC",
+      href: "/dashboard/connect-hmrc",
+      done: hmrcConnected,
+    },
+    {
+      id: 2,
+      title: "Add your business details",
+      description: "Tell us your UTR, VAT number and company details so returns are pre-filled correctly.",
+      icon: ListChecks,
+      cta: "Add Details",
+      href: "/dashboard/settings",
+      done: businessDetailsComplete,
+    },
+    {
+      id: 3,
+      title: "File your first return",
+      description: "Start a VAT, Income Tax, Self Assessment or Corporation Tax return.",
+      icon: FileCheck,
+      cta: "File Now",
+      href: "/dashboard/vat",
+      done: hasFiledOnce,
+    },
+  ];
 
-export function OnboardingChecklist() {
   const completed = steps.filter((s) => s.done).length;
   const percent = Math.round((completed / steps.length) * 100);
+
+  if (percent === 100) return null;
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -70,21 +80,17 @@ export function OnboardingChecklist() {
               <p className="text-sm font-medium">{step.title}</p>
               <p className="text-xs text-muted-foreground truncate">{step.description}</p>
             </div>
-            {step.href ? (
-              <Button
-                asChild
-                size="sm"
-                variant={step.done ? "outline" : "default"}
-                className={cn(
-                  "min-h-[44px] shrink-0",
-                  !step.done && "bg-brand-gradient text-white shadow-brand hover:brightness-105 transition-brand hover:scale-[1.02]"
-                )}
-              >
-                <Link href={step.href}>{step.cta}</Link>
-              </Button>
-            ) : (
-              <span className="shrink-0 text-xs font-medium text-muted-foreground px-3">{step.cta}</span>
-            )}
+            <Button
+              asChild
+              size="sm"
+              variant={step.done ? "outline" : "default"}
+              className={cn(
+                "min-h-[44px] shrink-0",
+                !step.done && "bg-brand-gradient text-white shadow-brand hover:brightness-105 transition-brand hover:scale-[1.02]"
+              )}
+            >
+              <Link href={step.href}>{step.done ? "View" : step.cta}</Link>
+            </Button>
           </motion.div>
         ))}
       </div>

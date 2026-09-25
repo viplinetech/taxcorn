@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -16,7 +17,6 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { cn } from "@/lib/utils";
-import { notifications } from "@/lib/mock-data";
 
 const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -33,7 +33,16 @@ const navItems = [
 
 export function DashboardSidebar() {
   const pathname = usePathname();
-  const unread = notifications.filter((n) => !n.isRead).length;
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    fetch("/api/notifications")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const list = data?.notifications ?? [];
+        setUnread(list.filter((n: { isRead: boolean }) => !n.isRead).length);
+      });
+  }, []);
 
   return (
     <aside className="hidden md:flex md:w-[76px] lg:w-64 shrink-0 flex-col border-r border-[var(--sidebar-border)] bg-[var(--sidebar)] text-[var(--sidebar-foreground)]">

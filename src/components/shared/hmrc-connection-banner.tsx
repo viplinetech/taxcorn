@@ -11,9 +11,13 @@ export function HMRCConnectionBanner() {
 
   useEffect(() => {
     const until = localStorage.getItem(DISMISS_KEY);
-    if (!until || Date.now() > Number(until)) {
-      setVisible(true);
-    }
+    if (until && Date.now() <= Number(until)) return;
+
+    fetch("/api/hmrc/connection")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.connection?.isActive) setVisible(true);
+      });
   }, []);
 
   function dismiss() {

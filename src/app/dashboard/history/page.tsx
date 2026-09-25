@@ -1,118 +1,83 @@
-"use client";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { HistoryFilter, type FilingRow } from "./history-filter";
+import type { Status } from "@/components/shared/status-badge";
 
-import { useMemo, useState } from "react";
-import { Download, FolderClock, Search } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/shared/status-badge";
-import { EmptyState } from "@/components/shared/empty-state";
-import { filingHistory, formatDate, type FilingType } from "@/lib/mock-data";
-import { toast } from "sonner";
+const STATUS_LABEL: Record<string, Status> = {
+  DRAFT: "Draft Saved",
+  SUBMITTED: "Submitted",
+  ACCEPTED: "Accepted",
+  REJECTED: "Rejected",
+  PROCESSING: "Processing",
+};
 
-const filters: ("All" | FilingType)[] = ["All", "VAT", "Income Tax", "Corporation Tax"];
+function periodLabel(from: Date, to: Date) {
+  const fmt = (d: Date) => d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  return `${fmt(from)} – ${fmt(to)}`;
+}
 
-export default function FilingHistoryPage() {
-  const [filter, setFilter] = useState<"All" | FilingType>("All");
-  const [search, setSearch] = useState("");
+export default async function FilingHistoryPage() {
+  const session = await getServerSession(authOptions);
+  const userId = session!.user.id;
 
-  const filtered = useMemo(() => {
-    return filingHistory.filter((f) => {
-      const matchesType = filter === "All" || f.type === filter;
-      const matchesSearch = f.hmrcReference.toLowerCase().includes(search.toLowerCase());
-      return matchesType && matchesSearch;
-    });
-  }, [filter, search]);
+  const [vatReturns, incomeTaxSubmissions, selfAssessmentReturns, ct600Filings] = await Promise.all([
+    prisma.vATReturn.findMany({
+      where: { userId, status: { not: "DRAFT" } },
+      include: { vatObligation: true },
+    }),
+    prisma.incomeTaxSubmission.findMany({ where: { userId, status: { not: "DRAFT" } } }),
+    prisma.selfAssessmentReturn.findMany({ where: { userId, status: { not: "DRAFT" } } }),
+    prisma.cT600Filing.findMany({ where: { userId, status: { not: "DRAFT" } } }),
+  ]);
+
+  const rows: FilingRow[] = [
+    ...vatReturns.map((f): FilingRow => ({
+      id: f.id,
+      type: "VAT",
+      period: periodLabel(f.vatObligation.periodFrom, f.vatObligation.periodTo),
+      status: STATUS_LABEL[f.status] ?? "Submitted",
+      hmrcReference: f.hmrcReference,
+      date: (f.submittedAt ?? f.vatObligation.periodTo).toISOString(),
+      receiptUrl: f.receiptUrl,
+    })),
+    ...incomeTaxSubmissions.map((f): FilingRow => ({
+      id: f.id,
+      type: "Income Tax",
+      period: `Q${f.quarter} ${f.taxYear}`,
+      status: STATUS_LABEL[f.status] ?? "Submitted",
+      hmrcReference: f.hmrcReference,
+      date: (f.submittedAt ?? new Date()).toISOString(),
+      receiptUrl: null,
+    })),
+    ...selfAssessmentReturns.map((f): FilingRow => ({
+      id: f.id,
+      type: "Self Assessment",
+      period: f.taxYear,
+      status: STATUS_LABEL[f.status] ?? "Submitted",
+      hmrcReference: f.hmrcReference,
+      date: (f.submittedAt ?? new Date()).toISOString(),
+      receiptUrl: null,
+    })),
+    ...ct600Filings.map((f): FilingRow => ({
+      id: f.id,
+      type: "Corporation Tax",
+      period: periodLabel(f.accountingPeriodFrom, f.accountingPeriodTo),
+      status: STATUS_LABEL[f.status] ?? "Submitted",
+      hmrcReference: f.hmrcReference,
+      date: (f.submittedAt ?? f.accountingPeriodTo).toISOString(),
+      receiptUrl: null,
+    })),
+  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Filing History</h1>
-        <p className="mt-1 text-sm text-muted-foreground">A full audit trail of everything you&apos;ve submitted to HMRC.</p>
+        <p className="mt-1 text-sm text-muted-foreground">A record of everything you&apos;ve saved and submitted.</p>
       </div>
 
-      <Card className="p-4 space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {filters.map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${
-                filter === f ? "border-transparent bg-brand-gradient text-white shadow-sm" : "border-border text-muted-foreground hover:border-[var(--teal)]/40"
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-        <div className="relative max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Search by HMRC reference…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="h-11 pl-9"
-          />
-        </div>
-      </Card>
-
-      <Card className="rounded-2xl p-5 shadow-sm">
-        {filtered.length === 0 ? (
-          <EmptyState
-            icon={FolderClock}
-            headline="Your filing history will appear here after your first submission"
-            subtext="Once you submit a VAT, Income Tax or Corporation Tax return, it will show up here with full details."
-          />
-        ) : (
-          <>
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                    <th className="pb-2 font-medium">Date Submitted</th>
-                    <th className="pb-2 font-medium">Tax Type</th>
-                    <th className="pb-2 font-medium">Period</th>
-                    <th className="pb-2 font-medium">Status</th>
-                    <th className="pb-2 font-medium">HMRC Reference</th>
-                    <th className="pb-2 font-medium text-right">Receipt</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((f) => (
-                    <tr key={f.id} className="border-b border-border last:border-0">
-                      <td className="py-3.5 pr-3 font-mono">{formatDate(f.date)}</td>
-                      <td className="py-3.5 pr-3">{f.type}</td>
-                      <td className="py-3.5 pr-3">{f.period}</td>
-                      <td className="py-3.5 pr-3"><StatusBadge status={f.status} /></td>
-                      <td className="py-3.5 pr-3 font-mono">{f.hmrcReference}</td>
-                      <td className="py-3.5 text-right">
-                        <Button variant="outline" size="sm" className="min-h-[40px] gap-1.5" onClick={() => toast.info("Your receipt PDF is downloading…")}>
-                          <Download className="h-3.5 w-3.5" /> PDF
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="md:hidden space-y-3">
-              {filtered.map((f) => (
-                <div key={f.id} className="rounded-lg border border-border p-4 space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-medium">{f.type}: {f.period}</p>
-                    <StatusBadge status={f.status} />
-                  </div>
-                  <p className="text-xs text-muted-foreground font-mono">Ref {f.hmrcReference}</p>
-                  <p className="text-xs text-muted-foreground font-mono">Submitted {formatDate(f.date)}</p>
-                  <Button variant="outline" size="sm" className="mt-2 min-h-[44px] w-full gap-1.5" onClick={() => toast.info("Your receipt PDF is downloading…")}>
-                    <Download className="h-3.5 w-3.5" /> Download Receipt
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </Card>
+      <HistoryFilter rows={rows} />
     </div>
   );
 }

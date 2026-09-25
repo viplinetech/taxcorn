@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { Bell, Search, User, CreditCard, LifeBuoy, LogOut } from "lucide-react";
@@ -15,11 +16,19 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/shared/logo";
-import { notifications } from "@/lib/mock-data";
 
 export function DashboardHeader() {
   const { data: session } = useSession();
-  const unread = notifications.filter((n) => !n.isRead).length;
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    fetch("/api/notifications")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const list = data?.notifications ?? [];
+        setUnread(list.filter((n: { isRead: boolean }) => !n.isRead).length);
+      });
+  }, []);
   const displayName = session?.user?.name || session?.user?.email || "Account";
   const displayEmail = session?.user?.email ?? "";
   const initials = displayName

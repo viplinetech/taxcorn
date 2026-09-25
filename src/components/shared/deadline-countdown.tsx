@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { daysUntil, getUrgency, formatDate } from "@/lib/mock-data";
+import { daysUntil, getUrgency, formatDate } from "@/lib/format";
 
 const urgencyStyles = {
   green: "bg-forest/10 text-forest border-forest/20",

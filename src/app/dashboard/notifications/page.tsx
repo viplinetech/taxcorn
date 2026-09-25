@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, CheckCircle2, AlertTriangle, Info } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
-import { notifications as initialNotifications, relativeTime, type NotificationType } from "@/lib/mock-data";
+import { relativeTime } from "@/lib/format";
 
-const filters: ("All" | "Unread" | NotificationType)[] = ["All", "Unread", "deadline", "submission", "system"];
+type Notification = {
+  id: string;
+  type: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+  actionUrl: string | null;
+  createdAt: string;
+};
+
+const filters = ["All", "Unread", "deadline", "submission", "system"] as const;
 const filterLabels: Record<string, string> = {
   All: "All",
   Unread: "Unread",
@@ -17,14 +27,14 @@ const filterLabels: Record<string, string> = {
   system: "System",
 };
 
-const typeIcon: Record<NotificationType, typeof Bell> = {
+const typeIcon: Record<string, typeof Bell> = {
   deadline: Bell,
   submission: CheckCircle2,
   action: AlertTriangle,
   system: Info,
 };
 
-const typeColor: Record<NotificationType, string> = {
+const typeColor: Record<string, string> = {
   deadline: "text-amber-600 bg-amber-50",
   submission: "text-[var(--forest)] bg-[var(--forest)]/10",
   action: "text-[#B91C1C] bg-red-50",
@@ -32,8 +42,16 @@ const typeColor: Record<NotificationType, string> = {
 };
 
 export default function NotificationsPage() {
-  const [items, setItems] = useState(initialNotifications);
-  const [filter, setFilter] = useState<"All" | "Unread" | NotificationType>("All");
+  const [items, setItems] = useState<Notification[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+
+  useEffect(() => {
+    fetch("/api/notifications")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setItems(data?.notifications ?? []))
+      .finally(() => setLoading(false));
+  }, []);
 
   const filtered = items.filter((n) => {
     if (filter === "All") return true;
@@ -41,8 +59,13 @@ export default function NotificationsPage() {
     return n.type === filter;
   });
 
-  function markAllRead() {
+  async function markAllRead() {
     setItems((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    await fetch("/api/notifications", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ markAllRead: true }),
+    });
   }
 
   return (
@@ -52,7 +75,7 @@ export default function NotificationsPage() {
           <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Notifications</h1>
           <p className="mt-1 text-sm text-muted-foreground">Stay on top of deadlines, submissions and system updates.</p>
         </div>
-        <Button variant="outline" size="sm" className="min-h-[40px]" onClick={markAllRead}>
+        <Button variant="outline" size="sm" className="min-h-[40px]" onClick={markAllRead} disabled={loading}>
           Mark all as read
         </Button>
       </div>
@@ -72,15 +95,17 @@ export default function NotificationsPage() {
       </div>
 
       <Card className="rounded-2xl p-5 shadow-sm">
-        {filtered.length === 0 ? (
+        {loading ? (
+          <p className="text-sm text-muted-foreground">Loading…</p>
+        ) : filtered.length === 0 ? (
           <EmptyState icon={Bell} headline="You're all caught up" subtext="New notifications about deadlines, submissions and account activity will appear here." />
         ) : (
           <ul className="space-y-3">
             {filtered.map((n) => {
-              const Icon = typeIcon[n.type];
+              const Icon = typeIcon[n.type] ?? Info;
               return (
                 <li key={n.id} className="flex gap-3 rounded-xl border border-border p-4">
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${typeColor[n.type]}`}>
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${typeColor[n.type] ?? typeColor.system}`}>
                     <Icon className="h-4.5 w-4.5" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -93,7 +118,7 @@ export default function NotificationsPage() {
                       <span className="text-xs text-muted-foreground">{relativeTime(n.createdAt)}</span>
                       {n.actionUrl && (
                         <Link href={n.actionUrl} className="text-xs font-medium text-[var(--navy)] hover:underline">
-                          {n.actionLabel}
+                          View
                         </Link>
                       )}
                     </div>

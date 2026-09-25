@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { motion } from "framer-motion";
 import { Link2, ListChecks, FileCheck, ArrowRight } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Logo } from "@/components/shared/logo";
-import { mockUser } from "@/lib/mock-data";
 
 const steps = [
   { n: 1, title: "Connect your HMRC account", icon: Link2, cta: "Start →", href: "/dashboard/connect-hmrc" },
   { n: 2, title: "Choose your tax services", icon: ListChecks, cta: "Choose →", href: "/dashboard/settings" },
-  { n: 3, title: "File your first return", icon: FileCheck, cta: "Coming soon", href: null },
+  { n: 3, title: "File your first return", icon: FileCheck, cta: "Start →", href: "/dashboard/vat" },
 ];
 
 export default function OnboardingWelcomePage() {
+  const { data: session } = useSession();
+  const firstName = (session?.user?.name ?? session?.user?.email ?? "there").split(" ")[0];
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-navy-gradient flex items-center justify-center px-4 py-12">
       <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[var(--teal)]/20 blur-3xl" />
@@ -27,7 +30,7 @@ export default function OnboardingWelcomePage() {
         <div className="text-center">
           <Logo size="lg" className="items-center" />
           <h1 className="mt-6 font-heading text-2xl md:text-3xl font-bold text-foreground">
-            Welcome, {mockUser.firstName}!
+            Welcome, {firstName}!
           </h1>
           <p className="mt-2 text-sm md:text-base text-muted-foreground">
             File your UK taxes in minutes. Let&apos;s get you set up.
