@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Sut Mae'n Gweithio",
     "pricing": "Prisiau",
-    "resources": "Adnoddau",
     "about": "Amdanom Ni",
-    "contact": "Cysylltu"
+    "contact": "Cysylltu",
+    "blog": "Blog",
+    "help": "Cymorth"
   },
   "footer": {
     "tagline": "Cyflwynwch Eich Trethi DU Mewn Munudau",

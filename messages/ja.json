@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "利用の流れ",
     "pricing": "料金プラン",
-    "resources": "リソース",
     "about": "会社概要",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "blog": "ブログ",
+    "help": "ヘルプ"
   },
   "footer": {
     "tagline": "英国の税申告を数分で完了",

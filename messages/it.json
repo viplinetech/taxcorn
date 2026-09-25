@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Come Funziona",
     "pricing": "Prezzi",
-    "resources": "Risorse",
     "about": "Chi Siamo",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "blog": "Blog",
+    "help": "Assistenza"
   },
   "footer": {
     "tagline": "Dichiara le Tue Tasse nel Regno Unito in Pochi Minuti",

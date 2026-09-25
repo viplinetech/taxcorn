@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Cómo funciona",
     "pricing": "Precios",
-    "resources": "Recursos",
     "about": "Sobre nosotros",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "blog": "Blog",
+    "help": "Ayuda"
   },
   "footer": {
     "tagline": "Presenta tus impuestos del Reino Unido en minutos",

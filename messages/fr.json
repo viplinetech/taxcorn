@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Comment ça marche",
     "pricing": "Tarifs",
-    "resources": "Ressources",
     "about": "À propos",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog",
+    "help": "Aide"
   },
   "footer": {
     "tagline": "Déclarez vos impôts au Royaume-Uni en quelques minutes",

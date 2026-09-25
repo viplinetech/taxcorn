@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Nasıl Çalışır",
     "pricing": "Fiyatlandırma",
-    "resources": "Kaynaklar",
     "about": "Hakkımızda",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "blog": "Blog",
+    "help": "Yardım"
   },
   "footer": {
     "tagline": "İngiltere Vergilerinizi Dakikalar İçinde Beyan Edin",

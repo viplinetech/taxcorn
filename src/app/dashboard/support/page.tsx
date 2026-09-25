@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   Search, Rocket, Link2, Receipt, FileText, Building2, CreditCard,
-  MessageCircle, Mail, Paperclip,
+  MessageCircle, Mail,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,11 @@ const iconMap: Record<string, typeof Rocket> = {
 
 export default function SupportPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [supportEmail, setSupportEmail] = useState("support@taxcorn.co.uk");
+  const [subject, setSubject] = useState("");
+  const [category, setCategory] = useState("general");
+  const [description, setDescription] = useState("");
 
   useEffect(() => {
     fetch("/api/site-settings")
@@ -31,8 +35,24 @@ export default function SupportPage() {
       .catch(() => {});
   }, []);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!subject.trim() || !description.trim()) {
+      toast.error("Please fill in the subject and description.");
+      return;
+    }
+    setSubmitting(true);
+    const res = await fetch("/api/support/tickets", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject, category, description }),
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't send your ticket. Please try again.");
+      return;
+    }
     setSubmitted(true);
     toast.success("Your support ticket has been sent. We typically respond within 24 hours.");
   }
@@ -88,11 +108,19 @@ export default function SupportPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="subject">Subject</Label>
-                <Input id="subject" placeholder="e.g. My VAT figures won't save" className="h-12" required />
+                <Input
+                  id="subject"
+                  placeholder="e.g. My VAT figures won't save"
+                  className="h-12"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  maxLength={200}
+                  required
+                />
               </div>
               <div className="space-y-1.5">
                 <Label>Category</Label>
-                <Select defaultValue="general">
+                <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger className="h-12 w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="general">General question</SelectItem>
@@ -106,13 +134,18 @@ export default function SupportPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="description">Description</Label>
-              <Textarea id="description" placeholder="Tell us what's happening. The more detail, the faster we can help." className="min-h-[120px]" required />
+              <Textarea
+                id="description"
+                placeholder="Tell us what's happening. The more detail, the faster we can help."
+                className="min-h-[120px]"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                maxLength={5000}
+                required
+              />
             </div>
-            <Button type="button" variant="outline" size="sm" className="min-h-[40px] gap-2">
-              <Paperclip className="h-4 w-4" /> Attach a file
-            </Button>
-            <Button type="submit" className="min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
-              Send to Support Team
+            <Button type="submit" disabled={submitting} className="min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
+              {submitting ? "Sending…" : "Send to Support Team"}
             </Button>
           </form>
         )}

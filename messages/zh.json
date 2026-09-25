@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "使用流程",
     "pricing": "价格方案",
-    "resources": "资源中心",
     "about": "关于我们",
-    "contact": "联系我们"
+    "contact": "联系我们",
+    "blog": "博客",
+    "help": "帮助"
   },
   "footer": {
     "tagline": "几分钟内完成英国税务申报",

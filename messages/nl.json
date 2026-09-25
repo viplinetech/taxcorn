@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Hoe Het Werkt",
     "pricing": "Prijzen",
-    "resources": "Bronnen",
     "about": "Over Ons",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog",
+    "help": "Help"
   },
   "footer": {
     "tagline": "Doe Je Britse Belastingaangifte in Enkele Minuten",

@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "Jak To Działa",
     "pricing": "Cennik",
-    "resources": "Zasoby",
     "about": "O Nas",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "help": "Pomoc"
   },
   "footer": {
     "tagline": "Rozlicz Swoje Podatki w Wielkiej Brytanii w Kilka Minut",

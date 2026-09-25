@@ -36,7 +36,8 @@ export function PublicHeader() {
   const NAV_LINKS = [
     { href: "/how-it-works", label: t("howItWorks") },
     { href: "/pricing", label: t("pricing") },
-    { href: "/blog", label: t("resources") },
+    { href: "/blog", label: t("blog") },
+    { href: "/help", label: t("help") },
     { href: "/about", label: t("about") },
     { href: "/contact", label: t("contact") },
   ];

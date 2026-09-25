@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "How It Works",
     "pricing": "Pricing",
-    "resources": "Resources",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog",
+    "help": "Help"
   },
   "footer": {
     "tagline": "File Your UK Taxes in Minutes",

@@ -12,9 +12,10 @@
   "nav": {
     "howItWorks": "So funktioniert's",
     "pricing": "Preise",
-    "resources": "Ressourcen",
     "about": "Über uns",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "help": "Hilfe"
   },
   "footer": {
     "tagline": "Ihre UK-Steuererklärung in Minuten",
