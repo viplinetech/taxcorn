@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PublicHeader } from "@/components/shared/public-header";
 import { PublicFooter } from "@/components/shared/public-footer";
 import { prisma } from "@/lib/prisma";
-import { FaqSearchList } from "./faq-search-list";
-import { HelpAiChat } from "./help-ai-chat";
+import { FaqSearchList } from "@/components/shared/faq-search-list";
+import { HelpAiChat } from "@/components/shared/help-ai-chat";
 
 export const metadata: Metadata = {
   title: "Help Centre | TaxCorn",

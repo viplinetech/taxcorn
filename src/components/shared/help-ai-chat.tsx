@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 type Message = { role: "user" | "assistant"; text: string };
 
-export function HelpAiChat() {
+export function HelpAiChat({ heightClassName = "h-[560px]" }: { heightClassName?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -51,7 +51,7 @@ export function HelpAiChat() {
   }
 
   return (
-    <Card className="flex h-[560px] flex-col overflow-hidden rounded-2xl border-border shadow-sm">
+    <Card className={`flex ${heightClassName} flex-col overflow-hidden rounded-2xl border-border shadow-sm`}>
       <div className="flex items-center gap-2 border-b border-border bg-brand-gradient px-5 py-4 text-white">
         <Sparkles className="h-5 w-5" aria-hidden="true" />
         <div>
