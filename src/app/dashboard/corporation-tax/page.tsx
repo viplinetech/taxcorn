@@ -103,12 +103,22 @@ export default function CorporationTaxPage() {
   const goNext = () => stepIndex < STEPS.length - 1 && setStep(STEPS[stepIndex + 1].id);
   const goBack = () => stepIndex > 0 && setStep(STEPS[stepIndex - 1].id);
 
+  // HMRC's Corporation Tax API is a separate legacy XML/Government-Gateway
+  // integration from the MTD APIs used elsewhere in this app, and isn't wired up
+  // yet. Until it is, this step is clearly labelled a preview rather than quietly
+  // pretending to file with HMRC.
+  const hmrcCt600Live = process.env.NEXT_PUBLIC_HMRC_LIVE === "true";
+
   function handleSubmit() {
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-      toast.success("Your CT600 was submitted to HMRC. Reference: CT-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+      toast.success(
+        hmrcCt600Live
+          ? "Your CT600 was submitted to HMRC. Reference: CT-" + Math.random().toString(36).slice(2, 8).toUpperCase()
+          : "Preview complete. HMRC CT600 filing isn't live yet, so nothing was actually sent."
+      );
     }, 1400);
   }
 
@@ -136,10 +146,13 @@ export default function CorporationTaxPage() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-forest/10">
             <CheckCircle2 className="h-9 w-9 text-forest" />
           </div>
-          <h1 className="mt-4 font-heading text-2xl font-bold text-foreground">CT600 submitted</h1>
+          <h1 className="mt-4 font-heading text-2xl font-bold text-foreground">
+            {hmrcCt600Live ? "CT600 submitted" : "CT600 preview complete"}
+          </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your Corporation Tax return has been sent to HMRC{filingScope !== "hmrc" ? " and Companies House" : ""}.
-            You&apos;ll receive a confirmation reference by email.
+            {hmrcCt600Live
+              ? `Your Corporation Tax return has been sent to HMRC${filingScope !== "hmrc" ? " and Companies House" : ""}. You'll receive a confirmation reference by email.`
+              : "HMRC CT600 filing isn't live on this account yet, so this return was not actually sent. Companies House filings above are real."}
           </p>
           <Button
             className="mt-6 w-full min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand"
@@ -404,9 +417,16 @@ export default function CorporationTaxPage() {
 
                 {(filingScope === "hmrc" || filingScope === "both") && (
                   <Card className="rounded-2xl p-5 md:p-6 space-y-4">
-                    <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
-                      <Lock className="h-5 w-5 text-teal" /> HMRC submission credentials
-                    </h2>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
+                        <Lock className="h-5 w-5 text-teal" /> HMRC submission credentials
+                      </h2>
+                      {!hmrcCt600Live && (
+                        <span className="rounded-full bg-[var(--info)]/10 px-2.5 py-0.5 text-xs font-medium text-[var(--info)]">
+                          Preview mode, not yet connected to HMRC
+                        </span>
+                      )}
+                    </div>
                     <div className="grid gap-4 sm:grid-cols-3">
                       <div className="space-y-1.5">
                         <Label>HMRC UTR</Label>
@@ -483,7 +503,8 @@ export default function CorporationTaxPage() {
               onClick={handleSubmit}
               className="btn-sweep min-h-[52px] px-8 rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold gap-2 transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
             >
-              <FileCheck2 className="h-4 w-4" /> {submitting ? "Submitting…" : "File a CT600 Return"}
+              <FileCheck2 className="h-4 w-4" />
+              {submitting ? "Submitting…" : hmrcCt600Live ? "File a CT600 Return" : "Preview CT600 Filing"}
             </Button>
           )}
         </div>
