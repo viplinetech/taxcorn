@@ -371,8 +371,8 @@
         "desc": "support@taxcorn.co.uk"
       },
       "chat": {
-        "title": "Chat em direto",
-        "desc": "Disponível no seu painel assim que iniciar sessão"
+        "title": "Tickets de suporte",
+        "desc": "Envie um ticket pelo seu painel apos fazer login"
       },
       "response": {
         "title": "Tempo de resposta",

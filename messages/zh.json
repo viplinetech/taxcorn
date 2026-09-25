@@ -371,8 +371,8 @@
         "desc": "support@taxcorn.co.uk"
       },
       "chat": {
-        "title": "在线客服",
-        "desc": "登录后可在控制面板中使用"
+        "title": "支持工单",
+        "desc": "登录后可在仪表板中提交工单"
       },
       "response": {
         "title": "响应时间",

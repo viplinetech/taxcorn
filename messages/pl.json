@@ -371,8 +371,8 @@
         "desc": "support@taxcorn.co.uk"
       },
       "chat": {
-        "title": "Czat na żywo",
-        "desc": "Dostępny w Twoim panelu po zalogowaniu"
+        "title": "Zgloszenia wsparcia",
+        "desc": "Wyslij zgloszenie z panelu po zalogowaniu"
       },
       "response": {
         "title": "Czas odpowiedzi",

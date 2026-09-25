@@ -371,8 +371,8 @@
         "desc": "support@taxcorn.co.uk"
       },
       "chat": {
-        "title": "Chat en direct",
-        "desc": "Disponible sur votre tableau de bord une fois connecté"
+        "title": "Tickets d assistance",
+        "desc": "Soumettez un ticket depuis votre tableau de bord une fois connecte"
       },
       "response": {
         "title": "Délai de réponse",

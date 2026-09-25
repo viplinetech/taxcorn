@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Mail, MessageCircle, Clock } from "lucide-react";
+import { Mail, LifeBuoy, Clock } from "lucide-react";
 import { PublicHeader } from "@/components/shared/public-header";
 import { PublicFooter } from "@/components/shared/public-footer";
 import { ContactForm } from "./contact-form";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const CONTACT_ITEMS = [
   { icon: Mail, key: "email" },
-  { icon: MessageCircle, key: "chat" },
+  { icon: LifeBuoy, key: "chat" },
   { icon: Clock, key: "response" },
 ] as const;
 

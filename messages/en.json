@@ -371,8 +371,8 @@
         "desc": "support@taxcorn.co.uk"
       },
       "chat": {
-        "title": "Live chat",
-        "desc": "Available in your dashboard once logged in"
+        "title": "Support tickets",
+        "desc": "Submit a ticket from your dashboard once logged in"
       },
       "response": {
         "title": "Response time",
