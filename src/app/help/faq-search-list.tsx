@@ -43,7 +43,7 @@ export function FaqSearchList({ faqs }: { faqs: Faq[] }) {
 
       {filtered.length === 0 && (
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          No results for &ldquo;{query}&rdquo; — try asking the AI assistant instead.
+          No results for &ldquo;{query}&rdquo;. Try asking TaxCorn AI instead.
         </p>
       )}
     </div>

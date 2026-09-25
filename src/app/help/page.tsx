@@ -7,7 +7,7 @@ import { HelpAiChat } from "./help-ai-chat";
 
 export const metadata: Metadata = {
   title: "Help Centre | TaxCorn",
-  description: "Search the TaxCorn knowledge base or ask our AI assistant about VAT, Income Tax, Corporation Tax and Making Tax Digital.",
+  description: "Search the TaxCorn knowledge base or ask TaxCorn AI about VAT, Income Tax, Corporation Tax and Making Tax Digital.",
 };
 
 export const revalidate = 0;
@@ -29,7 +29,7 @@ export default async function HelpPage() {
               Help Centre
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Search our knowledge base or ask our AI assistant — available any time, on any question about TaxCorn or UK tax.
+              Search our knowledge base or ask TaxCorn AI, available any time, for any question about TaxCorn or UK tax.
             </p>
           </div>
 

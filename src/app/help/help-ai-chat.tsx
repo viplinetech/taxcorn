@@ -55,7 +55,7 @@ export function HelpAiChat() {
       <div className="flex items-center gap-2 border-b border-border bg-brand-gradient px-5 py-4 text-white">
         <Sparkles className="h-5 w-5" aria-hidden="true" />
         <div>
-          <p className="font-heading text-sm font-semibold">Ask AI</p>
+          <p className="font-heading text-sm font-semibold">Ask TaxCorn AI</p>
           <p className="text-xs text-white/80">Get an instant answer, grounded in our knowledge base</p>
         </div>
       </div>
@@ -96,7 +96,7 @@ export function HelpAiChat() {
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={unavailable ? "AI assistant not set up yet — browse FAQs below" : "Type your question…"}
+          placeholder={unavailable ? "TaxCorn AI not set up yet, browse FAQs below" : "Type your question…"}
           disabled={unavailable}
           maxLength={1000}
           className="h-11"
