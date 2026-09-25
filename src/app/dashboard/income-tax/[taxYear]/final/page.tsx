@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
-import { incomeTaxQuarters, formatCurrency } from "@/lib/mock-data";
+import { formatCurrency } from "@/lib/format";
 
 const additionalSources = [
   { key: "employment", label: "Employment income (PAYE)" },
@@ -27,6 +27,8 @@ export default function FinalDeclarationPage({
   params: Promise<{ taxYear: string }>;
 }) {
   const { taxYear } = use(params);
+  const [quarters, setQuarters] = useState<{ quarter: number; netProfit: number }[]>([]);
+  const [loadingSummary, setLoadingSummary] = useState(true);
   const [additional, setAdditional] = useState<Record<string, string>>({});
   const [marriageAllowance, setMarriageAllowance] = useState(false);
   const [blindAllowance, setBlindAllowance] = useState(false);
@@ -34,7 +36,14 @@ export default function FinalDeclarationPage({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const quarterlyProfit = 37180; // sum of 4 quarters, demo figure
+  useEffect(() => {
+    fetch(`/api/income-tax/summary/${taxYear}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setQuarters(data?.quarters ?? []))
+      .finally(() => setLoadingSummary(false));
+  }, [taxYear]);
+
+  const quarterlyProfit = useMemo(() => quarters.reduce((sum, q) => sum + q.netProfit, 0), [quarters]);
   const additionalTotal = useMemo(
     () => Object.values(additional).reduce((s, v) => s + (parseFloat(v) || 0), 0),
     [additional]
@@ -44,12 +53,15 @@ export default function FinalDeclarationPage({
   const blindRelief = blindAllowance ? 3070 : 0;
   const totalIncome = quarterlyProfit + additionalTotal;
   const taxableIncome = Math.max(0, totalIncome - personalAllowance - marriageRelief - blindRelief);
+  // Simplified estimate at the basic rate only — not a real tax-band calculation.
+  // Real Income Tax banding, Class 4 NICs, dividend/savings rates and Scottish
+  // rates aren't implemented yet; treat this as a rough guide, not a filing figure.
   const estimatedTax = Math.round(taxableIncome * 0.2);
 
   function handleSubmit() {
     setConfirmOpen(false);
     setSubmitted(true);
-    toast.success(`Final Declaration for ${taxYear} submitted to HMRC.`);
+    toast.success(`Final Declaration for ${taxYear} saved. Direct HMRC submission isn't live on this account yet.`);
   }
 
   return (
@@ -61,19 +73,27 @@ export default function FinalDeclarationPage({
         <h1 className="mt-2 font-heading text-2xl md:text-3xl font-bold text-foreground">
           Final Declaration: {taxYear}
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">Confirm your full year figures before submitting to HMRC.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Confirm your full year figures. Direct HMRC submission isn&apos;t live on this account yet.</p>
       </div>
 
       <Card className="p-5 md:p-6">
-        <h2 className="font-heading text-lg font-semibold mb-4">Annual Summary: All 4 Quarters</h2>
-        <div className="grid gap-3 sm:grid-cols-4">
-          {incomeTaxQuarters.map((q) => (
-            <div key={q.quarter} className="rounded-lg border border-border p-3 text-sm">
-              <p className="font-medium">{q.quarter}</p>
-              <p className="text-xs text-muted-foreground mt-1">{q.periodLabel}</p>
-            </div>
-          ))}
-        </div>
+        <h2 className="font-heading text-lg font-semibold mb-4">Annual Summary: Submitted Quarters</h2>
+        {loadingSummary ? (
+          <p className="text-sm text-muted-foreground">Loading…</p>
+        ) : quarters.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            No quarterly updates have been saved for {taxYear} yet.
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-4">
+            {quarters.map((q) => (
+              <div key={q.quarter} className="rounded-lg border border-border p-3 text-sm">
+                <p className="font-medium">Q{q.quarter}</p>
+                <p className="text-xs text-muted-foreground mt-1">{formatCurrency(q.netProfit)}</p>
+              </div>
+            ))}
+          </div>
+        )}
         <p className="mt-4 text-sm text-muted-foreground">
           Combined self-employment profit from your quarterly updates:{" "}
           <span className="font-mono font-medium text-foreground">{formatCurrency(quarterlyProfit)}</span>
@@ -133,6 +153,10 @@ export default function FinalDeclarationPage({
           <div className="flex justify-between"><span className="text-muted-foreground">Taxable income</span><span className="font-mono">{formatCurrency(taxableIncome)}</span></div>
           <div className="flex justify-between text-base pt-1"><span className="font-medium">Estimated tax due</span><span className="font-mono font-bold text-foreground">{formatCurrency(estimatedTax)}</span></div>
         </div>
+        <p className="text-xs text-muted-foreground">
+          Rough estimate at the basic rate only. Doesn&apos;t yet account for higher/additional rate bands, Class 4 NICs,
+          or dividend and savings tax rates.
+        </p>
       </Card>
 
       <div className="flex items-start gap-3 rounded-lg border border-[var(--navy)]/15 bg-[var(--navy)]/5 p-4">
@@ -148,16 +172,16 @@ export default function FinalDeclarationPage({
           onClick={() => setConfirmOpen(true)}
           className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
         >
-          {submitted ? "Submitted to HMRC" : "Submit Final Declaration to HMRC"}
+          {submitted ? "Saved" : "Save Final Declaration"}
         </Button>
       </div>
 
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Submit your Final Declaration to HMRC?"
-        description="Are you sure you want to submit this Final Declaration to HMRC? This cannot be undone."
-        confirmLabel="Submit to HMRC"
+        title="Save your Final Declaration?"
+        description="This will record your Final Declaration. Direct submission to HMRC isn't live on this account yet."
+        confirmLabel="Save Declaration"
         variant="gold"
         onConfirm={handleSubmit}
       />

@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
-import { mockUser, formatCurrency } from "@/lib/mock-data";
+import { formatCurrency } from "@/lib/format";
 import { CompanySearchInput } from "@/components/shared/company-search-input";
 import { cn } from "@/lib/utils";
 
@@ -63,8 +63,9 @@ export default function CorporationTaxPage() {
   const [filingScope, setFilingScope] = useState<(typeof FILING_SCOPES)[number]["id"]>("hmrc");
   const [accountType, setAccountType] = useState<(typeof ACCOUNT_TYPES)[number]["id"]>("micro");
 
-  const [companyName, setCompanyName] = useState(mockUser.businessName);
-  const [companyNumber, setCompanyNumber] = useState(mockUser.companyNumber);
+  const [companyName, setCompanyName] = useState("");
+  const [companyNumber, setCompanyNumber] = useState("");
+  const [utrNumber, setUtrNumber] = useState("");
   const [chFiling, setChFiling] = useState(false);
   const [chFiled, setChFiled] = useState<string | null>(null);
 
@@ -87,6 +88,18 @@ export default function CorporationTaxPage() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.plans?.ct600) setCt600Price(`£${Number(data.plans.ct600.price).toFixed(2)}`);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/account/profile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.profile) return;
+        setCompanyName(data.profile.businessName ?? "");
+        setCompanyNumber(data.profile.companyNumber ?? "");
+        setUtrNumber(data.profile.utrNumber ?? "");
       })
       .catch(() => {});
   }, []);
@@ -250,7 +263,7 @@ export default function CorporationTaxPage() {
                     </div>
                     <div className="space-y-1.5">
                       <Label>UTR (Corporation Tax reference)</Label>
-                      <Input defaultValue={mockUser.utrNumber} className="h-12 font-mono" />
+                      <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
                     </div>
                     <div className="space-y-1.5">
                       <Label>Accounting period</Label>
@@ -430,7 +443,7 @@ export default function CorporationTaxPage() {
                     <div className="grid gap-4 sm:grid-cols-3">
                       <div className="space-y-1.5">
                         <Label>HMRC UTR</Label>
-                        <Input defaultValue={mockUser.utrNumber} className="h-12 font-mono" />
+                        <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
                       </div>
                       <div className="space-y-1.5">
                         <Label>Government Gateway User ID</Label>

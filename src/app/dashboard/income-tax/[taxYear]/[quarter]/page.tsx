@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowLeft, HelpCircle } from "lucide-react";
@@ -17,7 +17,8 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Separator } from "@/components/ui/separator";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
-import { expenseCategories, incomeTaxQuarters, formatCurrency } from "@/lib/mock-data";
+import { expenseCategories } from "@/lib/mock-data";
+import { formatCurrency } from "@/lib/format";
 
 export default function QuarterlyUpdatePage({
   params,
@@ -25,13 +26,20 @@ export default function QuarterlyUpdatePage({
   params: Promise<{ taxYear: string; quarter: string }>;
 }) {
   const { taxYear, quarter } = use(params);
-  const q = incomeTaxQuarters.find((x) => x.quarter.toLowerCase() === quarter.toLowerCase()) ?? incomeTaxQuarters[0];
+  const quarterNum = parseInt(quarter.replace(/\D/g, ""), 10) || 1;
+  const [obligationFound, setObligationFound] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch(`/api/income-tax/obligations/${taxYear}/${quarter}`)
+      .then((res) => setObligationFound(res.ok));
+  }, [taxYear, quarter]);
 
   const [turnover, setTurnover] = useState("");
   const [otherIncome, setOtherIncome] = useState("");
   const [expenses, setExpenses] = useState<Record<string, string>>({});
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const totalIncome = (parseFloat(turnover) || 0) + (parseFloat(otherIncome) || 0);
   const totalExpenses = useMemo(
@@ -40,10 +48,43 @@ export default function QuarterlyUpdatePage({
   );
   const profit = totalIncome - totalExpenses;
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setConfirmOpen(false);
+    setSubmitting(true);
+    const res = await fetch("/api/income-tax/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        taxYear,
+        quarter: quarterNum,
+        turnover: parseFloat(turnover) || 0,
+        otherIncome: parseFloat(otherIncome) || 0,
+        expenses: Object.fromEntries(Object.entries(expenses).map(([k, v]) => [k, parseFloat(v) || 0])),
+      }),
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't save your quarterly update. Please try again.");
+      return;
+    }
     setSubmitted(true);
-    toast.success(`Quarterly update for ${q.quarter} ${taxYear} submitted to HMRC.`);
+    toast.success(`Quarterly update for Q${quarterNum} ${taxYear} saved. Direct HMRC submission isn't live on this account yet.`);
+  }
+
+  if (obligationFound === null) {
+    return <div className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+  }
+
+  if (obligationFound === false) {
+    return (
+      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
+        <p className="text-sm text-muted-foreground">This quarterly update isn&apos;t available on your account.</p>
+        <Button asChild variant="outline">
+          <Link href="/dashboard/income-tax">Back to Income Tax</Link>
+        </Button>
+      </div>
+    );
   }
 
   return (
@@ -53,9 +94,8 @@ export default function QuarterlyUpdatePage({
           <ArrowLeft className="h-4 w-4" /> Back to Income Tax
         </Link>
         <h1 className="mt-2 font-heading text-2xl md:text-3xl font-bold text-foreground">
-          Quarterly Update: {q.quarter} {taxYear}
+          Quarterly Update: Q{quarterNum} {taxYear}
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">Period: {q.periodLabel}</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -122,14 +162,13 @@ export default function QuarterlyUpdatePage({
             </Accordion>
           </Card>
 
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <p className="text-xs text-muted-foreground">Draft auto-saves every 30 seconds</p>
+          <div className="flex items-center justify-end flex-wrap gap-3">
             <Button
-              disabled={submitted || totalIncome === 0}
+              disabled={submitted || submitting || totalIncome === 0}
               onClick={() => setConfirmOpen(true)}
               className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
             >
-              {submitted ? "Submitted to HMRC" : "Submit Quarterly Update to HMRC"}
+              {submitted ? "Saved" : submitting ? "Saving…" : "Save Quarterly Update"}
             </Button>
           </div>
         </div>
@@ -159,9 +198,9 @@ export default function QuarterlyUpdatePage({
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Submit this quarterly update to HMRC?"
-        description="Are you sure you want to submit this quarterly update to HMRC? This cannot be undone."
-        confirmLabel="Submit to HMRC"
+        title="Save this quarterly update?"
+        description="This will record your quarterly update. Direct submission to HMRC isn't live on this account yet."
+        confirmLabel="Save Update"
         variant="gold"
         onConfirm={handleSubmit}
       />

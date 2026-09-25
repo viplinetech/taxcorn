@@ -2,12 +2,10 @@
 
 import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
   CheckCircle2,
-  Download,
   PartyPopper,
   ShieldCheck,
 } from "lucide-react";
@@ -17,22 +15,29 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { TaxBoxInput } from "@/components/shared/tax-box-input";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
-import { vatObligations, formatCurrency, formatDate } from "@/lib/mock-data";
+import { formatCurrency, formatDate } from "@/lib/format";
 import { toast } from "sonner";
 
 type Step = "figures" | "review" | "success";
 
 const boxDefs = [
   { n: 1, key: "box1", label: "VAT charged on your sales", help: "The total VAT you charged customers this period.", calc: false },
-  { n: 2, key: "box2", label: "VAT on EU acquisitions", help: "VAT due on goods you acquired from EU member states (if applicable).", calc: false },
+  { n: 2, key: "box2", label: "VAT on goods brought into Northern Ireland from the EU", help: "Only applies if you move goods into Northern Ireland from an EU member state. Enter 0.00 if this doesn't apply to you.", calc: false },
   { n: 3, key: "box3", label: "Total VAT due", help: "Automatically calculated: Box 1 + Box 2.", calc: true },
   { n: 4, key: "box4", label: "VAT you can reclaim on purchases", help: "The total VAT on business purchases this period.", calc: false },
   { n: 5, key: "box5", label: "VAT to pay or reclaim", help: "Automatically calculated: Box 3 − Box 4. If negative, HMRC owes you a refund.", calc: true },
   { n: 6, key: "box6", label: "Total sales excluding VAT", help: "Your total sales and other outputs, excluding VAT.", calc: false },
   { n: 7, key: "box7", label: "Total purchases excluding VAT", help: "Your total purchases and other inputs, excluding VAT.", calc: false },
-  { n: 8, key: "box8", label: "Total supplies to EU", help: "Total value of supplies of goods to EU member states (if applicable).", calc: false },
-  { n: 9, key: "box9", label: "Total acquisitions from EU", help: "Total value of acquisitions of goods from EU member states (if applicable).", calc: false },
+  { n: 8, key: "box8", label: "Goods supplied from Northern Ireland to the EU", help: "Only applies if you supply goods from Northern Ireland to an EU member state. Enter 0.00 if this doesn't apply to you.", calc: false },
+  { n: 9, key: "box9", label: "Goods acquired from the EU into Northern Ireland", help: "Only applies if you acquire goods from an EU member state into Northern Ireland. Enter 0.00 if this doesn't apply to you.", calc: false },
 ] as const;
+
+type Obligation = { periodKey: string; periodFrom: string; periodTo: string; dueDate: string };
+
+function periodLabel(o: Obligation) {
+  const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  return `${fmt(o.periodFrom)} – ${fmt(o.periodTo)}`;
+}
 
 export default function VATReturnFormPage({
   params,
@@ -40,8 +45,13 @@ export default function VATReturnFormPage({
   params: Promise<{ periodKey: string }>;
 }) {
   const { periodKey } = use(params);
-  const router = useRouter();
-  const obligation = vatObligations.find((o) => o.periodKey === periodKey) ?? vatObligations[0];
+  const [obligation, setObligation] = useState<Obligation | null | undefined>(undefined);
+
+  useEffect(() => {
+    fetch(`/api/vat/obligations/${periodKey}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setObligation(data?.obligation ?? null));
+  }, [periodKey]);
 
   const [step, setStep] = useState<Step>("figures");
   const [values, setValues] = useState<Record<string, string>>({
@@ -50,8 +60,7 @@ export default function VATReturnFormPage({
   const [declared, setDeclared] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [lastSaved, setLastSaved] = useState<Date | null>(null);
-  const [hmrcRef] = useState(() => `VAT-${Math.random().toString(36).slice(2, 10).toUpperCase()}`);
+  const [reference, setReference] = useState<string | null>(null);
 
   const box3 = useMemo(() => {
     const b1 = parseFloat(values.box1) || 0;
@@ -67,26 +76,54 @@ export default function VATReturnFormPage({
 
   const allValues = { ...values, box3, box5 };
 
-  // Auto-save every 30s (demo)
-  useEffect(() => {
-    const t = setInterval(() => setLastSaved(new Date()), 30000);
-    return () => clearInterval(t);
-  }, []);
-
   function update(key: string, val: string) {
     setValues((v) => ({ ...v, [key]: val }));
   }
 
   const requiredFilled = ["box1", "box4", "box6", "box7"].every((k) => values[k] !== "" && !isNaN(parseFloat(values[k])));
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setSubmitting(true);
     setConfirmOpen(false);
-    setTimeout(() => {
-      setSubmitting(false);
-      setStep("success");
-      toast.success(`VAT return for ${obligation.periodLabel} submitted to HMRC. Reference: ${hmrcRef}`);
-    }, 1400);
+    const res = await fetch("/api/vat/returns", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        periodKey,
+        box1: parseFloat(values.box1) || 0,
+        box2: parseFloat(values.box2) || 0,
+        box4: parseFloat(values.box4) || 0,
+        box6: parseFloat(values.box6) || 0,
+        box7: parseFloat(values.box7) || 0,
+        box8: parseFloat(values.box8) || 0,
+        box9: parseFloat(values.box9) || 0,
+      }),
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't submit your VAT return. Please try again.");
+      return;
+    }
+    const data = await res.json();
+    setReference(data.reference);
+    setStep("success");
+    toast.success(`VAT return for ${obligation ? periodLabel(obligation) : periodKey} saved. Reference: ${data.reference}`);
+  }
+
+  if (obligation === undefined) {
+    return <div className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+  }
+
+  if (obligation === null) {
+    return (
+      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
+        <p className="text-sm text-muted-foreground">This VAT period isn&apos;t available on your account.</p>
+        <Button asChild variant="outline">
+          <Link href="/dashboard/vat">Back to VAT Returns</Link>
+        </Button>
+      </div>
+    );
   }
 
   if (step === "success") {
@@ -122,14 +159,15 @@ export default function VATReturnFormPage({
               <CheckCircle2 className="h-9 w-9 text-[var(--forest)]" />
             </motion.div>
             <PartyPopper className="mx-auto mb-2 h-5 w-5 text-[var(--teal)]" />
-            <h1 className="font-heading text-2xl font-bold text-foreground">Return submitted successfully</h1>
+            <h1 className="font-heading text-2xl font-bold text-foreground">Return saved</h1>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Your VAT return for <strong>{obligation.periodLabel}</strong> was successfully submitted to HMRC.
+              Your VAT return for <strong>{periodLabel(obligation)}</strong> has been recorded. Direct HMRC MTD
+              submission isn&apos;t live on this account yet — an internal reference has been saved below.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-3 text-left text-sm">
               <div className="rounded-lg border border-border p-3">
-                <dt className="text-xs text-muted-foreground">HMRC Reference</dt>
-                <dd className="mt-1 font-mono font-medium">{hmrcRef}</dd>
+                <dt className="text-xs text-muted-foreground">Reference</dt>
+                <dd className="mt-1 font-mono font-medium">{reference}</dd>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <dt className="text-xs text-muted-foreground">Date Submitted</dt>
@@ -137,13 +175,6 @@ export default function VATReturnFormPage({
               </div>
             </dl>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <Button
-                variant="outline"
-                className="min-h-[48px] flex-1 gap-2"
-                onClick={() => toast.info("Your receipt PDF is downloading…")}
-              >
-                <Download className="h-4 w-4" /> Download Receipt
-              </Button>
               <Button
                 asChild
                 className="min-h-[48px] flex-1 rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105"
@@ -164,7 +195,7 @@ export default function VATReturnFormPage({
           <ArrowLeft className="h-4 w-4" /> Back to VAT Returns
         </Link>
         <h1 className="mt-2 font-heading text-2xl md:text-3xl font-bold text-foreground">
-          VAT Return: {obligation.periodLabel}
+          VAT Return: {periodLabel(obligation)}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Period: {formatDate(obligation.periodFrom)} – {formatDate(obligation.periodTo)} · Due{" "}
@@ -217,10 +248,7 @@ export default function VATReturnFormPage({
                   />
                 ))}
               </div>
-              <div className="mt-6 flex items-center justify-between flex-wrap gap-3">
-                <p className="text-xs text-muted-foreground">
-                  {lastSaved ? `Draft saved ${lastSaved.toLocaleTimeString("en-GB")}` : "Draft auto-saves every 30 seconds"}
-                </p>
+              <div className="mt-6 flex items-center justify-end flex-wrap gap-3">
                 <Button
                   disabled={!requiredFilled}
                   onClick={() => setStep("review")}
@@ -261,7 +289,7 @@ export default function VATReturnFormPage({
                   onClick={() => setConfirmOpen(true)}
                   className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
                 >
-                  Submit VAT Return to HMRC
+                  Save VAT Return
                 </Button>
               </div>
             </Card>
@@ -293,7 +321,7 @@ export default function VATReturnFormPage({
             </div>
           </div>
           <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" /> Sent securely with HMRC-mandated fraud prevention headers.
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" /> Direct HMRC MTD submission isn&apos;t live on this account yet.
           </p>
         </Card>
       </div>
@@ -301,9 +329,9 @@ export default function VATReturnFormPage({
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Submit this VAT return to HMRC?"
-        description="Are you sure you want to submit this VAT return to HMRC? This cannot be undone."
-        confirmLabel="Submit to HMRC"
+        title="Save this VAT return?"
+        description="This will record your VAT return. Direct submission to HMRC isn't live on this account yet."
+        confirmLabel="Save Return"
         variant="gold"
         loading={submitting}
         onConfirm={handleSubmit}

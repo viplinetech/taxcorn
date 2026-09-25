@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { User, Building2, Bell, ShieldCheck, Link2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -11,22 +11,35 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { ChangePasswordForm } from "@/components/shared/change-password-form";
-import { mockUser } from "@/lib/mock-data";
 
-function SaveButton() {
-  return (
-    <Button
-      onClick={() => toast.success("Your changes have been saved.")}
-      className="min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105"
-    >
-      Save Changes
-    </Button>
-  );
-}
+type Profile = {
+  name: string | null;
+  email: string;
+  phone: string | null;
+  businessName: string | null;
+  businessType: string | null;
+  utrNumber: string | null;
+  vatNumber: string | null;
+  companyNumber: string | null;
+  businessAddress: string | null;
+  createdAt: string;
+};
 
 export default function SettingsPage() {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [personal, setPersonal] = useState({ name: "", phone: "" });
+  const [business, setBusiness] = useState({
+    businessName: "",
+    businessType: "LIMITED_COMPANY",
+    utrNumber: "",
+    vatNumber: "",
+    companyNumber: "",
+    businessAddress: "",
+  });
+  const [savingPersonal, setSavingPersonal] = useState(false);
+  const [savingBusiness, setSavingBusiness] = useState(false);
+
   const [reminder30, setReminder30] = useState(true);
   const [reminder7, setReminder7] = useState(true);
   const [reminder1, setReminder1] = useState(true);
@@ -34,7 +47,64 @@ export default function SettingsPage() {
   const [newsEmails, setNewsEmails] = useState(false);
   const [twoFactor, setTwoFactor] = useState(false);
 
-  const initials = mockUser.name.split(" ").map((n) => n[0]).join("").slice(0, 2);
+  useEffect(() => {
+    fetch("/api/account/profile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.profile) return;
+        setProfile(data.profile);
+        setPersonal({ name: data.profile.name ?? "", phone: data.profile.phone ?? "" });
+        setBusiness({
+          businessName: data.profile.businessName ?? "",
+          businessType: data.profile.businessType ?? "LIMITED_COMPANY",
+          utrNumber: data.profile.utrNumber ?? "",
+          vatNumber: data.profile.vatNumber ?? "",
+          companyNumber: data.profile.companyNumber ?? "",
+          businessAddress: data.profile.businessAddress ?? "",
+        });
+      });
+  }, []);
+
+  const initials = (profile?.name || profile?.email || "?")
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  async function savePersonal() {
+    setSavingPersonal(true);
+    const res = await fetch("/api/account/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(personal),
+    });
+    setSavingPersonal(false);
+    if (!res.ok) {
+      toast.error("Couldn't save your changes.");
+      return;
+    }
+    const data = await res.json();
+    setProfile(data.profile);
+    toast.success("Your changes have been saved.");
+  }
+
+  async function saveBusiness() {
+    setSavingBusiness(true);
+    const res = await fetch("/api/account/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(business),
+    });
+    setSavingBusiness(false);
+    if (!res.ok) {
+      toast.error("Couldn't save your changes.");
+      return;
+    }
+    const data = await res.json();
+    setProfile(data.profile);
+    toast.success("Your changes have been saved.");
+  }
 
   return (
     <div className="space-y-6 pb-10">
@@ -59,23 +129,29 @@ export default function SettingsPage() {
               <Avatar className="h-16 w-16">
                 <AvatarFallback className="bg-[var(--navy)] text-white text-lg font-medium">{initials}</AvatarFallback>
               </Avatar>
-              <Button variant="outline" size="sm" className="min-h-[40px]">Upload Photo</Button>
+              <Button variant="outline" size="sm" className="min-h-[40px]" disabled>Upload Photo</Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>Full name</Label>
-                <Input defaultValue={mockUser.name} className="h-12" />
+                <Input value={personal.name} onChange={(e) => setPersonal((p) => ({ ...p, name: e.target.value }))} className="h-12" />
               </div>
               <div className="space-y-1.5">
                 <Label>Email address</Label>
-                <Input type="email" defaultValue={mockUser.email} className="h-12" />
+                <Input type="email" value={profile?.email ?? ""} disabled className="h-12" />
               </div>
               <div className="space-y-1.5">
                 <Label>Phone number</Label>
-                <Input defaultValue={mockUser.phone} className="h-12" />
+                <Input value={personal.phone} onChange={(e) => setPersonal((p) => ({ ...p, phone: e.target.value }))} className="h-12" />
               </div>
             </div>
-            <SaveButton />
+            <Button
+              onClick={savePersonal}
+              disabled={savingPersonal}
+              className="min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105"
+            >
+              {savingPersonal ? "Saving…" : "Save Changes"}
+            </Button>
           </Card>
         </TabsContent>
 
@@ -85,38 +161,71 @@ export default function SettingsPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>Business / trading name</Label>
-                <Input defaultValue={mockUser.businessName} placeholder="e.g. Smith Plumbing Ltd" className="h-12" />
+                <Input
+                  value={business.businessName}
+                  onChange={(e) => setBusiness((b) => ({ ...b, businessName: e.target.value }))}
+                  placeholder="e.g. Smith Plumbing Ltd"
+                  className="h-12"
+                />
               </div>
               <div className="space-y-1.5">
                 <Label>Business type</Label>
-                <Select defaultValue="Limited Company">
+                <Select
+                  value={business.businessType}
+                  onValueChange={(v) => setBusiness((b) => ({ ...b, businessType: v }))}
+                >
                   <SelectTrigger className="h-12 w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Sole Trader">Sole Trader</SelectItem>
-                    <SelectItem value="Limited Company">Limited Company</SelectItem>
-                    <SelectItem value="Landlord">Landlord</SelectItem>
-                    <SelectItem value="Partnership">Partnership</SelectItem>
+                    <SelectItem value="SOLE_TRADER">Sole Trader</SelectItem>
+                    <SelectItem value="LIMITED_COMPANY">Limited Company</SelectItem>
+                    <SelectItem value="LANDLORD">Landlord</SelectItem>
+                    <SelectItem value="PARTNERSHIP">Partnership</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-1.5">
                 <Label>UTR number</Label>
-                <Input defaultValue={mockUser.utrNumber} placeholder="e.g. 1234567890" className="h-12 font-mono" />
+                <Input
+                  value={business.utrNumber}
+                  onChange={(e) => setBusiness((b) => ({ ...b, utrNumber: e.target.value }))}
+                  placeholder="e.g. 1234567890"
+                  className="h-12 font-mono"
+                />
               </div>
               <div className="space-y-1.5">
                 <Label>VAT registration number</Label>
-                <Input defaultValue={mockUser.vatNumber} placeholder="e.g. GB123456789" className="h-12 font-mono" />
+                <Input
+                  value={business.vatNumber}
+                  onChange={(e) => setBusiness((b) => ({ ...b, vatNumber: e.target.value }))}
+                  placeholder="e.g. GB123456789"
+                  className="h-12 font-mono"
+                />
               </div>
               <div className="space-y-1.5">
                 <Label>Company registration number</Label>
-                <Input defaultValue={mockUser.companyNumber} placeholder="e.g. 12345678" className="h-12 font-mono" />
+                <Input
+                  value={business.companyNumber}
+                  onChange={(e) => setBusiness((b) => ({ ...b, companyNumber: e.target.value }))}
+                  placeholder="e.g. 12345678"
+                  className="h-12 font-mono"
+                />
               </div>
               <div className="space-y-1.5 sm:col-span-2">
                 <Label>Business address</Label>
-                <Input defaultValue={mockUser.businessAddress} className="h-12" />
+                <Input
+                  value={business.businessAddress}
+                  onChange={(e) => setBusiness((b) => ({ ...b, businessAddress: e.target.value }))}
+                  className="h-12"
+                />
               </div>
             </div>
-            <SaveButton />
+            <Button
+              onClick={saveBusiness}
+              disabled={savingBusiness}
+              className="min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105"
+            >
+              {savingBusiness ? "Saving…" : "Save Changes"}
+            </Button>
           </Card>
         </TabsContent>
 
@@ -137,7 +246,9 @@ export default function SettingsPage() {
                 </div>
               ))}
             </div>
-            <SaveButton />
+            <p className="text-xs text-muted-foreground">
+              These preferences aren&apos;t saved to your account yet — coming soon.
+            </p>
           </Card>
         </TabsContent>
 
@@ -151,19 +262,15 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between rounded-lg border border-border p-3.5">
               <div>
                 <p className="text-sm font-medium">Two-factor authentication</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Secure your account with SMS or an authenticator app.</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Coming soon.</p>
               </div>
-              <Switch checked={twoFactor} onCheckedChange={setTwoFactor} />
+              <Switch checked={twoFactor} onCheckedChange={setTwoFactor} disabled />
             </div>
-            <div className="rounded-lg border border-border p-3.5">
-              <p className="text-sm font-medium mb-2">Active sessions</p>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Chrome on Windows · Manchester, UK (this device)</span>
-                <StatusBadge status="Accepted" />
-              </div>
-              <Button variant="outline" size="sm" className="mt-3 min-h-[40px]">Sign Out All Devices</Button>
-            </div>
-            <p className="text-xs text-muted-foreground">Last login: {mockUser.lastLogin}</p>
+            {profile && (
+              <p className="text-xs text-muted-foreground">
+                Member since {new Date(profile.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+              </p>
+            )}
           </Card>
         </TabsContent>
 
@@ -184,13 +291,19 @@ export default function SettingsPage() {
                 <p className="text-sm font-medium">Google Account</p>
                 <p className="text-xs text-muted-foreground mt-0.5">Not connected</p>
               </div>
-              <Button variant="outline" size="sm" className="min-h-[40px]" onClick={() => toast.success("Google account connected.")}>
-                Connect
+              <Button variant="outline" size="sm" className="min-h-[40px]" disabled>
+                Coming soon
               </Button>
             </div>
           </Card>
         </TabsContent>
       </Tabs>
+
+      {!profile && (
+        <p className="text-sm text-muted-foreground" role="status">
+          Loading account details…
+        </p>
+      )}
     </div>
   );
 }

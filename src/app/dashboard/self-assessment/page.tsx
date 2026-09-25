@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
-import { formatCurrency } from "@/lib/mock-data";
+import { formatCurrency } from "@/lib/format";
 
 const TAX_YEARS = ["2025/26", "2024/25", "2023/24"];
 
@@ -51,7 +51,7 @@ export default function SelfAssessmentPage() {
     }
     const data = await res.json();
     setSubmitted({ reference: data.reference, taxDue: data.taxDue });
-    toast.success(`Self Assessment submitted to HMRC. Reference: ${data.reference}`);
+    toast.success(`Self Assessment saved. Reference: ${data.reference}. Direct HMRC submission isn't live on this account yet.`);
   }
 
   if (submitted) {
@@ -61,13 +61,13 @@ export default function SelfAssessmentPage() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-forest/10">
             <CheckCircle2 className="h-9 w-9 text-forest" />
           </div>
-          <h1 className="mt-4 font-heading text-2xl font-bold text-foreground">Return submitted</h1>
+          <h1 className="mt-4 font-heading text-2xl font-bold text-foreground">Return saved</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your Self Assessment for {taxYear} has been sent to HMRC.
+            Your Self Assessment for {taxYear} has been recorded. Direct HMRC submission isn&apos;t live on this account yet.
           </p>
           <dl className="mt-6 grid grid-cols-2 gap-3 text-left text-sm">
             <div className="rounded-lg border border-border p-3">
-              <dt className="text-xs text-muted-foreground">HMRC Reference</dt>
+              <dt className="text-xs text-muted-foreground">Reference</dt>
               <dd className="mt-1 font-mono font-medium">{submitted.reference}</dd>
             </div>
             <div className="rounded-lg border border-border p-3">
@@ -140,7 +140,7 @@ export default function SelfAssessmentPage() {
                 onClick={() => setConfirmOpen(true)}
                 className="btn-sweep min-h-[52px] px-8 rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold gap-2 transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
               >
-                <Send className="h-4 w-4" /> {submitting ? "Submitting…" : "Submit Self Assessment to HMRC"}
+                <Send className="h-4 w-4" /> {submitting ? "Saving…" : "Save Self Assessment"}
               </Button>
             </div>
           </Card>
@@ -153,15 +153,19 @@ export default function SelfAssessmentPage() {
             <Separator />
             <div className="flex justify-between text-base"><span className="font-medium">Tax due (20%)</span><span className="font-mono font-bold">{formatCurrency(taxDue)}</span></div>
           </div>
+          <p className="text-xs text-muted-foreground">
+            Rough estimate at the basic rate only. Doesn&apos;t account for personal allowance, higher/additional rate
+            bands, or Class 2/4 NICs.
+          </p>
         </Card>
       </div>
 
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Submit this Self Assessment to HMRC?"
-        description="Are you sure you want to submit this return to HMRC? This cannot be undone."
-        confirmLabel="Submit to HMRC"
+        title="Save this Self Assessment?"
+        description="This will record your Self Assessment. Direct submission to HMRC isn't live on this account yet."
+        confirmLabel="Save Return"
         variant="gold"
         loading={submitting}
         onConfirm={handleSubmit}
