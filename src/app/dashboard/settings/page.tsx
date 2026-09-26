@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ChangePasswordForm } from "@/components/shared/change-password-form";
+import { CompanySearchInput } from "@/components/shared/company-search-input";
 
 type Profile = {
   name: string | null;
@@ -160,12 +161,18 @@ export default function SettingsPage() {
             <h2 className="font-heading text-lg font-semibold flex items-center gap-2"><Building2 className="h-5 w-5 text-[var(--navy)]" /> Business Details</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label>Business / trading name</Label>
-                <Input
+                <CompanySearchInput
+                  label="Business / trading name"
                   value={business.businessName}
-                  onChange={(e) => setBusiness((b) => ({ ...b, businessName: e.target.value }))}
-                  placeholder="e.g. Smith Plumbing Ltd"
-                  className="h-12"
+                  onChange={(v) => setBusiness((b) => ({ ...b, businessName: v }))}
+                  onSelectCompany={(c) =>
+                    setBusiness((b) => ({
+                      ...b,
+                      businessName: c.title,
+                      companyNumber: c.companyNumber,
+                      businessAddress: c.addressSnippet || b.businessAddress,
+                    }))
+                  }
                 />
               </div>
               <div className="space-y-1.5">
