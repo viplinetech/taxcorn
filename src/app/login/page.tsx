@@ -55,7 +55,7 @@ export default function LoginPage() {
     toast.success(t("toastWelcome"));
 
     // Staff (ADMIN/SUPPORT) always land in the back office, never the customer
-    // dashboard, regardless of any callbackUrl — unless that callback already points
+    // dashboard, regardless of any callbackUrl - unless that callback already points
     // into the back office itself (e.g. a deep link to a specific staff page).
     const session = await getSession();
     const callbackUrl = searchParams.get("callbackUrl");

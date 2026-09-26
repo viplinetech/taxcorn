@@ -1,9 +1,9 @@
 import { prisma } from "@/lib/prisma";
 
 export default async function StaffConsoleUsers() {
-  // Deliberately select only what staff need to see — never passwordHash, never
+  // Deliberately select only what staff need to see - never passwordHash, never
   // HMRC tokens (those stay encrypted and are never surfaced in any UI, staff included).
-  // Also excludes staff accounts themselves (ADMIN/SUPPORT) — this list is customers only.
+  // Also excludes staff accounts themselves (ADMIN/SUPPORT) - this list is customers only.
   const users = await prisma.user.findMany({
     where: { role: "USER" },
     select: {
@@ -41,9 +41,9 @@ export default async function StaffConsoleUsers() {
           <tbody>
             {users.map((u) => (
               <tr key={u.id} className="border-b border-border/50 last:border-0">
-                <td className="p-3 font-medium">{u.name ?? "—"}</td>
+                <td className="p-3 font-medium">{u.name ?? "-"}</td>
                 <td className="p-3 text-foreground/80">{u.email}</td>
-                <td className="p-3 text-foreground/80">{u.businessName ?? "—"}</td>
+                <td className="p-3 text-foreground/80">{u.businessName ?? "-"}</td>
                 <td className="p-3">
                   <span className="rounded-full border border-border px-2 py-0.5 text-xs">{u.role}</span>
                 </td>

@@ -6,7 +6,7 @@ import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 
 // Rendered in place of /dashboard whenever a staff (ADMIN/SUPPORT) account visits it
-// — see src/proxy.ts. Deliberately identical to the site's real not-found page (same
+// - see src/proxy.ts. Deliberately identical to the site's real not-found page (same
 // copy, same single "Go Home" action) so this is indistinguishable from a genuine 404
 // rather than an access-denied screen that reveals a staff tier exists.
 export const metadata: Metadata = { robots: { index: false, follow: false } };

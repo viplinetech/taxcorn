@@ -73,7 +73,7 @@ export default function BackOfficeSettings() {
       toast.error(body.error ?? "Couldn't save contact details.");
       return;
     }
-    toast.success("Contact details updated — live on the site now.");
+    toast.success("Contact details updated - live on the site now.");
   }
 
   function updateQuarter(index: number, field: "label" | "from" | "to" | "due", value: string) {
@@ -209,7 +209,7 @@ export default function BackOfficeSettings() {
       {calendar && (
         <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-2">
-            <CalendarDays className="h-4 w-4" /> MTD deadline calendar — {calendar.taxYearLabel}
+            <CalendarDays className="h-4 w-4" /> MTD deadline calendar - {calendar.taxYearLabel}
           </h2>
           <p className="text-xs text-muted-foreground max-w-md">
             The quarterly period and submission-due dates shown on the homepage. Roll these forward at the start of each tax year.

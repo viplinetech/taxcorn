@@ -21,7 +21,7 @@ export async function GET() {
 }
 
 // Create or edit the signed-in customer's testimonial. Resubmitting always resets
-// `published` to false — an edited quote needs re-approval before it goes back live.
+// `published` to false - an edited quote needs re-approval before it goes back live.
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

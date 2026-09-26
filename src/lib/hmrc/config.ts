@@ -1,7 +1,7 @@
 /**
  * HMRC OAuth 2.0 configuration. All values come from environment variables set after
  * registering TaxCorn as a software vendor on the HMRC Developer Hub
- * (https://developer.service.hmrc.gov.uk) — this file never hardcodes credentials.
+ * (https://developer.service.hmrc.gov.uk) - this file never hardcodes credentials.
  *
  * TaxCorn must be registered and tested against the SANDBOX environment first, and pass
  * HMRC's Terminal Test / test-scenario suite for each API (VAT, ITSA) before HMRC grants

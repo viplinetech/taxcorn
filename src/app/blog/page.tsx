@@ -79,7 +79,7 @@ export default async function BlogPage() {
               </Link>
             ))}
             {posts.length === 0 && (
-              <p className="col-span-full text-center text-muted-foreground">No posts published yet — check back soon.</p>
+              <p className="col-span-full text-center text-muted-foreground">No posts published yet - check back soon.</p>
             )}
           </div>
         </section>

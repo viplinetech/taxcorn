@@ -54,7 +54,7 @@ async function getValidAccessToken(userId: string): Promise<string> {
 /**
  * Makes an authenticated call to an HMRC MTD API endpoint, attaching the bearer token
  * plus every mandatory fraud prevention header. `incomingRequest` is the Next.js request
- * TaxCorn's own API route received from the browser — its Gov-Client-* headers (collected
+ * TaxCorn's own API route received from the browser - its Gov-Client-* headers (collected
  * client-side via collect-client-headers.ts) are forwarded through unchanged, as required;
  * TaxCorn must never fabricate or reuse stale Gov-Client-* values across requests.
  */

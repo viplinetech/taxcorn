@@ -91,8 +91,8 @@ export default async function StaffConsoleFilings() {
                 <tr key={r.id} className="border-b border-border/50 last:border-0">
                   <td className="p-3">{r.user.businessName ?? r.user.email}</td>
                   <td className="p-3"><StatusPill status={r.status} /></td>
-                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "—"}</td>
-                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "—"}</td>
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "-"}</td>
+                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "-"}</td>
                 </tr>
               ))}
               {vatReturns.length === 0 && (
@@ -122,8 +122,8 @@ export default async function StaffConsoleFilings() {
                   <td className="p-3">{r.user.businessName ?? r.user.email}</td>
                   <td className="p-3 text-muted-foreground">{r.taxYear} Q{r.quarter}</td>
                   <td className="p-3"><StatusPill status={r.status} /></td>
-                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "—"}</td>
-                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "—"}</td>
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "-"}</td>
+                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "-"}</td>
                 </tr>
               ))}
               {incomeTaxSubmissions.length === 0 && (
@@ -153,8 +153,8 @@ export default async function StaffConsoleFilings() {
                   <td className="p-3">{r.user.businessName ?? r.user.email}</td>
                   <td className="p-3 text-muted-foreground">{r.taxYear}</td>
                   <td className="p-3"><StatusPill status={r.status} /></td>
-                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "—"}</td>
-                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "—"}</td>
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "-"}</td>
+                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "-"}</td>
                 </tr>
               ))}
               {selfAssessments.length === 0 && (
@@ -182,8 +182,8 @@ export default async function StaffConsoleFilings() {
                 <tr key={r.id} className="border-b border-border/50 last:border-0">
                   <td className="p-3">{r.companyName}</td>
                   <td className="p-3"><StatusPill status={r.status} /></td>
-                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "—"}</td>
-                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "—"}</td>
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.hmrcReference ?? "-"}</td>
+                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "-"}</td>
                 </tr>
               ))}
               {ct600s.length === 0 && (
@@ -213,8 +213,8 @@ export default async function StaffConsoleFilings() {
                   <td className="p-3">{r.user.email}</td>
                   <td className="p-3 font-mono text-xs text-muted-foreground">{r.companyNumber}</td>
                   <td className="p-3"><StatusPill status={r.status} /></td>
-                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.reference ?? "—"}</td>
-                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "—"}</td>
+                  <td className="p-3 font-mono text-xs text-muted-foreground">{r.reference ?? "-"}</td>
+                  <td className="p-3 text-muted-foreground">{r.submittedAt?.toLocaleDateString("en-GB") ?? "-"}</td>
                 </tr>
               ))}
               {companiesHouseFilings.length === 0 && (

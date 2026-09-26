@@ -12,7 +12,7 @@ async function requireStaffApi() {
   return { session };
 }
 
-// Archives the given audit log entries — starts their 30-day countdown to permanent
+// Archives the given audit log entries - starts their 30-day countdown to permanent
 // deletion (see purgeExpiredAuditLogs). Does not itself write a new audit log entry:
 // logging every archive action would just add more rows to archive, forever.
 export async function POST(request: Request) {

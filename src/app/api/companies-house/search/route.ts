@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // A typeahead field fires one request per keystroke — keep this generous but bounded
+  // A typeahead field fires one request per keystroke - keep this generous but bounded
   // so a runaway client loop can't burn through the (rate-limited, shared) CH API key.
   const limit = checkRateLimit(`ch-search:${session.user.id}`, { max: 60, windowMs: 60 * 1000 });
   if (!limit.allowed) {

@@ -93,7 +93,7 @@ export default async function DashboardHomePage() {
   const stats = [
     {
       label: "Next Filing Due",
-      value: daysToNext === null ? "—" : daysToNext < 0 ? `${Math.abs(daysToNext)}d overdue` : `${daysToNext}d`,
+      value: daysToNext === null ? "-" : daysToNext < 0 ? `${Math.abs(daysToNext)}d overdue` : `${daysToNext}d`,
       sub: nextDeadline?.title ?? "No obligations due",
       icon: CalendarClock,
     },

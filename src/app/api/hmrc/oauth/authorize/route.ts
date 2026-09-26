@@ -7,7 +7,7 @@ import { encrypt } from "@/lib/encryption";
 /**
  * Starts the HMRC OAuth 2.0 Authorization Code Grant flow.
  * Redirects the signed-in user to HMRC's consent screen, where they log in with
- * their own Government Gateway credentials — TaxCorn never sees that password.
+ * their own Government Gateway credentials - TaxCorn never sees that password.
  */
 export async function GET() {
   const session = await getServerSession(authOptions);

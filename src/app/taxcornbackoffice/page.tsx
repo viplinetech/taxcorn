@@ -19,7 +19,7 @@ async function getOverviewStats() {
     ct600Statuses,
     itStatuses,
   ] = await Promise.all([
-    // Staff (ADMIN/SUPPORT) accounts are excluded everywhere here — these numbers
+    // Staff (ADMIN/SUPPORT) accounts are excluded everywhere here - these numbers
     // describe customers, not the team running the platform.
     prisma.user.count({ where: { role: "USER" } }),
     prisma.user.count({ where: { role: "USER", createdAt: { gte: since14d } } }),

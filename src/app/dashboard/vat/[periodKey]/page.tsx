@@ -167,7 +167,7 @@ export default function VATReturnFormPage({
             <h1 className="font-heading text-2xl font-bold text-foreground">Return saved</h1>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
               Your VAT return for <strong>{periodLabel(obligation)}</strong> has been recorded. Direct HMRC MTD
-              submission isn&apos;t live on this account yet — an internal reference has been saved below.
+              submission isn&apos;t live on this account yet - an internal reference has been saved below.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-3 text-left text-sm">
               <div className="rounded-lg border border-border p-3">

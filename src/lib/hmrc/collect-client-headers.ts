@@ -4,7 +4,7 @@
  * Collects the Gov-Client-* fraud prevention header values in the browser, where the
  * device/browser data actually lives. Call `getClientHeaders()` immediately before any
  * fetch() that will reach an HMRC-backed API route, and spread the result into that
- * request's headers. Never cache the IP/timestamp pair across requests — HMRC's spec
+ * request's headers. Never cache the IP/timestamp pair across requests - HMRC's spec
  * requires it fresh per call.
  */
 

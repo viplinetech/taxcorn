@@ -28,7 +28,7 @@ export function PublicHeader() {
   const c = useTranslations("common");
 
   // Staff (ADMIN/SUPPORT) accounts never show a signed-in state on public pages,
-  // even though they do have a session — an admin session cookie leaking or being
+  // even though they do have a session - an admin session cookie leaking or being
   // hijacked shouldn't be visible/confirmable from the public marketing site. Only
   // regular customers get the Login/Get Started -> Dashboard swap.
   const showDashboardLink = session?.user?.role === "USER";

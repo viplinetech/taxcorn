@@ -2,7 +2,7 @@
 -- This is a deny-all default for Supabase's anon/authenticated API roles (anyone
 -- using supabase-js with the public anon key). It has ZERO effect on this app's own
 -- Prisma connection, which uses the "postgres" role and bypasses RLS as the table
--- owner — so nothing about how TaxCorn currently works changes.
+-- owner - so nothing about how TaxCorn currently works changes.
 --
 -- Purpose: closes off the classic Supabase misconfiguration where a future
 -- client-side supabase-js call (using the public anon key) would otherwise be able

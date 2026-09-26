@@ -89,7 +89,7 @@ export function PricingPlanEditor({
       return;
     }
     setDirty(false);
-    toast.success(`${label} plan updated — live on the public site now.`);
+    toast.success(`${label} plan updated - live on the public site now.`);
   }
 
   return (

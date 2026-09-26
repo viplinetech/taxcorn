@@ -247,7 +247,7 @@ export default function SettingsPage() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              These preferences aren&apos;t saved to your account yet — coming soon.
+              These preferences aren&apos;t saved to your account yet - coming soon.
             </p>
           </Card>
         </TabsContent>

@@ -66,7 +66,7 @@ export default function FeedbackPage() {
     }
     const { testimonial } = await res.json();
     setExisting(testimonial);
-    toast.success(existing ? "Testimonial updated — awaiting re-approval." : "Thank you! Your testimonial is awaiting approval.");
+    toast.success(existing ? "Testimonial updated - awaiting re-approval." : "Thank you! Your testimonial is awaiting approval.");
   }
 
   if (loading) return null;
@@ -86,7 +86,7 @@ export default function FeedbackPage() {
             {existing.published ? (
               <>
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--forest)]" />
-                <p className="text-sm">Your testimonial is live on the homepage. Edit it below any time — it&apos;ll need re-approval after changes.</p>
+                <p className="text-sm">Your testimonial is live on the homepage. Edit it below any time - it&apos;ll need re-approval after changes.</p>
               </>
             ) : (
               <>

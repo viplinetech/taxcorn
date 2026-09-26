@@ -72,7 +72,7 @@ export function RegisterForm() {
       return;
     }
 
-    // Auto-sign-in straight after registration, matching how 0asistax/GoFile do it —
+    // Auto-sign-in straight after registration, matching how 0asistax/GoFile do it -
     // no redundant "now go log in with what you just typed" step. Falls back to /login
     // only if this specific sign-in attempt somehow fails (e.g. rate limit already hit).
     const signInResult = await signIn("credentials", { email, password, redirect: false });

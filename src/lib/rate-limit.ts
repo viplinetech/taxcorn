@@ -5,7 +5,7 @@
  * Limitation, stated plainly: this state lives in one Node process's memory. It works
  * correctly for a single-instance deployment (e.g. one Node process on a Contabo VPS,
  * which is what this app is heading toward). It does NOT share state across multiple
- * server instances or serverless invocations — if this ever runs behind a
+ * server instances or serverless invocations - if this ever runs behind a
  * load-balanced multi-instance setup, replace the Map below with Redis (Upstash's
  * rate-limit package is a drop-in for that) or attackers can spread requests across
  * instances to bypass it.

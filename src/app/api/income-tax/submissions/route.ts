@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 
 // Real persistence and audit trail now, real HMRC MTD Income Tax submission once
-// OAuth credentials exist — same pattern as VAT, CT600 and Self Assessment.
+// OAuth credentials exist - same pattern as VAT, CT600 and Self Assessment.
 const submitSchema = z.object({
   taxYear: z.string().min(1),
   quarter: z.number().int().min(1).max(4),

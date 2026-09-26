@@ -1,8 +1,8 @@
 /**
- * Companies House public "Search companies" API — the typeahead source behind
+ * Companies House public "Search companies" API - the typeahead source behind
  * competitors' company-name-suggestion fields. This is Companies House, not HMRC;
  * HMRC has no public company lookup API. Free to use, rate-limited (600 requests per
- * 5 minutes per key as of writing — Companies House may adjust this).
+ * 5 minutes per key as of writing - Companies House may adjust this).
  *
  * Get a key: https://developer.company-information.service.gov.uk -> sign in ->
  * "Manage applications" -> create a REST API application -> copy the API key.

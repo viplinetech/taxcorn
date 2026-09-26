@@ -141,9 +141,9 @@ export function AuditLogTable({ logs, viewingArchived }: { logs: AuditLogRow[]; 
                     {l.responseCode}
                   </span>
                 </td>
-                <td className="p-3 font-mono text-xs text-muted-foreground/70">{l.ipAddress ?? "—"}</td>
+                <td className="p-3 font-mono text-xs text-muted-foreground/70">{l.ipAddress ?? "-"}</td>
                 {viewingArchived && (
-                  <td className="p-3 text-xs text-muted-foreground">{l.archivedAt ? daysUntilPurge(l.archivedAt) : "—"} days</td>
+                  <td className="p-3 text-xs text-muted-foreground">{l.archivedAt ? daysUntilPurge(l.archivedAt) : "-"} days</td>
                 )}
               </tr>
             ))}

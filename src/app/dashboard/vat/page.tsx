@@ -144,7 +144,7 @@ export default async function VATReturnsPage() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium">{periodLabel(f.vatObligation.periodFrom, f.vatObligation.periodTo)}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Submitted {f.submittedAt ? formatDate(f.submittedAt) : "—"}
+                    Submitted {f.submittedAt ? formatDate(f.submittedAt) : "-"}
                     {f.hmrcReference && (
                       <>
                         {" · Ref "}

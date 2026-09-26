@@ -7,7 +7,7 @@ import type { NextRequest } from "next/server";
  *
  * - /dashboard/**        any signed-in user (customer-facing app).
  * - /taxcornbackoffice/**    signed-in users with role ADMIN or SUPPORT only. The path
- *                        is deliberately not "/admin" — that's the single most
+ *                        is deliberately not "/admin" - that's the single most
  *                        scanned/brute-forced path on the internet. An unguessable
  *                        path is a useful extra layer, but the real control is the
  *                        role check below; a hidden URL with no role check is not
@@ -45,7 +45,7 @@ export default async function proxy(request: NextRequest) {
   }
   if (token.role === "ADMIN" || token.role === "SUPPORT") {
     // Staff have no customer dashboard. Rewrite (not redirect) so the URL bar still
-    // shows /dashboard while the response reads as a genuine "page doesn't exist" —
+    // shows /dashboard while the response reads as a genuine "page doesn't exist" -
     // staff always stay confined to /taxcornbackoffice.
     return NextResponse.rewrite(new URL("/staff-no-dashboard", request.url));
   }

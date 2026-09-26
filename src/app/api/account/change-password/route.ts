@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-// Works for any signed-in account, customer or staff — same endpoint, same rules,
+// Works for any signed-in account, customer or staff - same endpoint, same rules,
 // since "change your own password" isn't a role-specific action.
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);

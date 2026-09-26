@@ -58,7 +58,7 @@ export default function FinalDeclarationPage({
   const blindRelief = blindAllowance ? 3070 : 0;
   const totalIncome = quarterlyProfit + additionalTotal;
   const taxableIncome = Math.max(0, totalIncome - personalAllowance - marriageRelief - blindRelief);
-  // Simplified estimate at the basic rate only — not a real tax-band calculation.
+  // Simplified estimate at the basic rate only - not a real tax-band calculation.
   // Real Income Tax banding, Class 4 NICs, dividend/savings rates and Scottish
   // rates aren't implemented yet; treat this as a rough guide, not a filing figure.
   const estimatedTax = Math.round(taxableIncome * 0.2);

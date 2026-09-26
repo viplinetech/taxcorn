@@ -90,7 +90,7 @@ export default function SelfAssessmentPage() {
       <div>
         <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Self Assessment</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your annual Self Assessment return (SA100) — for sole traders and landlords not yet on Making Tax Digital.
+          Your annual Self Assessment return (SA100) - for sole traders and landlords not yet on Making Tax Digital.
         </p>
       </div>
 

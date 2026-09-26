@@ -1,5 +1,5 @@
 /**
- * HMRC Fraud Prevention Headers — "Web application via server" connection method.
+ * HMRC Fraud Prevention Headers - "Web application via server" connection method.
  * Spec: https://developer.service.hmrc.gov.uk/guides/fraud-prevention/connection-method/web-app-via-server/
  *
  * All 16 headers below are mandatory. HMRC's conformance test suite rejects requests

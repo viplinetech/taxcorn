@@ -43,7 +43,7 @@ export function HmrcConnectModal({
               <h2 className="mt-4 font-heading text-xl font-bold text-foreground">Connect to HMRC to file this return</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 You&apos;ll be taken directly to HMRC&apos;s own Government Gateway sign-in page. Your login never
-                touches TaxCorn&apos;s servers — HMRC only sends us a permission token once you approve access, and
+                touches TaxCorn&apos;s servers - HMRC only sends us a permission token once you approve access, and
                 you can revoke it at any time.
               </p>
               <div className="mt-5 flex items-start gap-2 rounded-xl border border-border bg-muted/40 p-3 text-left">

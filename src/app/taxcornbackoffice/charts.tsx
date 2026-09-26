@@ -15,7 +15,7 @@ import {
 } from "recharts";
 
 // CSS custom properties resolve correctly as SVG/inline-style color values, so these
-// charts automatically match light or dark mode with zero JS theme detection needed —
+// charts automatically match light or dark mode with zero JS theme detection needed -
 // same source of truth as every other themed element on the page.
 const TOOLTIP_STYLE = {
   background: "var(--popover)",

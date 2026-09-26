@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 
-// Self Assessment (SA100) — distinct from MTD Income Tax, its own HMRC API family
+// Self Assessment (SA100) - distinct from MTD Income Tax, its own HMRC API family
 // (Self Assessment Online), not built yet. Same pattern as CT600/Companies House:
 // real persistence and audit trail now, real HMRC submission once credentials exist.
 export async function POST(request: Request) {

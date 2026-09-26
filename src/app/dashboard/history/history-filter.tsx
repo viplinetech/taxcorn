@@ -90,7 +90,7 @@ export function HistoryFilter({ rows }: { rows: FilingRow[] }) {
                       <td className="py-3.5 pr-3">{f.type}</td>
                       <td className="py-3.5 pr-3">{f.period}</td>
                       <td className="py-3.5 pr-3"><StatusBadge status={f.status} /></td>
-                      <td className="py-3.5 pr-3 font-mono">{f.hmrcReference ?? "—"}</td>
+                      <td className="py-3.5 pr-3 font-mono">{f.hmrcReference ?? "-"}</td>
                       <td className="py-3.5 text-right">
                         {f.receiptUrl ? (
                           <Button variant="outline" size="sm" className="min-h-[40px] gap-1.5" asChild>
@@ -99,7 +99,7 @@ export function HistoryFilter({ rows }: { rows: FilingRow[] }) {
                             </a>
                           </Button>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <span className="text-xs text-muted-foreground">-</span>
                         )}
                       </td>
                     </tr>
@@ -114,7 +114,7 @@ export function HistoryFilter({ rows }: { rows: FilingRow[] }) {
                     <p className="text-sm font-medium">{f.type}: {f.period}</p>
                     <StatusBadge status={f.status} />
                   </div>
-                  <p className="text-xs text-muted-foreground font-mono">Ref {f.hmrcReference ?? "—"}</p>
+                  <p className="text-xs text-muted-foreground font-mono">Ref {f.hmrcReference ?? "-"}</p>
                   <p className="text-xs text-muted-foreground font-mono">Submitted {formatDate(f.date)}</p>
                   {f.receiptUrl && (
                     <Button variant="outline" size="sm" className="mt-2 min-h-[44px] w-full gap-1.5" asChild>

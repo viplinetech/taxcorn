@@ -7,7 +7,7 @@ import { logAudit } from "@/lib/audit";
 /**
  * Files a Confirmation Statement to Companies House for the signed-in user's company.
  * Companies House has its own separate API (REST + API key, not OAuth like HMRC's
- * MTD APIs) — real integration needs a registered Companies House API key, which this
+ * MTD APIs) - real integration needs a registered Companies House API key, which this
  * app doesn't have configured yet, so this generates a mock reference the same way
  * the VAT/CT600 submit flows already do pending real HMRC credentials. The persistence
  * (a real CompaniesHouseFiling row, a real audit trail) is real; the external call isn't.

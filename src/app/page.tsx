@@ -347,7 +347,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Testimonials — hidden entirely when there's nothing to show, and shown as a
+        {/* Testimonials - hidden entirely when there's nothing to show, and shown as a
             single auto-rotating quote rather than a sparse 3-column grid once there
             are fewer than 3 published. */}
         {testimonials.length > 0 && (

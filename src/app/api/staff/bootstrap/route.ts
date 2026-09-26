@@ -4,7 +4,7 @@ import { logAudit } from "@/lib/audit";
 
 /**
  * One-time promotion of an existing registered account to ADMIN. There is no default
- * admin username/password anywhere in this app on purpose — shipping one is how
+ * admin username/password anywhere in this app on purpose - shipping one is how
  * countless real breaches happen (attackers scan the internet for known default
  * credentials). Instead:
  *
@@ -12,10 +12,10 @@ import { logAudit } from "@/lib/audit";
  *   2. Set ADMIN_BOOTSTRAP_SECRET in .env to a long random value you generate yourself
  *      (never commit it, never reuse it from anywhere else).
  *   3. POST to /api/staff/bootstrap with { "email": "you@taxcorn.co.uk", "secret": "<that value>" }.
- *   4. Log in normally at /login — you'll now land in /taxcornbackoffice.
+ *   4. Log in normally at /login - you'll now land in /taxcornbackoffice.
  *
  * This route permanently refuses to run a second time once any ADMIN account exists,
- * so it cannot be used to mint additional admins later — only staff already inside
+ * so it cannot be used to mint additional admins later - only staff already inside
  * /taxcornbackoffice/users can do that (once that promotion UI exists).
  */
 export async function POST(request: Request) {

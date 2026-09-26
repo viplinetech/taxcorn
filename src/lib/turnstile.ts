@@ -3,7 +3,7 @@
  * Chosen over reCAPTCHA deliberately: no Google tracking script, free, and fits the
  * privacy/GDPR posture already built into this app.
  *
- * Get real keys from https://dash.cloudflare.com/?to=/:account/turnstile — the site key
+ * Get real keys from https://dash.cloudflare.com/?to=/:account/turnstile - the site key
  * is public (goes in the widget), the secret key stays server-only.
  */
 export async function verifyTurnstileToken(token: string | null, ip: string | null): Promise<boolean> {
@@ -11,9 +11,9 @@ export async function verifyTurnstileToken(token: string | null, ip: string | nu
 
   if (!secret) {
     // Dev-only fallback so local work isn't blocked before real keys exist. This is
-    // intentionally loud rather than silently insecure — anyone reading server logs
+    // intentionally loud rather than silently insecure - anyone reading server logs
     // will see registrations are going through with no bot check at all.
-    console.warn("[turnstile] TURNSTILE_SECRET_KEY not set — skipping captcha verification (dev only).");
+    console.warn("[turnstile] TURNSTILE_SECRET_KEY not set - skipping captcha verification (dev only).");
     return true;
   }
 
