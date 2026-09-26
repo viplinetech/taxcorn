@@ -15,6 +15,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { TaxBoxInput } from "@/components/shared/tax-box-input";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
+import { HmrcConnectModal } from "@/components/shared/hmrc-connect-modal";
+import { HmrcConnectionGate } from "@/components/shared/hmrc-connection-gate";
+import { useHmrcConnection } from "@/lib/use-hmrc-connection";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { toast } from "sonner";
 
@@ -46,6 +49,8 @@ export default function VATReturnFormPage({
 }) {
   const { periodKey } = use(params);
   const [obligation, setObligation] = useState<Obligation | null | undefined>(undefined);
+  const { connection, isConnected, loading: hmrcLoading, refetch: refetchHmrc } = useHmrcConnection();
+  const [connectModalDismissed, setConnectModalDismissed] = useState(false);
 
   useEffect(() => {
     fetch(`/api/vat/obligations/${periodKey}`)
@@ -280,12 +285,14 @@ export default function VATReturnFormPage({
                 </label>
               </div>
 
+              {!hmrcLoading && <HmrcConnectionGate connection={connection ?? null} onDisconnected={refetchHmrc} />}
+
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <Button variant="outline" className="min-h-[48px]" onClick={() => setStep("figures")}>
                   Back to Figures
                 </Button>
                 <Button
-                  disabled={!declared}
+                  disabled={!declared || !isConnected}
                   onClick={() => setConfirmOpen(true)}
                   className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
                 >
@@ -335,6 +342,11 @@ export default function VATReturnFormPage({
         variant="gold"
         loading={submitting}
         onConfirm={handleSubmit}
+      />
+
+      <HmrcConnectModal
+        open={!hmrcLoading && !isConnected && !connectModalDismissed}
+        onSkip={() => setConnectModalDismissed(true)}
       />
     </div>
   );

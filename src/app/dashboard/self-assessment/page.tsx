@@ -11,6 +11,9 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
+import { HmrcConnectModal } from "@/components/shared/hmrc-connect-modal";
+import { HmrcConnectionGate } from "@/components/shared/hmrc-connection-gate";
+import { useHmrcConnection } from "@/lib/use-hmrc-connection";
 import { formatCurrency } from "@/lib/format";
 
 const TAX_YEARS = ["2025/26", "2024/25", "2023/24"];
@@ -23,6 +26,8 @@ export default function SelfAssessmentPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{ reference: string; taxDue: number } | null>(null);
+  const { connection, isConnected, loading: hmrcLoading, refetch: refetchHmrc } = useHmrcConnection();
+  const [connectModalDismissed, setConnectModalDismissed] = useState(false);
 
   const profit = useMemo(
     () => Math.max(0, (parseFloat(totalIncome) || 0) - (parseFloat(totalExpenses) || 0)),
@@ -30,7 +35,7 @@ export default function SelfAssessmentPage() {
   );
   const taxDue = Math.round(profit * 0.2);
 
-  const canSubmit = totalIncome !== "" && totalExpenses !== "" && declared;
+  const canSubmit = totalIncome !== "" && totalExpenses !== "" && declared && isConnected;
 
   async function handleSubmit() {
     setSubmitting(true);
@@ -134,6 +139,7 @@ export default function SelfAssessmentPage() {
                 I declare that the information I have given on this form is true and complete to the best of my knowledge.
               </label>
             </div>
+            {!hmrcLoading && <HmrcConnectionGate connection={connection ?? null} onDisconnected={refetchHmrc} />}
             <div className="flex justify-end">
               <Button
                 disabled={!canSubmit || submitting}
@@ -169,6 +175,11 @@ export default function SelfAssessmentPage() {
         variant="gold"
         loading={submitting}
         onConfirm={handleSubmit}
+      />
+
+      <HmrcConnectModal
+        open={!hmrcLoading && !isConnected && !connectModalDismissed}
+        onSkip={() => setConnectModalDismissed(true)}
       />
     </div>
   );

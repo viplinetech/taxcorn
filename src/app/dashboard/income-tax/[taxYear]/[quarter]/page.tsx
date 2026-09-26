@@ -17,6 +17,9 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Separator } from "@/components/ui/separator";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
+import { HmrcConnectModal } from "@/components/shared/hmrc-connect-modal";
+import { HmrcConnectionGate } from "@/components/shared/hmrc-connection-gate";
+import { useHmrcConnection } from "@/lib/use-hmrc-connection";
 import { expenseCategories } from "@/lib/mock-data";
 import { formatCurrency } from "@/lib/format";
 
@@ -28,6 +31,8 @@ export default function QuarterlyUpdatePage({
   const { taxYear, quarter } = use(params);
   const quarterNum = parseInt(quarter.replace(/\D/g, ""), 10) || 1;
   const [obligationFound, setObligationFound] = useState<boolean | null>(null);
+  const { connection, isConnected, loading: hmrcLoading, refetch: refetchHmrc } = useHmrcConnection();
+  const [connectModalDismissed, setConnectModalDismissed] = useState(false);
 
   useEffect(() => {
     fetch(`/api/income-tax/obligations/${taxYear}/${quarter}`)
@@ -162,9 +167,11 @@ export default function QuarterlyUpdatePage({
             </Accordion>
           </Card>
 
+          {!hmrcLoading && <HmrcConnectionGate connection={connection ?? null} onDisconnected={refetchHmrc} />}
+
           <div className="flex items-center justify-end flex-wrap gap-3">
             <Button
-              disabled={submitted || submitting || totalIncome === 0}
+              disabled={submitted || submitting || totalIncome === 0 || !isConnected}
               onClick={() => setConfirmOpen(true)}
               className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
             >
@@ -203,6 +210,11 @@ export default function QuarterlyUpdatePage({
         confirmLabel="Save Update"
         variant="gold"
         onConfirm={handleSubmit}
+      />
+
+      <HmrcConnectModal
+        open={!hmrcLoading && !isConnected && !connectModalDismissed}
+        onSkip={() => setConnectModalDismissed(true)}
       />
     </div>
   );

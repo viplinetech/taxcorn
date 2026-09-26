@@ -11,6 +11,9 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { ConfirmationModal } from "@/components/shared/confirmation-modal";
+import { HmrcConnectModal } from "@/components/shared/hmrc-connect-modal";
+import { HmrcConnectionGate } from "@/components/shared/hmrc-connection-gate";
+import { useHmrcConnection } from "@/lib/use-hmrc-connection";
 import { formatCurrency } from "@/lib/format";
 
 const additionalSources = [
@@ -35,6 +38,8 @@ export default function FinalDeclarationPage({
   const [declared, setDeclared] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const { connection, isConnected, loading: hmrcLoading, refetch: refetchHmrc } = useHmrcConnection();
+  const [connectModalDismissed, setConnectModalDismissed] = useState(false);
 
   useEffect(() => {
     fetch(`/api/income-tax/summary/${taxYear}`)
@@ -166,9 +171,11 @@ export default function FinalDeclarationPage({
         </label>
       </div>
 
+      {!hmrcLoading && <HmrcConnectionGate connection={connection ?? null} onDisconnected={refetchHmrc} />}
+
       <div className="flex justify-end">
         <Button
-          disabled={!declared || submitted}
+          disabled={!declared || submitted || !isConnected}
           onClick={() => setConfirmOpen(true)}
           className="min-h-[52px] px-8 btn-sweep rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
         >
@@ -184,6 +191,11 @@ export default function FinalDeclarationPage({
         confirmLabel="Save Declaration"
         variant="gold"
         onConfirm={handleSubmit}
+      />
+
+      <HmrcConnectModal
+        open={!hmrcLoading && !isConnected && !connectModalDismissed}
+        onSkip={() => setConnectModalDismissed(true)}
       />
     </div>
   );
