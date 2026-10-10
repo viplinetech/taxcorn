@@ -176,19 +176,80 @@ model IncomeTaxSubmission {
   submittedAt   DateTime?
 }
 
+enum CT600FilingScope {
+  HMRC_ONLY
+  HMRC_AND_COMPANIES_HOUSE
+  COMPANIES_HOUSE_ONLY
+}
+
+enum CT600AccountsType {
+  MICRO_ENTITY
+  SMALL_COMPANY
+}
+
+// CT600 field names follow the real HMRC CT600 (2023) form's box numbers where one
+// exists, noted in each comment, so the eventual HMRC submission payload can be
+// built directly off this row without re-deriving anything. Fields with no box
+// number (filingScope, accountsType, associatedCompanies, capitalAllowances) are
+// TaxCorn-side inputs that feed the boxes that do exist.
 model CT600Filing {
-  id                    String       @id @default(cuid())
-  userId                String
-  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  companyName           String
-  accountingPeriodFrom  DateTime
-  accountingPeriodTo    DateTime
-  tradingIncome         Decimal      @default(0)
-  taxDue                Decimal      @default(0)
+  id                   String            @id @default(cuid())
+  userId               String
+  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filingScope          CT600FilingScope  @default(HMRC_ONLY)
+
+  // Company information (Boxes 1-3)
+  companyName          String
+  companyNumber        String?
+  utr                  String?
+
+  // Period covered by this return (Boxes 30/35)
+  accountingPeriodFrom DateTime
+  accountingPeriodTo   DateTime
+  isFirstReturn        Boolean           @default(false)
+
+  // Accounts basis for the figures below
+  accountsType         CT600AccountsType @default(MICRO_ENTITY)
+
+  // Trading profits (Box 155 trading profit, Box 160 losses b/f, Box 165 net)
+  tradingProfit        Decimal           @default(0)
+  lossesBroughtForward Decimal           @default(0)
+  capitalAllowances    Decimal           @default(0)
+  netTradingProfit     Decimal           @default(0)
+
+  // Other income (Box 190 property income, Box 205 chargeable gains)
+  propertyIncome       Decimal           @default(0)
+  chargeableGains      Decimal           @default(0)
+
+  // Box 235: profits before qualifying donations
+  profitsBeforeDonations Decimal         @default(0)
+  // Box 225: qualifying charitable donations
+  charitableDonations  Decimal           @default(0)
+  // Box 315: profits chargeable to Corporation Tax (PCTCT)
+  profitsChargeable    Decimal           @default(0)
+
+  // Tax calculation (marginal relief applies between the small-profits and main
+  // rate thresholds, which divide by 1 + associatedCompanies)
+  associatedCompanies  Int               @default(0)
+  // Box 430: tax at the main rate before relief
+  taxAtMainRate        Decimal           @default(0)
+  // Box 435: marginal relief
+  marginalRelief       Decimal           @default(0)
+  // Box 440: Corporation Tax chargeable
+  taxDue               Decimal           @default(0)
+
+  // Balance sheet at the accounting period end, for the accounts filed alongside
+  totalAssets          Decimal           @default(0)
+  totalLiabilities     Decimal           @default(0)
+
+  accountsFileName     String?
+
   status                FilingStatus @default(DRAFT)
   hmrcReference         String?
   stripePaymentId       String?
   submittedAt           DateTime?
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
 }
 
 // Confirmation Statement filings to Companies House - a separate government body
