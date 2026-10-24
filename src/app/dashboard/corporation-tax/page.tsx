@@ -17,6 +17,11 @@ import {
   ShieldCheck,
   Lock,
   Info,
+  Plus,
+  Trash2,
+  Calculator,
+  FlaskConical,
+  Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,21 +35,44 @@ import { CompanySearchInput } from "@/components/shared/company-search-input";
 import { computeCorporationTax } from "@/lib/corporation-tax-calc";
 import { cn } from "@/lib/utils";
 
-type StepId = "setup" | "accounts-type" | "financials" | "adjustments" | "summary" | "accounts" | "review";
+type StepId =
+  | "setup"
+  | "accounts-type"
+  | "turnover"
+  | "capital-allowances"
+  | "other-income"
+  | "gains"
+  | "deductions"
+  | "rd-relief"
+  | "directors"
+  | "summary"
+  | "accounts"
+  | "review";
 
-const STEPS: { id: StepId; label: string }[] = [
+const ALL_STEPS: { id: StepId; label: string }[] = [
   { id: "setup", label: "Setup" },
-  { id: "accounts-type", label: "Accounting" },
-  { id: "financials", label: "Financials" },
-  { id: "adjustments", label: "Adjustments" },
+  { id: "accounts-type", label: "Accounts Type" },
+  { id: "turnover", label: "Trading" },
+  { id: "capital-allowances", label: "Allowances" },
+  { id: "other-income", label: "Other Income" },
+  { id: "gains", label: "Gains" },
+  { id: "deductions", label: "Deductions" },
+  { id: "rd-relief", label: "R&D Relief" },
+  { id: "directors", label: "Directors" },
   { id: "summary", label: "Tax Summary" },
-  { id: "accounts", label: "Accounts" },
-  { id: "review", label: "Review & Submit" },
+  { id: "accounts", label: "Balance Sheet" },
+  { id: "review", label: "Submit" },
 ];
 
+const TAX_ONLY_STEPS: StepId[] = ["turnover", "capital-allowances", "other-income", "gains", "deductions", "rd-relief", "summary"];
+
+function stepsForScope(scope: string) {
+  return scope === "COMPANIES_HOUSE_ONLY" ? ALL_STEPS.filter((s) => !TAX_ONLY_STEPS.includes(s.id)) : ALL_STEPS;
+}
+
 const ACCOUNT_TYPES = [
-  { id: "MICRO_ENTITY", icon: Building2, title: "Micro-entity", desc: "FRS 105 · smallest companies" },
-  { id: "SMALL_COMPANY", icon: Building2, title: "Small company", desc: "FRS 102 · larger companies" },
+  { id: "MICRO_ENTITY", icon: Building2, title: "Micro-entity", desc: "FRS 105 - smallest companies" },
+  { id: "SMALL_COMPANY", icon: Building2, title: "Small company", desc: "FRS 102 Section 1A - larger companies" },
 ] as const;
 
 const FILING_SCOPES = [
@@ -65,7 +93,7 @@ function FieldLabel({ children, hint, box }: { children: React.ReactNode; hint?:
   return (
     <Label className="flex items-center gap-1.5">
       {children}
-      {box && <BoxBadge n={box} />}
+      {box !== undefined && <BoxBadge n={box} />}
       {hint && (
         <Tooltip>
           <TooltipTrigger asChild>
@@ -103,11 +131,25 @@ function MoneyInput({
   );
 }
 
+function SummaryRow({ label, value, box, bold, negative }: { label: string; value: number; box?: number; bold?: boolean; negative?: boolean }) {
+  return (
+    <div className={cn("flex items-center justify-between", bold && "font-medium")}>
+      <span className={cn("flex items-center gap-1.5", !bold && "text-muted-foreground")}>
+        {label} {box !== undefined && <BoxBadge n={box} />}
+      </span>
+      <span className={cn("font-mono", bold && "font-semibold")}>
+        {negative && value > 0 ? "-" : ""}{formatCurrency(value)}
+      </span>
+    </div>
+  );
+}
+
 export default function CorporationTaxPage() {
   const [step, setStep] = useState<StepId>("setup");
   const [filingScope, setFilingScope] = useState<(typeof FILING_SCOPES)[number]["id"]>("HMRC_ONLY");
   const [accountsType, setAccountsType] = useState<(typeof ACCOUNT_TYPES)[number]["id"]>("MICRO_ENTITY");
 
+  // Setup
   const [companyName, setCompanyName] = useState("");
   const [companyNumber, setCompanyNumber] = useState("");
   const [utrNumber, setUtrNumber] = useState("");
@@ -115,26 +157,64 @@ export default function CorporationTaxPage() {
   const [periodTo, setPeriodTo] = useState("");
   const [isFirstReturn, setIsFirstReturn] = useState(false);
 
+  // Companies House
   const [chFiling, setChFiling] = useState(false);
   const [chFiled, setChFiled] = useState<string | null>(null);
 
-  // Trading
+  // Turnover & Trading
+  const [turnover, setTurnover] = useState("");
   const [tradingProfit, setTradingProfit] = useState("");
   const [lossesBroughtForward, setLossesBroughtForward] = useState("");
-  const [capitalAllowances, setCapitalAllowances] = useState("");
-  // Other income
-  const [propertyIncome, setPropertyIncome] = useState("");
-  const [chargeableGains, setChargeableGains] = useState("");
-  // Reliefs
-  const [charitableDonations, setCharitableDonations] = useState("");
-  const [associatedCompanies, setAssociatedCompanies] = useState("0");
 
+  // Capital allowances
+  const [aiaAmount, setAiaAmount] = useState("");
+  const [wdaMainPool, setWdaMainPool] = useState("");
+  const [wdaSpecialRate, setWdaSpecialRate] = useState("");
+  const [fyaAmount, setFyaAmount] = useState("");
+  const [sbaAmount, setSbaAmount] = useState("");
+
+  // Other income
+  const [bankInterest, setBankInterest] = useState("");
+  const [annualPayments, setAnnualPayments] = useState("");
+  const [propertyIncome, setPropertyIncome] = useState("");
+  const [nonExemptDividends, setNonExemptDividends] = useState("");
+  const [nonTradingGainsIntangibles, setNonTradingGainsIntangibles] = useState("");
+  const [otherIncome, setOtherIncome] = useState("");
+
+  // Chargeable gains
+  const [grossChargeableGains, setGrossChargeableGains] = useState("");
+  const [allowableLosses, setAllowableLosses] = useState("");
+
+  // Deductions & reliefs
+  const [charitableDonations, setCharitableDonations] = useState("");
+  const [managementExpenses, setManagementExpenses] = useState("");
+  const [groupReliefClaimed, setGroupReliefClaimed] = useState("");
+  const [lossCarryBack, setLossCarryBack] = useState("");
+  const [associatedCompanies, setAssociatedCompanies] = useState("0");
+  const [exemptDividends, setExemptDividends] = useState("");
+  const [incomeTaxDeducted, setIncomeTaxDeducted] = useState("");
+
+  // R&D
+  const [rdEnhancedExpenditure, setRdEnhancedExpenditure] = useState("");
+  const [rdTaxCredit, setRdTaxCredit] = useState("");
+
+  // Directors
+  const [directors, setDirectors] = useState<{ name: string; niNumber: string }[]>([{ name: "", niNumber: "" }]);
+
+  // Accounts & review
   const [fileName, setFileName] = useState<string | null>(null);
   const [assets, setAssets] = useState("");
   const [liabilities, setLiabilities] = useState("");
   const [declared, setDeclared] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [submitted, setSubmitted] = useState<{ reference: string } | null>(null);
+  const [gatewayUserId, setGatewayUserId] = useState("");
+  const [gatewayPassword, setGatewayPassword] = useState("");
+  const [submitted, setSubmitted] = useState<{
+    filingId: string;
+    status: "SAVED" | "PROCESSING" | "ACCEPTED" | "REJECTED";
+    reference: string | null;
+    errors: string[];
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [ct600Price, setCt600Price] = useState<string | null>(null);
 
@@ -159,38 +239,57 @@ export default function CorporationTaxPage() {
       .catch(() => {});
   }, []);
 
-  // Box 165: net trading profit after losses b/f and capital allowances
-  const netTradingProfit = Math.max(
-    0,
-    (parseFloat(tradingProfit) || 0) - (parseFloat(lossesBroughtForward) || 0) - (parseFloat(capitalAllowances) || 0)
-  );
-  // Box 235: profits before qualifying donations
-  const profitsBeforeDonations = netTradingProfit + (parseFloat(propertyIncome) || 0) + (parseFloat(chargeableGains) || 0);
-  // Box 315: profits chargeable to Corporation Tax (PCTCT)
-  const profitsChargeable = Math.max(0, profitsBeforeDonations - (parseFloat(charitableDonations) || 0));
+  // --- Derived values ---
+  const p = (v: string) => parseFloat(v) || 0;
+
+  const totalCapitalAllowances = p(aiaAmount) + p(wdaMainPool) + p(wdaSpecialRate) + p(fyaAmount) + p(sbaAmount);
+  const netTradingProfit = Math.max(0, p(tradingProfit) - p(lossesBroughtForward) - totalCapitalAllowances);
+  const netChargeableGains = Math.max(0, p(grossChargeableGains) - p(allowableLosses));
+  const totalOtherIncome = p(bankInterest) + p(annualPayments) + p(propertyIncome) + p(nonExemptDividends) + p(nonTradingGainsIntangibles) + p(otherIncome);
+  const profitsBeforeDonations = netTradingProfit + totalOtherIncome + netChargeableGains;
+  const totalDeductions = p(charitableDonations) + p(managementExpenses) + p(groupReliefClaimed) + p(lossCarryBack);
+  const profitsChargeable = Math.max(0, profitsBeforeDonations - totalDeductions);
 
   const taxCalc = useMemo(
-    () => computeCorporationTax(profitsChargeable, parseInt(associatedCompanies, 10) || 0),
-    [profitsChargeable, associatedCompanies]
+    () => computeCorporationTax(profitsChargeable, parseInt(associatedCompanies, 10) || 0, p(exemptDividends)),
+    [profitsChargeable, associatedCompanies, exemptDividends]
   );
 
-  const equity = (parseFloat(assets) || 0) - (parseFloat(liabilities) || 0);
+  const ctPayable = Math.max(0, taxCalc.taxDue - p(incomeTaxDeducted) - p(rdTaxCredit));
+  const equity = p(assets) - p(liabilities);
 
+  const STEPS = useMemo(() => stepsForScope(filingScope), [filingScope]);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const goNext = () => stepIndex < STEPS.length - 1 && setStep(STEPS[stepIndex + 1].id);
   const goBack = () => stepIndex > 0 && setStep(STEPS[stepIndex - 1].id);
 
-  // HMRC's Corporation Tax API is a separate legacy XML/Government-Gateway
-  // integration from the MTD APIs used elsewhere in this app, and isn't wired up
-  // yet. Until it is, this step is clearly labelled a preview rather than quietly
-  // pretending to file with HMRC.
-  const hmrcCt600Live = process.env.NEXT_PUBLIC_HMRC_LIVE === "true";
+  const hmrcCt600Live = process.env.NEXT_PUBLIC_HMRC_CT_LIVE === "true";
   const includesHmrc = filingScope !== "COMPANIES_HOUSE_ONLY";
   const includesCh = filingScope !== "HMRC_ONLY";
+  const setupValid =
+    companyName.trim() &&
+    (!includesCh || companyNumber.trim()) &&
+    (!includesHmrc || utrNumber.trim()) &&
+    periodFrom &&
+    periodTo;
 
-  const setupValid = companyName.trim() && companyNumber.trim() && utrNumber.trim() && periodFrom && periodTo;
+  function addDirector() {
+    setDirectors((prev) => [...prev, { name: "", niNumber: "" }]);
+  }
+
+  function removeDirector(i: number) {
+    setDirectors((prev) => prev.filter((_, idx) => idx !== i));
+  }
+
+  function updateDirector(i: number, field: "name" | "niNumber", value: string) {
+    setDirectors((prev) => prev.map((d, idx) => (idx === i ? { ...d, [field]: value } : d)));
+  }
 
   async function handleSubmit() {
+    if (directors.filter((d) => d.name.trim()).length === 0) {
+      toast.error("At least one director is required.");
+      return;
+    }
     setSubmitting(true);
     const res = await fetch("/api/ct600/filings", {
       method: "POST",
@@ -204,32 +303,77 @@ export default function CorporationTaxPage() {
         accountingPeriodTo: periodTo,
         isFirstReturn,
         accountsType,
-        tradingProfit: parseFloat(tradingProfit) || 0,
-        lossesBroughtForward: parseFloat(lossesBroughtForward) || 0,
-        capitalAllowances: parseFloat(capitalAllowances) || 0,
-        propertyIncome: parseFloat(propertyIncome) || 0,
-        chargeableGains: parseFloat(chargeableGains) || 0,
-        charitableDonations: parseFloat(charitableDonations) || 0,
+        turnover: p(turnover),
+        tradingProfit: p(tradingProfit),
+        lossesBroughtForward: p(lossesBroughtForward),
+        capitalAllowances: totalCapitalAllowances,
+        aiaAmount: p(aiaAmount),
+        wdaMainPool: p(wdaMainPool),
+        wdaSpecialRate: p(wdaSpecialRate),
+        fyaAmount: p(fyaAmount),
+        sbaAmount: p(sbaAmount),
+        bankInterest: p(bankInterest),
+        annualPayments: p(annualPayments),
+        propertyIncome: p(propertyIncome),
+        nonExemptDividends: p(nonExemptDividends),
+        nonTradingGainsIntangibles: p(nonTradingGainsIntangibles),
+        otherIncome: p(otherIncome),
+        grossChargeableGains: p(grossChargeableGains),
+        allowableLosses: p(allowableLosses),
+        charitableDonations: p(charitableDonations),
+        managementExpenses: p(managementExpenses),
+        rdEnhancedExpenditure: p(rdEnhancedExpenditure),
+        rdTaxCredit: p(rdTaxCredit),
+        lossCarryBack: p(lossCarryBack),
+        groupReliefClaimed: p(groupReliefClaimed),
+        exemptDividends: p(exemptDividends),
+        incomeTaxDeducted: p(incomeTaxDeducted),
         associatedCompanies: parseInt(associatedCompanies, 10) || 0,
-        totalAssets: parseFloat(assets) || 0,
-        totalLiabilities: parseFloat(liabilities) || 0,
+        totalAssets: p(assets),
+        totalLiabilities: p(liabilities),
+        directors: directors.filter((d) => d.name.trim()),
         accountsFileName: fileName || undefined,
+        gatewayUserId: gatewayUserId || undefined,
+        gatewayPassword: gatewayPassword || undefined,
       }),
     });
     setSubmitting(false);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      toast.error(body.error ?? "Couldn't save your CT600 return. Please try again.");
+      toast.error(body.error ?? "Could not save your CT600 return. Please try again.");
       return;
     }
     const data = await res.json();
-    setSubmitted({ reference: data.reference });
-    toast.success(
-      hmrcCt600Live
-        ? `Your CT600 was submitted to HMRC. Reference: ${data.reference}`
-        : "Saved. HMRC CT600 filing isn't live on this account yet, so nothing was actually sent to HMRC."
-    );
+    const sub = data.hmrcSubmission as { ok: boolean; errors?: { message: string }[] } | null;
+    setSubmitted({
+      filingId: data.filingId,
+      status: !sub ? "SAVED" : sub.ok ? "PROCESSING" : "REJECTED",
+      reference: data.reference,
+      errors: sub?.errors?.map((e) => e.message) ?? [],
+    });
+    if (sub?.ok) toast.success("Sent to HMRC. Waiting for their response.");
+    else if (sub?.errors?.length) toast.error("HMRC did not accept the submission.");
+    else toast.success("Return saved. Nothing has been sent yet.");
   }
+
+  useEffect(() => {
+    if (submitted?.status !== "PROCESSING" || !submitted.filingId) return;
+    const timer = setInterval(async () => {
+      const res = await fetch(`/api/ct600/filings/${submitted.filingId}/status`).catch(() => null);
+      if (!res?.ok) return;
+      const data = await res.json();
+      if (data.status === "ACCEPTED") {
+        setSubmitted((s) => (s ? { ...s, status: "ACCEPTED", reference: data.reference } : s));
+        toast.success("HMRC accepted your CT600.");
+      } else if (data.status === "REJECTED") {
+        setSubmitted((s) =>
+          s ? { ...s, status: "REJECTED", errors: (data.errors ?? []).map((e: { message: string }) => e.message) } : s
+        );
+        toast.error("HMRC rejected the return.");
+      }
+    }, 10_000);
+    return () => clearInterval(timer);
+  }, [submitted?.status, submitted?.filingId]);
 
   async function handleFileCompaniesHouse() {
     setChFiling(true);
@@ -240,12 +384,12 @@ export default function CorporationTaxPage() {
     });
     setChFiling(false);
     if (!res.ok) {
-      toast.error("Couldn't file your Confirmation Statement. Please try again.");
+      toast.error("Could not file your Confirmation Statement. Please try again.");
       return;
     }
-    const data = await res.json();
-    setChFiled(data.reference);
-    toast.success(`Confirmation Statement filed with Companies House. Reference: ${data.reference}`);
+    await res.json();
+    setChFiled("saved");
+    toast.success("Confirmation Statement saved. It has not been sent to Companies House yet.");
   }
 
   if (submitted) {
@@ -256,17 +400,41 @@ export default function CorporationTaxPage() {
             <CheckCircle2 className="h-9 w-9 text-forest" />
           </div>
           <h1 className="mt-4 font-heading text-2xl font-bold text-foreground">
-            {hmrcCt600Live ? "CT600 submitted" : "CT600 saved"}
+            {{
+              SAVED: "Return saved",
+              PROCESSING: "Sent to HMRC",
+              ACCEPTED: "Accepted by HMRC",
+              REJECTED: "HMRC did not accept this return",
+            }[submitted.status]}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {hmrcCt600Live
-              ? `Your Corporation Tax return has been sent to HMRC${includesCh ? " and Companies House" : ""}. You'll receive a confirmation reference by email.`
-              : "HMRC CT600 filing isn't live on this account yet, so this return was not actually sent. Companies House filings above are real."}
+            {submitted.status === "PROCESSING" && "HMRC is processing your return. This page updates automatically."}
+            {submitted.status === "ACCEPTED" && "Your Corporation Tax return has been accepted."}
+            {submitted.status === "REJECTED" && "Nothing was filed. Fix the issues below and submit again."}
+            {submitted.status === "SAVED" &&
+              `Your ${includesHmrc ? "return" : "accounts"} ${includesHmrc ? "has" : "have"} been saved but nothing has been sent to ${
+                includesHmrc ? "HMRC" : "Companies House"
+              }${includesHmrc && includesCh ? " or Companies House" : ""} yet. Filing opens once the live connection is enabled.`}
           </p>
-          <div className="mt-4 rounded-lg border border-border p-3 text-left text-sm">
-            <p className="text-xs text-muted-foreground">Reference</p>
-            <p className="font-mono font-medium">{submitted.reference}</p>
-          </div>
+          {submitted.errors.length > 0 && (
+            <ul className="mt-3 space-y-1 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-left text-sm text-destructive">
+              {submitted.errors.map((e, i) => (
+                <li key={i}>{e}</li>
+              ))}
+            </ul>
+          )}
+          {submitted.reference && (
+            <div className="mt-4 rounded-lg border border-border p-3 text-left text-sm">
+              <p className="text-xs text-muted-foreground">HMRC reference</p>
+              <p className="font-mono font-medium">{submitted.reference}</p>
+            </div>
+          )}
+          {includesHmrc && (
+            <div className="mt-3 rounded-lg border border-border p-3 text-left text-sm">
+              <p className="text-xs text-muted-foreground">Corporation Tax payable</p>
+              <p className="font-mono text-lg font-bold text-teal">{formatCurrency(ctPayable)}</p>
+            </div>
+          )}
           <Button
             className="mt-6 w-full min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand"
             onClick={() => window.location.reload()}
@@ -283,11 +451,11 @@ export default function CorporationTaxPage() {
       <div className="space-y-6">
         <div>
           <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Prepare your CT600 return</h1>
-          <p className="mt-1 text-sm text-muted-foreground">We&apos;ll guide you step by step. Takes about 10 minutes.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Complete all sections. We will guide you step by step.</p>
         </div>
 
-        {/* Step tabs, click any step to jump directly */}
-        <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+        {/* Step tabs */}
+        <div className="flex flex-wrap gap-1.5 border-b border-border pb-4">
           {STEPS.map((s, i) => {
             const active = s.id === step;
             const done = i < stepIndex;
@@ -296,7 +464,7 @@ export default function CorporationTaxPage() {
                 key={s.id}
                 onClick={() => setStep(s.id)}
                 className={cn(
-                  "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-brand",
+                  "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-brand",
                   active
                     ? "bg-teal text-white shadow-sm"
                     : done
@@ -304,8 +472,8 @@ export default function CorporationTaxPage() {
                     : "bg-muted text-muted-foreground hover:bg-muted/70"
                 )}
               >
-                {done && <Check className="h-3.5 w-3.5" />}
-                {i + 1}. {s.label}
+                {done && <Check className="h-3 w-3" />}
+                {s.label}
               </button>
             );
           })}
@@ -320,10 +488,11 @@ export default function CorporationTaxPage() {
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
+            {/* STEP: SETUP */}
             {step === "setup" && (
               <Card className="rounded-2xl p-5 md:p-6 space-y-6">
                 <div>
-                  <h2 className="font-heading text-lg font-semibold">Who are you filing for?</h2>
+                  <h2 className="font-heading text-lg font-semibold">Filing scope</h2>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     {FILING_SCOPES.map((f) => (
                       <button
@@ -340,9 +509,7 @@ export default function CorporationTaxPage() {
                     ))}
                   </div>
                 </div>
-
                 <Separator />
-
                 <div>
                   <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
                     <Building2 className="h-5 w-5 text-teal" /> Company details
@@ -351,19 +518,32 @@ export default function CorporationTaxPage() {
                     <CompanySearchInput
                       value={companyName}
                       onChange={setCompanyName}
-                      onSelectCompany={(c) => {
+                      onSelectCompany={async (c) => {
                         setCompanyName(c.title);
                         setCompanyNumber(c.companyNumber);
                         toast.success(`Filled from Companies House: ${c.title}`);
+                        try {
+                          const res = await fetch(`/api/companies-house/company/${c.companyNumber}`);
+                          if (!res.ok) return;
+                          const { company } = await res.json();
+                          if (company.nextAccountsPeriodStart) setPeriodFrom(company.nextAccountsPeriodStart);
+                          if (company.nextAccountsPeriodEnd) setPeriodTo(company.nextAccountsPeriodEnd);
+                          setIsFirstReturn(!company.hasFiledAccountsBefore);
+                          if (company.directors?.length) {
+                            setDirectors(company.directors.map((d: { name: string }) => ({ name: d.name, niNumber: "" })));
+                          }
+                        } catch {
+                          // Autofill is a convenience; the user can still complete these by hand.
+                        }
                       }}
                     />
                     <div className="space-y-1.5">
                       <FieldLabel box={2}>Company registration number</FieldLabel>
-                      <Input value={companyNumber} onChange={(e) => setCompanyNumber(e.target.value)} className="h-12 font-mono" />
+                      <Input value={companyNumber} readOnly className="h-12 font-mono bg-muted/50" />
                     </div>
                     {includesHmrc && (
                       <div className="space-y-1.5">
-                        <FieldLabel box={3} hint="Your 10-digit Corporation Tax Unique Taxpayer Reference, issued by HMRC when the company registered.">
+                        <FieldLabel box={3} hint="Your 10-digit Corporation Tax Unique Taxpayer Reference.">
                           UTR (Corporation Tax reference)
                         </FieldLabel>
                         <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
@@ -385,10 +565,11 @@ export default function CorporationTaxPage() {
               </Card>
             )}
 
+            {/* STEP: ACCOUNTS TYPE */}
             {step === "accounts-type" && (
               <Card className="rounded-2xl p-5 md:p-6 space-y-4">
                 <h2 className="font-heading text-lg font-semibold">Type of accounts</h2>
-                <p className="text-sm text-muted-foreground">The framework your accounts follow.</p>
+                <p className="text-sm text-muted-foreground">The financial reporting framework your accounts follow.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {ACCOUNT_TYPES.map((t) => (
                     <button
@@ -408,73 +589,202 @@ export default function CorporationTaxPage() {
                   ))}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Most small companies use FRS 105 (micro-entity) if they meet the size limits: turnover under £1m,
-                  assets under £500k, 10 or fewer employees.
+                  Most small companies use FRS 105 (micro-entity) if they meet the size limits: turnover under £632,000,
+                  assets under £316,000, 10 or fewer employees.
                 </p>
               </Card>
             )}
 
-            {step === "financials" && (
-              <div className="space-y-6">
-                <Card className="rounded-2xl p-5 md:p-6 space-y-4">
-                  <h2 className="font-heading text-lg font-semibold">Trading profit</h2>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <FieldLabel box={155} hint="Turnover less allowable trading expenses, before losses or capital allowances.">
-                        Trading profit
-                      </FieldLabel>
-                      <MoneyInput value={tradingProfit} onChange={setTradingProfit} />
-                    </div>
-                    <div className="space-y-1.5">
-                      <FieldLabel box={160} hint="Unused trading losses from previous accounting periods, carried forward against this period's profit.">
-                        Trading losses brought forward
-                      </FieldLabel>
-                      <MoneyInput value={lossesBroughtForward} onChange={setLossesBroughtForward} />
-                    </div>
-                    <div className="space-y-1.5 sm:col-span-2">
-                      <FieldLabel hint="Capital allowances on plant, machinery and other qualifying assets, reducing taxable trading profit.">
-                        Capital allowances
-                      </FieldLabel>
-                      <MoneyInput value={capitalAllowances} onChange={setCapitalAllowances} />
-                    </div>
-                  </div>
-                  <div className="flex justify-between rounded-lg bg-muted/60 px-4 py-2.5 text-sm">
-                    <span className="flex items-center gap-1.5 text-muted-foreground">Net trading profit <BoxBadge n={165} /></span>
-                    <span className="font-mono font-medium">{formatCurrency(netTradingProfit)}</span>
-                  </div>
-                </Card>
-
-                <Card className="rounded-2xl p-5 md:p-6 space-y-4">
-                  <h2 className="font-heading text-lg font-semibold">Other income</h2>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <FieldLabel box={190}>Income from UK land and property</FieldLabel>
-                      <MoneyInput value={propertyIncome} onChange={setPropertyIncome} />
-                    </div>
-                    <div className="space-y-1.5">
-                      <FieldLabel box={205} hint="Net chargeable gains on the disposal of company assets during this period.">
-                        Chargeable gains
-                      </FieldLabel>
-                      <MoneyInput value={chargeableGains} onChange={setChargeableGains} />
-                    </div>
-                  </div>
-                </Card>
-              </div>
-            )}
-
-            {step === "adjustments" && (
-              <Card className="rounded-2xl p-5 md:p-6 space-y-5">
-                <h2 className="font-heading text-lg font-semibold">Adjustments</h2>
-                <p className="text-sm text-muted-foreground">Items that change your taxable profit or tax rate.</p>
+            {/* STEP: TURNOVER & TRADING */}
+            {step === "turnover" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
+                  <Calculator className="h-5 w-5 text-teal" /> Turnover and trading profit
+                </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <FieldLabel box={225} hint="Donations made to UK charities under Gift Aid, deducted from profits before tax.">
-                      Charitable donations
+                    <FieldLabel box={145} hint="Total revenue from trading activities for the period.">
+                      Total turnover from trade
+                    </FieldLabel>
+                    <MoneyInput value={turnover} onChange={setTurnover} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={155} hint="Turnover less allowable trading expenses, before losses or capital allowances.">
+                      Trading profit
+                    </FieldLabel>
+                    <MoneyInput value={tradingProfit} onChange={setTradingProfit} />
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <FieldLabel box={160} hint="Unused trading losses from previous accounting periods, to set against this period's trading profit.">
+                      Trading losses brought forward
+                    </FieldLabel>
+                    <MoneyInput value={lossesBroughtForward} onChange={setLossesBroughtForward} />
+                  </div>
+                </div>
+              </Card>
+            )}
+
+            {/* STEP: CAPITAL ALLOWANCES */}
+            {step === "capital-allowances" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
+                  <Calculator className="h-5 w-5 text-teal" /> Capital allowances
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Tax relief on qualifying capital expenditure. Enter 0 for any category that does not apply.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={690} hint="Annual Investment Allowance: 100% first-year relief on qualifying plant and machinery, up to £1,000,000 per year.">
+                      Annual Investment Allowance (AIA)
+                    </FieldLabel>
+                    <MoneyInput value={aiaAmount} onChange={setAiaAmount} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={710} hint="Writing-down allowance on the main pool at 18% reducing balance.">
+                      WDA: main pool (18%)
+                    </FieldLabel>
+                    <MoneyInput value={wdaMainPool} onChange={setWdaMainPool} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={700} hint="Writing-down allowance on the special rate pool at 6% reducing balance. Includes long-life assets, integral features, thermal insulation.">
+                      WDA: special rate pool (6%)
+                    </FieldLabel>
+                    <MoneyInput value={wdaSpecialRate} onChange={setWdaSpecialRate} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={730} hint="First-year allowances at 100% on qualifying expenditure such as zero-emission cars, electric charge points.">
+                      First-year allowances (FYA)
+                    </FieldLabel>
+                    <MoneyInput value={fyaAmount} onChange={setFyaAmount} />
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <FieldLabel box={711} hint="Structures and buildings allowance: 3% straight-line on qualifying non-residential construction costs.">
+                      Structures and buildings allowance (SBA)
+                    </FieldLabel>
+                    <MoneyInput value={sbaAmount} onChange={setSbaAmount} />
+                  </div>
+                </div>
+                <div className="flex justify-between rounded-lg bg-muted/60 px-4 py-2.5 text-sm">
+                  <span className="text-muted-foreground">Total capital allowances</span>
+                  <span className="font-mono font-medium">{formatCurrency(totalCapitalAllowances)}</span>
+                </div>
+                <div className="flex justify-between rounded-lg bg-teal/10 px-4 py-2.5 text-sm font-semibold text-teal">
+                  <span className="flex items-center gap-1.5">Net trading profit <BoxBadge n={165} /></span>
+                  <span className="font-mono">{formatCurrency(netTradingProfit)}</span>
+                </div>
+              </Card>
+            )}
+
+            {/* STEP: OTHER INCOME */}
+            {step === "other-income" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold">Other income</h2>
+                <p className="text-sm text-muted-foreground">Non-trading income received by the company during this period.</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={170} hint="Interest from bank/building society accounts and profits from non-trading loan relationships.">
+                      Bank interest and loan relationship profits
+                    </FieldLabel>
+                    <MoneyInput value={bankInterest} onChange={setBankInterest} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={175} hint="Annual payments received that are not otherwise charged to Corporation Tax.">
+                      Annual payments not otherwise charged
+                    </FieldLabel>
+                    <MoneyInput value={annualPayments} onChange={setAnnualPayments} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={190}>Income from UK land and property</FieldLabel>
+                    <MoneyInput value={propertyIncome} onChange={setPropertyIncome} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={180} hint="Dividends from non-UK resident companies that are not exempt under the dividend exemption rules.">
+                      Non-exempt dividends
+                    </FieldLabel>
+                    <MoneyInput value={nonExemptDividends} onChange={setNonExemptDividends} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={195} hint="Non-trading gains on intangible fixed assets (e.g. goodwill, patents, trademarks).">
+                      Non-trading gains on intangible fixed assets
+                    </FieldLabel>
+                    <MoneyInput value={nonTradingGainsIntangibles} onChange={setNonTradingGainsIntangibles} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={205} hint="Any other taxable income not falling under any of the categories above.">
+                      Other income
+                    </FieldLabel>
+                    <MoneyInput value={otherIncome} onChange={setOtherIncome} />
+                  </div>
+                </div>
+                <div className="flex justify-between rounded-lg bg-muted/60 px-4 py-2.5 text-sm">
+                  <span className="text-muted-foreground">Total other income</span>
+                  <span className="font-mono font-medium">{formatCurrency(totalOtherIncome)}</span>
+                </div>
+              </Card>
+            )}
+
+            {/* STEP: CHARGEABLE GAINS */}
+            {step === "gains" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold">Chargeable gains</h2>
+                <p className="text-sm text-muted-foreground">Gains and losses on the disposal of company assets.</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={210} hint="Total chargeable gains before deducting any allowable losses.">
+                      Gross chargeable gains
+                    </FieldLabel>
+                    <MoneyInput value={grossChargeableGains} onChange={setGrossChargeableGains} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={215} hint="Allowable capital losses including any losses brought forward from previous periods.">
+                      Allowable losses (including brought forward)
+                    </FieldLabel>
+                    <MoneyInput value={allowableLosses} onChange={setAllowableLosses} />
+                  </div>
+                </div>
+                <div className="flex justify-between rounded-lg bg-muted/60 px-4 py-2.5 text-sm">
+                  <span className="flex items-center gap-1.5 text-muted-foreground">Net chargeable gains <BoxBadge n={220} /></span>
+                  <span className="font-mono font-medium">{formatCurrency(netChargeableGains)}</span>
+                </div>
+              </Card>
+            )}
+
+            {/* STEP: DEDUCTIONS */}
+            {step === "deductions" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-5">
+                <h2 className="font-heading text-lg font-semibold">Deductions and reliefs</h2>
+                <p className="text-sm text-muted-foreground">Items that reduce your taxable profit or change your tax rate.</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={305} hint="Donations to UK charities under Gift Aid.">
+                      Qualifying charitable donations
                     </FieldLabel>
                     <MoneyInput value={charitableDonations} onChange={setCharitableDonations} />
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel hint="Companies under common control share the small-profits and main-rate thresholds between them. Enter 0 if this company has no associated companies.">
+                    <FieldLabel box={245} hint="Expenses of managing investments, if the company is an investment company.">
+                      Management expenses
+                    </FieldLabel>
+                    <MoneyInput value={managementExpenses} onChange={setManagementExpenses} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={310} hint="Group relief surrendered to this company by another group member.">
+                      Group relief claimed
+                    </FieldLabel>
+                    <MoneyInput value={groupReliefClaimed} onChange={setGroupReliefClaimed} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel hint="Trading losses carried back to an earlier accounting period.">
+                      Loss carry-back
+                    </FieldLabel>
+                    <MoneyInput value={lossCarryBack} onChange={setLossCarryBack} />
+                  </div>
+                </div>
+                <Separator />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={326} hint="Companies under common control share the small-profits and main-rate thresholds. Enter 0 if none.">
                       Number of associated companies
                     </FieldLabel>
                     <Input
@@ -484,43 +794,141 @@ export default function CorporationTaxPage() {
                       className="h-12 font-mono"
                     />
                   </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={620} hint="Exempt ABGH dividends received from non-group companies. These do not increase your tax but affect the marginal relief calculation.">
+                      Exempt dividends (for augmented profits)
+                    </FieldLabel>
+                    <MoneyInput value={exemptDividends} onChange={setExemptDividends} />
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <FieldLabel box={515} hint="Income tax deducted at source from the company's income (e.g. tax deducted from bank interest).">
+                      Income tax deducted from gross income
+                    </FieldLabel>
+                    <MoneyInput value={incomeTaxDeducted} onChange={setIncomeTaxDeducted} />
+                  </div>
                 </div>
-                <p className="text-xs text-muted-foreground">Most companies don&apos;t need anything else here.</p>
               </Card>
             )}
 
+            {/* STEP: R&D RELIEF */}
+            {step === "rd-relief" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
+                  <FlaskConical className="h-5 w-5 text-teal" /> R&D tax relief
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  If your company has carried out qualifying research and development, you may claim enhanced expenditure
+                  or an R&D tax credit under the merged scheme (from 1 April 2024).
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <FieldLabel box={660} hint="The enhanced amount of qualifying R&D expenditure (the additional deduction, not the base cost).">
+                      R&D enhanced expenditure
+                    </FieldLabel>
+                    <MoneyInput value={rdEnhancedExpenditure} onChange={setRdEnhancedExpenditure} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <FieldLabel box={530} hint="Payable R&D tax credit. For loss-making companies, this is the amount repayable by HMRC.">
+                      R&D tax credit
+                    </FieldLabel>
+                    <MoneyInput value={rdTaxCredit} onChange={setRdTaxCredit} />
+                  </div>
+                </div>
+                <p className="flex items-start gap-1.5 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
+                  <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                  Leave both fields at 0 if the company has not carried out R&D. Most small companies do not claim this relief.
+                </p>
+              </Card>
+            )}
+
+            {/* STEP: DIRECTORS */}
+            {step === "directors" && (
+              <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
+                  <Users className="h-5 w-5 text-teal" /> Company directors
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  At least one director is required. The director&apos;s name will appear on the accounts filed with Companies House.
+                </p>
+                <div className="space-y-3">
+                  {directors.map((d, i) => (
+                    <div key={i} className="flex gap-3 items-end">
+                      <div className="flex-1 space-y-1.5">
+                        <Label>Director name {i === 0 && <span className="text-destructive">*</span>}</Label>
+                        <Input
+                          value={d.name}
+                          onChange={(e) => updateDirector(i, "name", e.target.value)}
+                          placeholder="Full name"
+                          className="h-12"
+                        />
+                      </div>
+                      <div className="flex-1 space-y-1.5">
+                        <Label>NI number (optional)</Label>
+                        <Input
+                          value={d.niNumber}
+                          onChange={(e) => updateDirector(i, "niNumber", e.target.value)}
+                          placeholder="e.g. AB123456C"
+                          className="h-12 font-mono"
+                        />
+                      </div>
+                      {directors.length > 1 && (
+                        <Button variant="ghost" size="icon" onClick={() => removeDirector(i)} className="h-12 w-12 shrink-0 text-destructive">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <Button variant="outline" onClick={addDirector} className="gap-2">
+                  <Plus className="h-4 w-4" /> Add another director
+                </Button>
+              </Card>
+            )}
+
+            {/* STEP: TAX SUMMARY */}
             {step === "summary" && (
               <Card className="rounded-2xl p-5 md:p-6 space-y-4">
                 <h2 className="font-heading text-lg font-semibold">Tax summary</h2>
-                <p className="text-sm text-muted-foreground">What you owe and how it&apos;s worked out.</p>
+                <p className="text-sm text-muted-foreground">Full Corporation Tax computation based on the figures you entered.</p>
                 <div className="space-y-2.5 text-sm">
-                  <div className="flex justify-between"><span className="text-muted-foreground">Net trading profit</span><span className="font-mono">{formatCurrency(netTradingProfit)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Property income + chargeable gains</span><span className="font-mono">{formatCurrency((parseFloat(propertyIncome) || 0) + (parseFloat(chargeableGains) || 0))}</span></div>
-                  <div className="flex items-center justify-between"><span className="flex items-center gap-1.5 text-muted-foreground">Profits before donations <BoxBadge n={235} /></span><span className="font-mono">{formatCurrency(profitsBeforeDonations)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Charitable donations</span><span className="font-mono">-{formatCurrency(parseFloat(charitableDonations) || 0)}</span></div>
+                  <SummaryRow label="Net trading profit" value={netTradingProfit} box={165} />
+                  <SummaryRow label="Other income" value={totalOtherIncome} />
+                  <SummaryRow label="Net chargeable gains" value={netChargeableGains} box={220} />
                   <Separator />
-                  <div className="flex items-center justify-between"><span className="flex items-center gap-1.5 font-medium">Profits chargeable to Corporation Tax <BoxBadge n={315} /></span><span className="font-mono font-semibold">{formatCurrency(profitsChargeable)}</span></div>
+                  <SummaryRow label="Profits before deductions" value={profitsBeforeDonations} box={300} bold />
+                  {p(charitableDonations) > 0 && <SummaryRow label="Qualifying donations" value={p(charitableDonations)} box={305} negative />}
+                  {p(managementExpenses) > 0 && <SummaryRow label="Management expenses" value={p(managementExpenses)} box={245} negative />}
+                  {p(groupReliefClaimed) > 0 && <SummaryRow label="Group relief claimed" value={p(groupReliefClaimed)} box={310} negative />}
+                  {p(lossCarryBack) > 0 && <SummaryRow label="Loss carry-back" value={p(lossCarryBack)} negative />}
                   <Separator />
-                  <div className="flex items-center justify-between"><span className="flex items-center gap-1.5 text-muted-foreground">Tax at main rate (25%) <BoxBadge n={430} /></span><span className="font-mono">{formatCurrency(taxCalc.taxAtMainRate)}</span></div>
-                  {taxCalc.band === "marginal" && (
-                    <div className="flex items-center justify-between"><span className="flex items-center gap-1.5 text-muted-foreground">Marginal relief <BoxBadge n={435} /></span><span className="font-mono">-{formatCurrency(taxCalc.marginalRelief)}</span></div>
-                  )}
-                  <div className="flex items-center justify-between text-base"><span className="flex items-center gap-1.5 font-medium">Corporation tax chargeable <BoxBadge n={440} /></span><span className="font-mono font-bold">{formatCurrency(taxCalc.taxDue)}</span></div>
+                  <SummaryRow label="Profits chargeable to Corporation Tax" value={profitsChargeable} box={315} bold />
+                  <Separator />
+                  <SummaryRow label="Tax at main rate (25%)" value={taxCalc.taxAtMainRate} box={430} />
+                  {taxCalc.marginalRelief > 0 && <SummaryRow label={taxCalc.band === "small" ? "Relief to small profits rate (19%)" : "Marginal relief"} value={taxCalc.marginalRelief} box={435} negative />}
+                  <SummaryRow label="Corporation Tax chargeable" value={taxCalc.taxDue} box={440} bold />
+                  {p(incomeTaxDeducted) > 0 && <SummaryRow label="Income tax deducted at source" value={p(incomeTaxDeducted)} box={515} negative />}
+                  {p(rdTaxCredit) > 0 && <SummaryRow label="R&D tax credit" value={p(rdTaxCredit)} box={530} negative />}
+                  <Separator />
+                  <div className="flex items-center justify-between text-base">
+                    <span className="flex items-center gap-1.5 font-medium">Corporation Tax payable <BoxBadge n={525} /></span>
+                    <span className="font-mono text-lg font-bold">{formatCurrency(ctPayable)}</span>
+                  </div>
                 </div>
                 <p className="flex items-start gap-1.5 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
                   <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                   {taxCalc.band === "small" && "Profits are within the small profits rate band (19%)."}
-                  {taxCalc.band === "marginal" && `Profits fall between the small profits and main rate thresholds (£${taxCalc.lowerLimit.toLocaleString("en-GB")} - £${taxCalc.upperLimit.toLocaleString("en-GB")} at your associated company count), so marginal relief applies.`}
-                  {taxCalc.band === "main" && "Profits exceed the main rate threshold, so the full 25% main rate applies."}
+                  {taxCalc.band === "marginal" && `Profits fall between the lower and upper thresholds (£${taxCalc.lowerLimit.toLocaleString("en-GB")} - £${taxCalc.upperLimit.toLocaleString("en-GB")}), so marginal relief applies.`}
+                  {taxCalc.band === "main" && "Profits exceed the upper threshold, so the full 25% main rate applies."}
                   {taxCalc.band === "none" && "No Corporation Tax is due on a nil or negative chargeable profit."}
                 </p>
               </Card>
             )}
 
+            {/* STEP: ACCOUNTS (balance sheet + upload) */}
             {step === "accounts" && (
               <div className="space-y-6">
                 <Card className="rounded-2xl p-5 md:p-6 space-y-4">
-                  <h2 className="font-heading text-lg font-semibold">Balance sheet at the year end</h2>
+                  <h2 className="font-heading text-lg font-semibold">Balance sheet at the period end</h2>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label>Total assets</Label>
@@ -541,22 +949,27 @@ export default function CorporationTaxPage() {
                   <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
                     <Upload className="h-5 w-5 text-teal" /> Prepared accounts (optional)
                   </h2>
+                  <p className="text-sm text-muted-foreground">
+                    If you have iXBRL-tagged accounts prepared by your accountant, upload them here. Otherwise TaxCorn
+                    will generate the accounts and tax computation documents automatically for HMRC.
+                  </p>
                   <label className="flex min-h-[100px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border p-6 text-center hover:border-teal transition-colors">
                     <Upload className="h-6 w-6 text-muted-foreground" />
                     <span className="text-sm text-muted-foreground">
-                      {fileName ? <span className="font-medium text-foreground">{fileName}</span> : "Upload iXBRL accounts, or leave blank to use the figures above"}
+                      {fileName ? <span className="font-medium text-foreground">{fileName}</span> : "Upload iXBRL accounts (.html, .xhtml) or leave blank"}
                     </span>
-                    <input type="file" accept="application/pdf,.xml,.xbrl" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)} />
+                    <input type="file" accept=".html,.xhtml,.xml,.xbrl" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)} />
                   </label>
                   {includesCh && (
                     <p className="text-xs text-muted-foreground">
-                      These figures form the accounts filed to Companies House alongside your Confirmation Statement.
+                      These figures will form the accounts filed to Companies House alongside your return.
                     </p>
                   )}
                 </Card>
               </div>
             )}
 
+            {/* STEP: REVIEW & SUBMIT */}
             {step === "review" && (
               <div className="space-y-6">
                 <Card className="rounded-2xl p-5 md:p-6 space-y-4">
@@ -581,7 +994,7 @@ export default function CorporationTaxPage() {
                   <Card className="rounded-2xl p-5 md:p-6 space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
-                        <Lock className="h-5 w-5 text-teal" /> HMRC submission credentials
+                        <Lock className="h-5 w-5 text-teal" /> HMRC Government Gateway credentials
                       </h2>
                       {!hmrcCt600Live && (
                         <span className="rounded-full bg-[var(--info)]/10 px-2.5 py-0.5 text-xs font-medium text-[var(--info)]">
@@ -592,16 +1005,22 @@ export default function CorporationTaxPage() {
                     <div className="grid gap-4 sm:grid-cols-3">
                       <div className="space-y-1.5">
                         <Label>HMRC UTR</Label>
-                        <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
+                        <Input value={utrNumber} readOnly className="h-12 font-mono bg-muted/50" />
                       </div>
                       <div className="space-y-1.5">
                         <Label>Government Gateway User ID</Label>
-                        <Input placeholder="Enter" className="h-12" />
+                        <Input value={gatewayUserId} onChange={(e) => setGatewayUserId(e.target.value)} placeholder="Enter" className="h-12" />
                       </div>
                       <div className="space-y-1.5">
                         <Label>Government Gateway Password</Label>
                         <div className="relative">
-                          <Input type={showPassword ? "text" : "password"} placeholder="Enter" className="h-12 pr-10" />
+                          <Input
+                            type={showPassword ? "text" : "password"}
+                            value={gatewayPassword}
+                            onChange={(e) => setGatewayPassword(e.target.value)}
+                            placeholder="Enter"
+                            className="h-12 pr-10"
+                          />
                           <button
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
@@ -614,8 +1033,8 @@ export default function CorporationTaxPage() {
                     </div>
                     <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 mt-0.5 text-forest" />
-                      Sent directly to HMRC over an encrypted connection to submit this return. TaxCorn does not
-                      store your Government Gateway password.
+                      Your Government Gateway credentials are sent directly to HMRC over an encrypted connection.
+                      TaxCorn does not store your password.
                     </p>
                   </Card>
                 )}
@@ -626,13 +1045,13 @@ export default function CorporationTaxPage() {
                       <h2 className="font-heading text-base font-semibold">Companies House: Confirmation Statement</h2>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {chFiled
-                          ? `Confirmation Statement filed. Reference: ${chFiled}`
-                          : `File your Confirmation Statement for company ${companyNumber}.`}
+                          ? "Confirmation Statement saved. It will be sent once the live Companies House connection is enabled."
+                          : `Prepare your Confirmation Statement for company ${companyNumber}. Your accounts are filed with the Submit button below.`}
                       </p>
                     </div>
                     {chFiled ? (
                       <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--forest)]">
-                        <CheckCircle2 className="h-4 w-4" /> Filed
+                        <CheckCircle2 className="h-4 w-4" /> Saved
                       </span>
                     ) : (
                       <Button
@@ -641,7 +1060,7 @@ export default function CorporationTaxPage() {
                         onClick={handleFileCompaniesHouse}
                         className="min-h-[44px] gap-2 border-[var(--link)]/40 text-[var(--link)] hover:bg-[var(--link)]/10"
                       >
-                        <Landmark className="h-4 w-4" /> {chFiling ? "Filing…" : "File Confirmation Statement"}
+                        <Landmark className="h-4 w-4" /> {chFiling ? "Saving..." : "Save Confirmation Statement"}
                       </Button>
                     )}
                   </Card>
@@ -651,6 +1070,7 @@ export default function CorporationTaxPage() {
           </motion.div>
         </AnimatePresence>
 
+        {/* Navigation */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <Button variant="outline" onClick={goBack} disabled={stepIndex === 0} className="min-h-[48px] gap-2">
             <ArrowLeft className="h-4 w-4" /> Back
@@ -670,7 +1090,13 @@ export default function CorporationTaxPage() {
               className="btn-sweep min-h-[52px] px-8 rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold gap-2 transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
             >
               <FileCheck2 className="h-4 w-4" />
-              {submitting ? "Submitting…" : hmrcCt600Live ? "File a CT600 Return" : "Save CT600 Return"}
+              {submitting
+                ? "Submitting..."
+                : !includesHmrc
+                ? "Save Accounts for Companies House"
+                : hmrcCt600Live
+                ? "Submit CT600 to HMRC"
+                : "Save CT600 Return"}
             </Button>
           )}
         </div>
@@ -679,22 +1105,39 @@ export default function CorporationTaxPage() {
       {/* Live summary sidebar */}
       <Card className="h-fit rounded-2xl p-5 space-y-4 shadow-sm lg:sticky lg:top-20">
         <h2 className="font-heading text-base font-semibold flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-forest" /> Corporation tax estimate
+          <ShieldCheck className="h-4 w-4 text-forest" /> {includesHmrc ? "Corporation Tax estimate" : "Accounts summary"}
         </h2>
+        {!includesHmrc && (
+          <div className="space-y-2 text-sm">
+            <div className="flex justify-between"><span className="text-muted-foreground">Total assets</span><span className="font-mono">{formatCurrency(p(assets))}</span></div>
+            <div className="flex justify-between"><span className="text-muted-foreground">Total liabilities</span><span className="font-mono">{formatCurrency(p(liabilities))}</span></div>
+            <Separator />
+            <div className="flex justify-between font-medium"><span>Net assets</span><span className="font-mono">{formatCurrency(equity)}</span></div>
+          </div>
+        )}
+        {includesHmrc && (
+        <>
         <div className="rounded-xl bg-teal/10 p-4 text-center">
-          <p className="text-xs text-muted-foreground">Based on current rates</p>
-          <p className="mt-1 font-mono text-3xl font-bold text-teal">{formatCurrency(taxCalc.taxDue)}</p>
+          <p className="text-xs text-muted-foreground">CT payable</p>
+          <p className="mt-1 font-mono text-3xl font-bold text-teal">{formatCurrency(ctPayable)}</p>
         </div>
         <div className="space-y-2 text-sm">
+          <div className="flex justify-between"><span className="text-muted-foreground">Turnover</span><span className="font-mono">{formatCurrency(p(turnover))}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">Net trading profit</span><span className="font-mono">{formatCurrency(netTradingProfit)}</span></div>
-          <div className="flex justify-between"><span className="text-muted-foreground">Other income</span><span className="font-mono">{formatCurrency((parseFloat(propertyIncome) || 0) + (parseFloat(chargeableGains) || 0))}</span></div>
+          <div className="flex justify-between"><span className="text-muted-foreground">Other income + gains</span><span className="font-mono">{formatCurrency(totalOtherIncome + netChargeableGains)}</span></div>
           <Separator />
           <div className="flex justify-between font-medium"><span>Chargeable profit</span><span className="font-mono">{formatCurrency(profitsChargeable)}</span></div>
+          <div className="flex justify-between"><span className="text-muted-foreground">Tax chargeable</span><span className="font-mono">{formatCurrency(taxCalc.taxDue)}</span></div>
+          {(p(incomeTaxDeducted) > 0 || p(rdTaxCredit) > 0) && (
+            <div className="flex justify-between"><span className="text-muted-foreground">Less: reliefs</span><span className="font-mono">-{formatCurrency(p(incomeTaxDeducted) + p(rdTaxCredit))}</span></div>
+          )}
         </div>
+        </>
+        )}
         <p className="text-xs text-muted-foreground">
-          Filing scope: <span className="font-medium text-foreground">{FILING_SCOPES.find((f) => f.id === filingScope)?.title}</span>
+          Scope: <span className="font-medium text-foreground">{FILING_SCOPES.find((f) => f.id === filingScope)?.title}</span>
         </p>
-        <p className="text-xs text-muted-foreground">{ct600Price ?? "£49.99"} + VAT per filing, no subscription required.</p>
+        <p className="text-xs text-muted-foreground">{ct600Price ?? "£49.99"} + VAT per filing.</p>
       </Card>
     </div>
   );

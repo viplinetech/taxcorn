@@ -211,41 +211,69 @@ model CT600Filing {
   // Accounts basis for the figures below
   accountsType         CT600AccountsType @default(MICRO_ENTITY)
 
+  // Box 145: turnover
+  turnover             Decimal           @default(0)
+
   // Trading profits (Box 155 trading profit, Box 160 losses b/f, Box 165 net)
   tradingProfit        Decimal           @default(0)
   lossesBroughtForward Decimal           @default(0)
   capitalAllowances    Decimal           @default(0)
   netTradingProfit     Decimal           @default(0)
 
-  // Other income (Box 190 property income, Box 205 chargeable gains)
-  propertyIncome       Decimal           @default(0)
-  chargeableGains      Decimal           @default(0)
+  // Capital allowances breakdown
+  aiaAmount            Decimal           @default(0)
+  wdaMainPool          Decimal           @default(0)
+  wdaSpecialRate       Decimal           @default(0)
+  fyaAmount            Decimal           @default(0)
+  sbaAmount            Decimal           @default(0)
 
-  // Box 235: profits before qualifying donations
-  profitsBeforeDonations Decimal         @default(0)
-  // Box 225: qualifying charitable donations
-  charitableDonations  Decimal           @default(0)
-  // Box 315: profits chargeable to Corporation Tax (PCTCT)
-  profitsChargeable    Decimal           @default(0)
+  // Other income
+  bankInterest         Decimal           @default(0) // Box 170
+  annualPayments       Decimal           @default(0) // Box 175
+  propertyIncome       Decimal           @default(0) // Box 190
+  nonExemptDividends   Decimal           @default(0) // Box 180
+  nonTradingGainsIntangibles Decimal     @default(0) // Box 195
+  otherIncome          Decimal           @default(0) // Box 205
+  chargeableGains      Decimal           @default(0) // Box 220 (net)
+  grossChargeableGains Decimal           @default(0) // Box 210
+  allowableLosses      Decimal           @default(0) // Box 215
 
-  // Tax calculation (marginal relief applies between the small-profits and main
-  // rate thresholds, which divide by 1 + associatedCompanies)
-  associatedCompanies  Int               @default(0)
-  // Box 430: tax at the main rate before relief
-  taxAtMainRate        Decimal           @default(0)
-  // Box 435: marginal relief
-  marginalRelief       Decimal           @default(0)
-  // Box 440: Corporation Tax chargeable
-  taxDue               Decimal           @default(0)
+  // Deductions and reliefs
+  charitableDonations  Decimal           @default(0) // Box 305
+  managementExpenses   Decimal           @default(0) // Box 245
+  rdEnhancedExpenditure Decimal          @default(0) // Box 660
+  rdTaxCredit          Decimal           @default(0) // Box 530
+  lossCarryBack        Decimal           @default(0)
+  groupReliefClaimed   Decimal           @default(0) // Box 310
 
-  // Balance sheet at the accounting period end, for the accounts filed alongside
+  // Derived totals
+  profitsBeforeDonations Decimal         @default(0) // Box 300
+  profitsChargeable    Decimal           @default(0) // Box 315
+
+  // Tax calculation
+  associatedCompanies  Int               @default(0) // Box 326
+  exemptDividends      Decimal           @default(0) // Box 510 (for augmented profits)
+  taxAtMainRate        Decimal           @default(0) // Box 430
+  marginalRelief       Decimal           @default(0) // Box 435
+  taxDue               Decimal           @default(0) // Box 440
+  incomeTaxDeducted    Decimal           @default(0) // Box 515
+  ctPayable            Decimal           @default(0) // Box 525
+
+  // Balance sheet
   totalAssets          Decimal           @default(0)
   totalLiabilities     Decimal           @default(0)
+
+  // Directors (JSON array of {name, niNumber?})
+  directors            Json              @default("[]")
 
   accountsFileName     String?
 
   status                FilingStatus @default(DRAFT)
   hmrcReference         String?
+  // Set once HMRC acknowledges a submission; used to poll for the final result.
+  hmrcCorrelationId     String?
+  hmrcPollUrl           String?
+  hmrcErrors            Json?
   stripePaymentId       String?
   submittedAt           DateTime?
   createdAt              DateTime     @default(now())

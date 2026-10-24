@@ -18,7 +18,7 @@ const MARGINAL_RELIEF_FRACTION = 3 / 200;
 const LOWER_LIMIT_BASE = 50_000;
 const UPPER_LIMIT_BASE = 250_000;
 
-export function computeCorporationTax(profitsChargeable: number, associatedCompanies: number) {
+export function computeCorporationTax(profitsChargeable: number, associatedCompanies: number, exemptDividends = 0) {
   const divisor = 1 + Math.max(0, associatedCompanies);
   const lowerLimit = LOWER_LIMIT_BASE / divisor;
   const upperLimit = UPPER_LIMIT_BASE / divisor;
@@ -28,8 +28,10 @@ export function computeCorporationTax(profitsChargeable: number, associatedCompa
   }
 
   if (profitsChargeable <= lowerLimit) {
+    // HMRC presents the small profits rate as Box 430 at 25% less relief in Box 435.
     const taxDue = Math.round(profitsChargeable * SMALL_PROFITS_RATE);
-    return { taxAtMainRate: taxDue, marginalRelief: 0, taxDue, lowerLimit, upperLimit, band: "small" as const };
+    const taxAtMainRate = Math.round(profitsChargeable * MAIN_RATE);
+    return { taxAtMainRate, marginalRelief: taxAtMainRate - taxDue, taxDue, lowerLimit, upperLimit, band: "small" as const };
   }
 
   const taxAtMainRate = profitsChargeable * MAIN_RATE;
@@ -42,7 +44,7 @@ export function computeCorporationTax(profitsChargeable: number, associatedCompa
   // Marginal band. augmentedProfits = profitsChargeable here (see file note above);
   // kept as its own variable so the formula still reads correctly if exempt
   // distributions are added as an input later.
-  const augmentedProfits = profitsChargeable;
+  const augmentedProfits = profitsChargeable + exemptDividends;
   const marginalRelief = (upperLimit - augmentedProfits) * (profitsChargeable / augmentedProfits) * MARGINAL_RELIEF_FRACTION;
   const taxDue = Math.round(taxAtMainRate - marginalRelief);
   return {
