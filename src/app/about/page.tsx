@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { COMPANY, registeredOfficeOneLine } from "@/lib/company-info";
 import { getTranslations } from "next-intl/server";
 import { Heart, Target, Users, ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/shared/public-header";
@@ -84,11 +85,9 @@ export default async function AboutPage() {
             <div className="mt-10 rounded-2xl border border-border bg-premium-panel px-6 py-5 text-center shadow-sm">
               <p className="text-sm text-muted-foreground">
                 TaxCorn is a product of{" "}
-                <span className="font-semibold text-navy dark:text-white">
-                  Unicorn Consulting Group Ltd.
-                </span>
-                , a company registered in England and Wales (company no. 12986940). Registered office:
-                27 Old Gloucester Street, London, WC1N 3AX, United Kingdom.
+                <span className="font-semibold text-navy dark:text-white">{COMPANY.legalName}</span>
+                , a company registered in {COMPANY.jurisdiction} (company no. {COMPANY.companyNumber}). Registered
+                office: {registeredOfficeOneLine}.
               </p>
             </div>
           </Reveal>

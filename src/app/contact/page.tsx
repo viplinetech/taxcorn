@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Mail, LifeBuoy, Clock } from "lucide-react";
+import { Mail, LifeBuoy, Clock, Building2 } from "lucide-react";
+import { COMPANY, registeredOfficeOneLine } from "@/lib/company-info";
 import { PublicHeader } from "@/components/shared/public-header";
 import { PublicFooter } from "@/components/shared/public-footer";
 import { ContactForm } from "./contact-form";
@@ -57,6 +58,28 @@ export default async function ContactPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-8 rounded-2xl border border-border bg-premium-panel p-5 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/10">
+                    <Building2 className="h-5 w-5 text-teal" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-base font-semibold text-navy dark:text-white">
+                      Company details
+                    </h3>
+                    <address className="mt-1 text-sm not-italic leading-relaxed text-muted-foreground">
+                      <span className="font-medium text-foreground">{COMPANY.legalName}</span>
+                      <br />
+                      Trading as {COMPANY.tradingName}
+                      <br />
+                      Registered in {COMPANY.jurisdiction}, company no. {COMPANY.companyNumber}
+                      <br />
+                      Registered office: {registeredOfficeOneLine}
+                    </address>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="lg:col-span-3">
