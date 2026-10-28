@@ -40,9 +40,10 @@ function submissionUrl(): string {
   return process.env.HMRC_CT_SUBMISSION_URL || (isLive() ? LIVE_URL : TEST_URL);
 }
 
-// Test-in-Live traffic uses the -TIL class even against the live service.
+// Recognition testing against the External Test Service uses the plain class with
+// GatewayTest=1. Set HMRC_CT_TIL=true only for Test-in-Live runs (-TIL suffix).
 function messageClass(): string {
-  return isLive() ? "HMRC-CT-CT600" : "HMRC-CT-CT600-TIL";
+  return process.env.HMRC_CT_TIL === "true" ? "HMRC-CT-CT600-TIL" : "HMRC-CT-CT600";
 }
 
 function esc(s: string): string {
