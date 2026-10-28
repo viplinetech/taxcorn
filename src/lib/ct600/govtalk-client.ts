@@ -84,7 +84,11 @@ function requireVendorId(): string {
 }
 
 export function buildSubmissionEnvelope(data: CT600Data, credentials: GovTalkCredentials): string {
-  const irEnvelope = buildIRenvelope(data, generateTaxComputationIxbrl(data), generateAccountsIxbrl(data));
+  const irEnvelope = buildIRenvelope(
+    data,
+    data.computationsIxbrl ?? generateTaxComputationIxbrl(data),
+    data.accountsIxbrl ?? generateAccountsIxbrl(data)
+  );
   const mark = computeIRmark(irEnvelope.replace(IRMARK_PLACEHOLDER, ""));
   const body = irEnvelope.replace(IRMARK_PLACEHOLDER, `<IRmark Type="generic">${mark}</IRmark>`);
 
@@ -132,7 +136,13 @@ async function postXml(url: string, xml: string): Promise<{ status: number; text
 }
 
 function parse(xml: string) {
-  const doc = new DOMParser({ onError: () => {} }).parseFromString(xml, "text/xml");
+  // Malformed XML (e.g. an HTML error page from a gateway) must not throw out of the route.
+  let doc: ReturnType<DOMParser["parseFromString"]>;
+  try {
+    doc = new DOMParser({ onError: () => {} }).parseFromString(xml, "text/xml");
+  } catch {
+    doc = new DOMParser().parseFromString("<empty/>", "text/xml");
+  }
   const all = (name: string) => Array.from(doc.getElementsByTagName("*")).filter((n) => n.localName === name);
   const first = (name: string) => all(name)[0]?.textContent?.trim() || undefined;
   return { all, first };

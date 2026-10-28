@@ -267,6 +267,7 @@ model CT600Filing {
   directors            Json              @default("[]")
 
   accountsFileName     String?
+  computationsFileName String?
 
   status                FilingStatus @default(DRAFT)
   hmrcReference         String?

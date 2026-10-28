@@ -7,6 +7,7 @@ import { logAudit } from "@/lib/audit";
 import { computeCorporationTax } from "@/lib/corporation-tax-calc";
 import { submitCT600ToHmrc } from "@/lib/ct600/govtalk-client";
 import type { CT600Data } from "@/lib/ct600/types";
+import { validateIxbrl } from "@/lib/ct600/ixbrl-validate";
 
 const directorSchema = z.object({
   name: z.string().min(1),
@@ -57,6 +58,9 @@ const submitSchema = z.object({
   totalLiabilities: z.number(),
   directors: z.array(directorSchema).min(1),
   accountsFileName: z.string().optional(),
+  computationsFileName: z.string().optional(),
+  accountsIxbrl: z.string().optional(),
+  computationsIxbrl: z.string().optional(),
 
   gatewayUserId: z.string().optional(),
   gatewayPassword: z.string().optional(),
@@ -78,6 +82,14 @@ export async function POST(request: Request) {
   }
   if (d.filingScope !== "HMRC_ONLY" && !d.companyNumber) {
     return NextResponse.json({ error: "A company number is required to file with Companies House." }, { status: 400 });
+  }
+
+  const uploadErrors = [
+    ...(d.accountsIxbrl ? validateIxbrl(d.accountsIxbrl, "The accounts file", d.companyNumber).errors : []),
+    ...(d.computationsIxbrl ? validateIxbrl(d.computationsIxbrl, "The tax computation file", d.utr).errors : []),
+  ];
+  if (uploadErrors.length) {
+    return NextResponse.json({ error: uploadErrors[0], errors: uploadErrors }, { status: 400 });
   }
 
   const periodStart = new Date(d.accountingPeriodFrom + "T00:00:00Z");
@@ -160,6 +172,7 @@ export async function POST(request: Request) {
       totalLiabilities: d.totalLiabilities,
       directors: d.directors,
       accountsFileName: d.accountsFileName || null,
+      computationsFileName: d.computationsFileName || null,
       status: "DRAFT",
     },
   });
@@ -178,6 +191,17 @@ export async function POST(request: Request) {
             code: "UNSUPPORTED",
             message:
               "Group relief and R&D claims need the CT600C / CT600L supplementary pages, which can't be filed through TaxCorn yet. Remove those claims or file this return another way.",
+          },
+        ],
+      };
+    } else if (!d.accountsIxbrl || !d.computationsIxbrl) {
+      submission = {
+        ok: false,
+        errors: [
+          {
+            code: "IXBRL_REQUIRED",
+            message:
+              "HMRC requires your accounts and tax computation as iXBRL files. Upload both on the Accounts step; your accountant or accounts software can export them.",
           },
         ],
       };

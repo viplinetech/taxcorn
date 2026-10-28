@@ -144,6 +144,42 @@ function SummaryRow({ label, value, box, bold, negative }: { label: string; valu
   );
 }
 
+function IxbrlUpload({
+  label,
+  fileName,
+  onLoaded,
+}: {
+  label: string;
+  fileName: string | null;
+  onLoaded: (name: string, content: string) => void;
+}) {
+  async function handle(file: File | undefined) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(`${label} must be under 5MB.`);
+      return;
+    }
+    const content = await file.text();
+    if (!content.includes("inlineXBRL")) {
+      toast.error(`${file.name} doesn't look like an iXBRL file. Export it as iXBRL (XHTML) from your accounts software.`);
+      return;
+    }
+    onLoaded(file.name, content);
+    toast.success(`${label} attached.`);
+  }
+
+  return (
+    <label className="flex min-h-[110px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border p-4 text-center transition-colors hover:border-teal">
+      <Upload className="h-5 w-5 text-muted-foreground" />
+      <span className="text-sm font-medium text-foreground">{label}</span>
+      <span className="break-all text-xs text-muted-foreground">
+        {fileName ? <span className="font-medium text-forest">{fileName}</span> : "Upload .html / .xhtml"}
+      </span>
+      <input type="file" accept=".html,.xhtml,.xml" className="hidden" onChange={(e) => handle(e.target.files?.[0])} />
+    </label>
+  );
+}
+
 export default function CorporationTaxPage() {
   const [step, setStep] = useState<StepId>("setup");
   const [filingScope, setFilingScope] = useState<(typeof FILING_SCOPES)[number]["id"]>("HMRC_ONLY");
@@ -203,6 +239,9 @@ export default function CorporationTaxPage() {
 
   // Accounts & review
   const [fileName, setFileName] = useState<string | null>(null);
+  const [accountsIxbrl, setAccountsIxbrl] = useState<string | null>(null);
+  const [computationsFileName, setComputationsFileName] = useState<string | null>(null);
+  const [computationsIxbrl, setComputationsIxbrl] = useState<string | null>(null);
   const [assets, setAssets] = useState("");
   const [liabilities, setLiabilities] = useState("");
   const [declared, setDeclared] = useState(false);
@@ -333,6 +372,9 @@ export default function CorporationTaxPage() {
         totalLiabilities: p(liabilities),
         directors: directors.filter((d) => d.name.trim()),
         accountsFileName: fileName || undefined,
+        computationsFileName: computationsFileName || undefined,
+        accountsIxbrl: accountsIxbrl || undefined,
+        computationsIxbrl: computationsIxbrl || undefined,
         gatewayUserId: gatewayUserId || undefined,
         gatewayPassword: gatewayPassword || undefined,
       }),
@@ -945,24 +987,38 @@ export default function CorporationTaxPage() {
                   </div>
                 </Card>
 
-                <Card className="rounded-2xl p-5 md:p-6 space-y-3">
+                <Card className="rounded-2xl p-5 md:p-6 space-y-4">
                   <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
-                    <Upload className="h-5 w-5 text-teal" /> Prepared accounts (optional)
+                    <Upload className="h-5 w-5 text-teal" /> iXBRL filing documents
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    If you have iXBRL-tagged accounts prepared by your accountant, upload them here. Otherwise TaxCorn
-                    will generate the accounts and tax computation documents automatically for HMRC.
+                    {includesHmrc
+                      ? "HMRC requires your statutory accounts and your tax computation as iXBRL files. Your accountant or accounts software can export them. Both are required to file with HMRC."
+                      : "Upload your statutory accounts as an iXBRL file."}
                   </p>
-                  <label className="flex min-h-[100px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border p-6 text-center hover:border-teal transition-colors">
-                    <Upload className="h-6 w-6 text-muted-foreground" />
-                    <span className="text-sm text-muted-foreground">
-                      {fileName ? <span className="font-medium text-foreground">{fileName}</span> : "Upload iXBRL accounts (.html, .xhtml) or leave blank"}
-                    </span>
-                    <input type="file" accept=".html,.xhtml,.xml,.xbrl" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)} />
-                  </label>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <IxbrlUpload
+                      label="Statutory accounts"
+                      fileName={fileName}
+                      onLoaded={(name, content) => {
+                        setFileName(name);
+                        setAccountsIxbrl(content);
+                      }}
+                    />
+                    {includesHmrc && (
+                      <IxbrlUpload
+                        label="Tax computation"
+                        fileName={computationsFileName}
+                        onLoaded={(name, content) => {
+                          setComputationsFileName(name);
+                          setComputationsIxbrl(content);
+                        }}
+                      />
+                    )}
+                  </div>
                   {includesCh && (
                     <p className="text-xs text-muted-foreground">
-                      These figures will form the accounts filed to Companies House alongside your return.
+                      The accounts file is also what is filed to Companies House.
                     </p>
                   )}
                 </Card>

@@ -1,0 +1,1 @@
+ALTER TABLE "CT600Filing" ADD COLUMN IF NOT EXISTS "computationsFileName" TEXT;

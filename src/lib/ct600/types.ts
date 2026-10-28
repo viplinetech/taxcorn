@@ -57,6 +57,10 @@ export interface CT600Data {
   totalLiabilities: number;
 
   accountsFileName?: string;
+  // Accountant-prepared iXBRL documents. When present they are attached to the HMRC
+  // submission instead of the generated placeholders.
+  accountsIxbrl?: string;
+  computationsIxbrl?: string;
 
   declarantName: string; // Box 975
   declarantStatus: string; // Box 985
