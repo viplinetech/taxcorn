@@ -27,6 +27,7 @@ const mtdQuarterSchema = z.object({
 
 const patchSchema = z.object({
   siteIndexable: z.boolean().optional(),
+  pricingVisible: z.boolean().optional(),
   supportEmail: z.string().email().max(200).optional(),
   companyLegalText: z.string().min(1).max(1000).optional(),
   mtdCalendar: z
@@ -62,9 +63,13 @@ export async function PATCH(request: Request) {
       ? data.siteIndexable
         ? "SITE_CRAWLING_ENABLED"
         : "SITE_CRAWLING_DISABLED"
-      : data.mtdCalendar !== undefined
-        ? "MTD_CALENDAR_UPDATED"
-        : "SITE_SETTINGS_UPDATED";
+      : data.pricingVisible !== undefined
+        ? data.pricingVisible
+          ? "PRICING_SHOWN"
+          : "PRICING_HIDDEN"
+        : data.mtdCalendar !== undefined
+          ? "MTD_CALENDAR_UPDATED"
+          : "SITE_SETTINGS_UPDATED";
 
   await logAudit({
     userId: session.user.id,

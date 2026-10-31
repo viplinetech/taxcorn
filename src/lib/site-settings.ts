@@ -15,6 +15,7 @@ export async function getSiteSettings() {
     faviconUrl: settings?.faviconUrl ?? null,
     ogImageUrl: settings?.ogImageUrl ?? null,
     siteIndexable: settings?.siteIndexable ?? true,
+    pricingVisible: settings?.pricingVisible ?? false,
     supportEmail: settings?.supportEmail ?? FALLBACK_SUPPORT_EMAIL,
     companyLegalText: settings?.companyLegalText ?? FALLBACK_LEGAL_TEXT,
     mtdCalendar: (settings?.mtdCalendar as unknown as MtdCalendar | null) ?? null,

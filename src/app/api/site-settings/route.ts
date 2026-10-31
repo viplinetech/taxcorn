@@ -5,6 +5,6 @@ import { getSiteSettings } from "@/lib/site-settings";
 // visitor - used by client components (e.g. the global error boundary) that can't call
 // a server component's getSiteSettings() directly.
 export async function GET() {
-  const { supportEmail, companyLegalText } = await getSiteSettings();
-  return NextResponse.json({ supportEmail, companyLegalText });
+  const { supportEmail, companyLegalText, pricingVisible } = await getSiteSettings();
+  return NextResponse.json({ supportEmail, companyLegalText, pricingVisible });
 }

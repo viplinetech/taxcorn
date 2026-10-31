@@ -346,6 +346,10 @@ model SiteSettings {
   // (robots.txt Disallow: / plus a sitewide noindex meta tag). Defaults to true -
   // crawlable - since that's the normal state for a live marketing site.
   siteIndexable   Boolean  @default(true)
+  // When false, public pages (homepage, pricing page, meta descriptions) show "Pricing
+  // coming soon" instead of actual figures. Defaults to false - pricing isn't finalised
+  // yet - flip on once real prices are set in /taxcornbackoffice/pricing.
+  pricingVisible  Boolean  @default(false)
   // Site-wide contact/legal details shown on the Contact page, footer and error pages.
   // Nullable so existing rows keep working without a migration data-fix; callers fall
   // back to the historical hardcoded values when null (see src/lib/site-settings.ts).

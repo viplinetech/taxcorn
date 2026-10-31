@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Upload, Globe, EyeOff, ShieldCheck, Mail, ScrollText, Save, CalendarDays, ImageIcon, Share2 } from "lucide-react";
+import { Upload, Globe, EyeOff, ShieldCheck, Mail, ScrollText, Save, CalendarDays, ImageIcon, Share2, Tag } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import type { MtdCalendar } from "@/lib/site-settings";
 export default function BackOfficeSettings() {
   const branding = useBranding();
   const [indexable, setIndexable] = useState(true);
+  const [pricingVisible, setPricingVisible] = useState(false);
   const [uploading, setUploading] = useState<"light" | "dark" | "favicon" | "og" | null>(null);
   const [loadedIndexable, setLoadedIndexable] = useState(false);
   const [logoUrls, setLogoUrls] = useState<{
@@ -41,6 +42,7 @@ export default function BackOfficeSettings() {
       .then((data) => {
         if (!data) return;
         setIndexable(data.siteIndexable);
+        setPricingVisible(data.pricingVisible ?? false);
         setSupportEmail(data.supportEmail ?? "");
         setCompanyLegalText(data.companyLegalText ?? "");
         setCalendar(data.mtdCalendar ?? null);
@@ -62,6 +64,21 @@ export default function BackOfficeSettings() {
       return;
     }
     toast.success(next ? "Site is now crawlable by search engines." : "Site is now hidden from search engines.");
+  }
+
+  async function togglePricingVisible(next: boolean) {
+    setPricingVisible(next);
+    const res = await fetch("/api/staff/site-settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pricingVisible: next }),
+    });
+    if (!res.ok) {
+      setPricingVisible(!next);
+      toast.error("Couldn't update pricing visibility.");
+      return;
+    }
+    toast.success(next ? "Pricing is now shown publicly." : "Pricing is now hidden - showing \"Coming soon\" instead.");
   }
 
   async function saveContactInfo() {
@@ -168,6 +185,26 @@ export default function BackOfficeSettings() {
             </div>
           </div>
           <Switch checked={indexable} onCheckedChange={toggleIndexable} disabled={!loadedIndexable} />
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Pricing visibility</h2>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <Tag className={`h-5 w-5 mt-0.5 ${pricingVisible ? "text-[var(--forest)]" : "text-[var(--info)]"}`} />
+            <div>
+              <p className="text-sm font-medium">
+                {pricingVisible ? "Pricing is shown publicly" : "Pricing is hidden (\"Coming soon\")"}
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground max-w-md">
+                While off, the homepage and pricing page show &quot;Coming soon&quot; instead of figures, and prices
+                are left out of page descriptions. Turn this on once real prices are finalised in{" "}
+                <a href="/taxcornbackoffice/pricing" className="underline">Pricing</a>.
+              </p>
+            </div>
+          </div>
+          <Switch checked={pricingVisible} onCheckedChange={togglePricingVisible} disabled={!loadedIndexable} />
         </div>
       </section>
 

@@ -17,12 +17,15 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { SectionGlow } from "@/components/shared/section-glow";
 import { getPricingPlans, PLAN_KEYS, formatPrice } from "@/lib/pricing";
 import { getPublishedFaqs } from "@/lib/faqs";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const plans = await getPricingPlans();
+  const [plans, { pricingVisible }] = await Promise.all([getPricingPlans(), getSiteSettings()]);
   return {
     title: "Pricing | TaxCorn",
-    description: `Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing. From ${formatPrice(plans.vat.price)}/year, no card required to start, 30-day money-back guarantee.`,
+    description: pricingVisible
+      ? `Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing. From ${formatPrice(plans.vat.price)}/year, no card required to start, 30-day money-back guarantee.`
+      : "Honest, transparent pricing for VAT, Income Tax and Corporation Tax filing, coming soon. No card required to start.",
   };
 }
 
@@ -48,7 +51,11 @@ const COMPARISON_VALUES: (boolean | "priority")[][] = [
 
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
-  const [plans, faqs] = await Promise.all([getPricingPlans(), getPublishedFaqs("pricing")]);
+  const [plans, faqs, { pricingVisible }] = await Promise.all([
+    getPricingPlans(),
+    getPublishedFaqs("pricing"),
+    getSiteSettings(),
+  ]);
 
   const planHeaders = PLAN_KEYS.map((key) => t(`plans.${key}.name`));
 
@@ -97,12 +104,18 @@ export default async function PricingPage() {
                     </h3>
                     <p className="text-sm text-muted-foreground">{t(`plans.${key}.desc`)}</p>
                     <div className="flex items-baseline gap-1">
-                      <span className="font-mono text-3xl font-bold text-navy dark:text-white">
-                        {formatPrice(plan.price)}
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        /{plan.period === "year" ? "year" : "filing"}
-                      </span>
+                      {pricingVisible ? (
+                        <>
+                          <span className="font-mono text-3xl font-bold text-navy dark:text-white">
+                            {formatPrice(plan.price)}
+                          </span>
+                          <span className="text-sm text-muted-foreground">
+                            /{plan.period === "year" ? "year" : "filing"}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="font-mono text-xl font-bold text-navy dark:text-white">Coming soon</span>
+                      )}
                     </div>
                     <ul className="flex flex-1 flex-col gap-2.5">
                       {features.map((f) => (
@@ -133,12 +146,14 @@ export default async function PricingPage() {
             })}
           </RevealGroup>
 
-          <div className="mx-auto mt-10 flex max-w-6xl justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-forest/10 px-5 py-2 text-sm font-medium text-forest">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {t("guarantee")}
-            </span>
-          </div>
+          {pricingVisible && (
+            <div className="mx-auto mt-10 flex max-w-6xl justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-forest/10 px-5 py-2 text-sm font-medium text-forest">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                {t("guarantee")}
+              </span>
+            </div>
+          )}
         </section>
 
         {/* Comparison table */}

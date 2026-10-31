@@ -256,6 +256,7 @@ export default function CorporationTaxPage() {
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [ct600Price, setCt600Price] = useState<string | null>(null);
+  const [pricingVisible, setPricingVisible] = useState(false);
 
   useEffect(() => {
     fetch("/api/pricing")
@@ -263,6 +264,10 @@ export default function CorporationTaxPage() {
       .then((data) => {
         if (data?.plans?.ct600) setCt600Price(`£${Number(data.plans.ct600.price).toFixed(2)}`);
       })
+      .catch(() => {});
+    fetch("/api/site-settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setPricingVisible(Boolean(data?.pricingVisible)))
       .catch(() => {});
   }, []);
 
@@ -1193,7 +1198,9 @@ export default function CorporationTaxPage() {
         <p className="text-xs text-muted-foreground">
           Scope: <span className="font-medium text-foreground">{FILING_SCOPES.find((f) => f.id === filingScope)?.title}</span>
         </p>
-        <p className="text-xs text-muted-foreground">{ct600Price ?? "£49.99"} + VAT per filing.</p>
+        <p className="text-xs text-muted-foreground">
+          {pricingVisible ? `${ct600Price ?? "£49.99"} + VAT per filing.` : "Filing fee to be confirmed before you submit."}
+        </p>
       </Card>
     </div>
   );

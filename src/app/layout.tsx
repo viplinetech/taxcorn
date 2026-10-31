@@ -28,13 +28,15 @@ const jetbrainsMono = JetBrains_Mono({
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk").replace(/\/$/, "");
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [{ siteIndexable, faviconUrl, ogImageUrl }, plans] = await Promise.all([
-    getSiteSettings().catch(() => ({ siteIndexable: true, faviconUrl: null, ogImageUrl: null })),
+  const [{ siteIndexable, pricingVisible, faviconUrl, ogImageUrl }, plans] = await Promise.all([
+    getSiteSettings().catch(() => ({ siteIndexable: true, pricingVisible: false, faviconUrl: null, ogImageUrl: null })),
     getPricingPlans().catch(() => null),
   ]);
-  const priceText = plans ? formatPricePeriod(plans.vat, "short") : "£19.99/yr";
   const title = "TaxCorn | File Your UK Taxes in Minutes";
-  const description = `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Software built for Making Tax Digital, from ${priceText}.`;
+  const description =
+    pricingVisible && plans
+      ? `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Software built for Making Tax Digital, from ${formatPricePeriod(plans.vat, "short")}.`
+      : "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Software built for Making Tax Digital.";
 
   return {
     // Required for the relative image URLs below to resolve to absolute ones - social

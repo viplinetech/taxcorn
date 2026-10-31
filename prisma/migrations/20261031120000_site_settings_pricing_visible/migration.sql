@@ -1,0 +1,1 @@
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "pricingVisible" BOOLEAN NOT NULL DEFAULT false;

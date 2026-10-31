@@ -37,12 +37,15 @@ import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 import { getPricingPlans, formatPricePeriod } from "@/lib/pricing";
 import { getPublishedTestimonials } from "@/lib/testimonials";
 import { getPublishedFaqs } from "@/lib/faqs";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const plans = await getPricingPlans();
+  const [plans, { pricingVisible }] = await Promise.all([getPricingPlans(), getSiteSettings()]);
   return {
     title: "TaxCorn | File Your UK Taxes in Minutes",
-    description: `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. From ${formatPricePeriod(plans.vat, "short")}, built for Making Tax Digital, no card required to start.`,
+    description: pricingVisible
+      ? `The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. From ${formatPricePeriod(plans.vat, "short")}, built for Making Tax Digital, no card required to start.`
+      : "The smarter, simpler way to file VAT, Income Tax and Corporation Tax directly to HMRC. Built for Making Tax Digital, no card required to start.",
   };
 }
 
@@ -109,10 +112,11 @@ const accentMap: Record<string, { bg: string; text: string; ring: string }> = {
 
 export default async function Home() {
   const t = await getTranslations("home");
-  const [plans, testimonials, faqs] = await Promise.all([
+  const [plans, testimonials, faqs, { pricingVisible }] = await Promise.all([
     getPricingPlans(),
     getPublishedTestimonials(),
     getPublishedFaqs("home"),
+    getSiteSettings(),
   ]);
 
   return (
@@ -223,8 +227,9 @@ export default async function Home() {
                           ))}
                         </ul>
                         <p className={`mt-auto font-mono text-sm font-semibold ${accent.text}`}>
-                          {plans[service.planKey].period === "filing" ? "" : "from "}
-                          {formatPricePeriod(plans[service.planKey], "short")}
+                          {pricingVisible
+                            ? `${plans[service.planKey].period === "filing" ? "" : "from "}${formatPricePeriod(plans[service.planKey], "short")}`
+                            : "Pricing coming soon"}
                         </p>
                       </CardContent>
                     </Card>
