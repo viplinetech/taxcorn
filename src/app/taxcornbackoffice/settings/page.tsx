@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Upload, Globe, EyeOff, ShieldCheck, Mail, ScrollText, Save, CalendarDays } from "lucide-react";
+import { Upload, Globe, EyeOff, ShieldCheck, Mail, ScrollText, Save, CalendarDays, ImageIcon, Share2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -15,11 +15,18 @@ import type { MtdCalendar } from "@/lib/site-settings";
 export default function BackOfficeSettings() {
   const branding = useBranding();
   const [indexable, setIndexable] = useState(true);
-  const [uploading, setUploading] = useState<"light" | "dark" | null>(null);
+  const [uploading, setUploading] = useState<"light" | "dark" | "favicon" | "og" | null>(null);
   const [loadedIndexable, setLoadedIndexable] = useState(false);
-  const [logoUrls, setLogoUrls] = useState({
+  const [logoUrls, setLogoUrls] = useState<{
+    light: string | null;
+    dark: string | null;
+    favicon: string | null;
+    og: string | null;
+  }>({
     light: branding.lightLogoUrl,
     dark: branding.darkLogoUrl,
+    favicon: null,
+    og: null,
   });
   const [supportEmail, setSupportEmail] = useState("");
   const [companyLegalText, setCompanyLegalText] = useState("");
@@ -37,6 +44,7 @@ export default function BackOfficeSettings() {
         setSupportEmail(data.supportEmail ?? "");
         setCompanyLegalText(data.companyLegalText ?? "");
         setCalendar(data.mtdCalendar ?? null);
+        setLogoUrls((prev) => ({ ...prev, favicon: data.faviconUrl ?? null, og: data.ogImageUrl ?? null }));
       })
       .finally(() => setLoadedIndexable(true));
   }, []);
@@ -99,9 +107,19 @@ export default function BackOfficeSettings() {
     toast.success("MTD deadline calendar updated.");
   }
 
-  async function handleUpload(variant: "light" | "dark", file: File) {
+  const VARIANT_LABEL: Record<"light" | "dark" | "favicon" | "og", string> = {
+    light: "Light logo",
+    dark: "Dark logo",
+    favicon: "Favicon",
+    og: "Social share image",
+  };
+
+  async function handleUpload(variant: "light" | "dark" | "favicon" | "og", file: File) {
+    const previousUrl = logoUrls[variant];
     setUploading(variant);
     // Show the picked file instantly, before the network round-trip even resolves.
+    // (For favicon/og this preview is the raw upload, not yet resized/converted -
+    // the real processed version replaces it once the upload response comes back.)
     const objectUrl = URL.createObjectURL(file);
     setLogoUrls((prev) => ({ ...prev, [variant]: objectUrl }));
 
@@ -113,13 +131,13 @@ export default function BackOfficeSettings() {
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       toast.error(body.error ?? "Upload failed.");
-      setLogoUrls((prev) => ({ ...prev, [variant]: variant === "light" ? branding.lightLogoUrl : branding.darkLogoUrl }));
+      setLogoUrls((prev) => ({ ...prev, [variant]: previousUrl }));
       return;
     }
     const { url } = await res.json();
     URL.revokeObjectURL(objectUrl);
     setLogoUrls((prev) => ({ ...prev, [variant]: url }));
-    toast.success(`${variant === "light" ? "Light" : "Dark"} logo updated.`);
+    toast.success(`${VARIANT_LABEL[variant]} updated.`);
   }
 
   return (
@@ -169,7 +187,59 @@ export default function BackOfficeSettings() {
             onSelect={(file) => handleUpload("dark", file)}
           />
         </div>
-        <p className="text-xs text-muted-foreground/70">PNG, SVG or WEBP, under 2MB. Leave blank to keep the text wordmark.</p>
+        <p className="text-xs text-muted-foreground/70">PNG, SVG or WEBP, under 5MB. Leave blank to keep the text wordmark.</p>
+      </section>
+
+      <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-5">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+          <ImageIcon className="h-4 w-4" /> Favicon
+        </h2>
+        <p className="text-xs text-muted-foreground max-w-md">
+          The icon shown in browser tabs, bookmarks and mobile home-screen shortcuts. Upload a square image, ideally
+          512x512 or larger - it's automatically resized and converted for you, so any reasonable image works.
+        </p>
+        <div className="max-w-[220px]">
+          <LogoUploader
+            label="Favicon"
+            currentUrl={logoUrls.favicon}
+            uploading={uploading === "favicon"}
+            onSelect={(file) => handleUpload("favicon", file)}
+            accept="image/png,image/svg+xml,image/webp,image/jpeg"
+            square
+          />
+        </div>
+        {!logoUrls.favicon && (
+          <p className="text-xs text-muted-foreground/70">
+            No favicon uploaded yet - the site is currently showing Next.js's generic default icon, not a TaxCorn one.
+          </p>
+        )}
+      </section>
+
+      <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-5">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+          <Share2 className="h-4 w-4" /> Social share image (Open Graph)
+        </h2>
+        <p className="text-xs text-muted-foreground max-w-md">
+          The preview image shown when a TaxCorn link is shared on WhatsApp, LinkedIn, X/Twitter, Facebook, Slack or
+          iMessage. Upload any image, ideally wide (landscape) and at least 1200x630 - it's automatically cropped and
+          resized to the exact size every platform expects.
+        </p>
+        <div className="max-w-[320px]">
+          <LogoUploader
+            label="Social share image"
+            currentUrl={logoUrls.og}
+            uploading={uploading === "og"}
+            onSelect={(file) => handleUpload("og", file)}
+            accept="image/png,image/webp,image/jpeg"
+            wide
+          />
+        </div>
+        {!logoUrls.og && (
+          <p className="text-xs text-muted-foreground/70">
+            No social share image uploaded yet - shared links currently show no preview image on WhatsApp, LinkedIn,
+            Twitter/X etc.
+          </p>
+        )}
       </section>
 
       <section className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
@@ -265,32 +335,38 @@ function LogoUploader({
   currentUrl,
   uploading,
   onSelect,
+  accept = "image/png,image/svg+xml,image/webp",
+  square = false,
+  wide = false,
 }: {
   label: string;
   currentUrl: string | null;
   uploading: boolean;
   onSelect: (file: File) => void;
+  accept?: string;
+  square?: boolean;
+  wide?: boolean;
 }) {
   return (
     <div className="space-y-2">
       <Label className="text-foreground/90">{label}</Label>
       <div
-        className={`flex h-28 items-center justify-center rounded-xl border-2 border-dashed p-4 ${
-          currentUrl ? "border-border bg-black/20" : "border-border"
-        }`}
+        className={`flex items-center justify-center rounded-xl border-2 border-dashed p-4 ${
+          square ? "aspect-square h-28" : wide ? "aspect-[1200/630] h-auto w-full" : "h-28"
+        } ${currentUrl ? "border-border bg-black/20" : "border-border"}`}
       >
         {currentUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={currentUrl} alt={label} className="max-h-16 max-w-full object-contain" />
+          <img src={currentUrl} alt={label} className="max-h-full max-w-full object-contain" />
         ) : (
-          <span className="text-xs text-muted-foreground/70">No logo uploaded</span>
+          <span className="text-xs text-muted-foreground/70">No image uploaded</span>
         )}
       </div>
       <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border text-sm text-foreground/90 hover:bg-muted">
         <Upload className="h-4 w-4" /> {uploading ? "Uploading…" : "Upload"}
         <input
           type="file"
-          accept="image/png,image/svg+xml,image/webp"
+          accept={accept}
           className="hidden"
           onChange={(e) => e.target.files?.[0] && onSelect(e.target.files[0])}
         />

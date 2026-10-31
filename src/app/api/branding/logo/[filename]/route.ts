@@ -8,13 +8,15 @@ const CONTENT_TYPES: Record<string, string> = {
   png: "image/png",
   svg: "image/svg+xml",
   webp: "image/webp",
+  jpg: "image/jpeg",
+  ico: "image/x-icon",
 };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ filename: string }> }) {
   const { filename } = await params;
 
   // Reject anything that isn't a plain filename we generated ourselves (no path traversal).
-  if (!/^[a-z]+-\d+\.(png|svg|webp)$/.test(filename)) {
+  if (!/^[a-z]+-\d+\.(png|svg|webp|jpg|ico)$/.test(filename)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 

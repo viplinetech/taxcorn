@@ -1,0 +1,2 @@
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "faviconUrl" TEXT;
+ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ogImageUrl" TEXT;

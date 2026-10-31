@@ -334,6 +334,14 @@ model SiteSettings {
   id              String   @id @default("default")
   lightLogoUrl    String?
   darkLogoUrl     String?
+  // Browser tab icon. Served via an explicit <link rel="icon"> in metadata (see
+  // generateMetadata in layout.tsx), which browsers prefer over the static
+  // src/app/favicon.ico convention, so this takes effect without a rebuild.
+  faviconUrl      String?
+  // Social share preview image (Open Graph / Twitter Card) - what shows up when the
+  // site is linked on WhatsApp, LinkedIn, X/Twitter, Facebook, iMessage, Slack etc.
+  // Stored pre-processed to the 1200x630 size those platforms expect.
+  ogImageUrl      String?
   // When false, the whole public site asks search engines not to crawl or index it
   // (robots.txt Disallow: / plus a sitewide noindex meta tag). Defaults to true -
   // crawlable - since that's the normal state for a live marketing site.

@@ -12,6 +12,8 @@ export async function getSiteSettings() {
   return {
     lightLogoUrl: settings?.lightLogoUrl ?? null,
     darkLogoUrl: settings?.darkLogoUrl ?? null,
+    faviconUrl: settings?.faviconUrl ?? null,
+    ogImageUrl: settings?.ogImageUrl ?? null,
     siteIndexable: settings?.siteIndexable ?? true,
     supportEmail: settings?.supportEmail ?? FALLBACK_SUPPORT_EMAIL,
     companyLegalText: settings?.companyLegalText ?? FALLBACK_LEGAL_TEXT,
