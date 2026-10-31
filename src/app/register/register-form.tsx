@@ -155,7 +155,9 @@ export function RegisterForm() {
           <div className="flex items-start gap-2">
             <Checkbox id="agreeTerms" checked={agreeTerms} onCheckedChange={(c) => setAgreeTerms(!!c)} className="mt-0.5" />
             <Label htmlFor="agreeTerms" className="text-sm font-normal leading-snug text-muted-foreground">
-              I agree to the Terms of Service and Privacy Policy
+              I agree to the{" "}
+              <Link href="/terms" target="_blank" className="text-teal underline">Terms of Service</Link> and{" "}
+              <Link href="/privacy" target="_blank" className="text-teal underline">Privacy Policy</Link>
             </Label>
           </div>
           {errors.agreeTerms && <p className="text-sm text-destructive">{errors.agreeTerms}</p>}

@@ -39,7 +39,7 @@ export async function PublicFooter() {
       title: t("columns.company.title"),
       links: [
         { label: t("columns.company.about"), href: "/about" },
-        { label: t("columns.company.security"), href: "/about" },
+        { label: t("columns.company.security"), href: "/security" },
       ],
     },
   ];

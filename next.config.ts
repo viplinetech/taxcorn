@@ -18,7 +18,30 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self)" },
   // Legacy XSS filter header; kept for older browsers even though modern ones ignore it in favour of CSP.
   { key: "X-XSS-Protection", value: "1; mode=block" },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy() },
 ];
+
+// Next.js injects inline scripts for hydration, so script-src needs 'unsafe-inline' unless a
+// per-request nonce is wired through. The policy still blocks third-party scripts (only
+// Cloudflare Turnstile is allowed), framing, plugins, base-tag hijacking and form posts to
+// other origins. 'unsafe-eval' is added only in development for React's debugging tools.
+function contentSecurityPolicy(): string {
+  const dev = process.env.NODE_ENV !== "production";
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    `connect-src 'self' https://challenges.cloudflare.com${dev ? " ws: http:" : ""}`,
+    "frame-src https://challenges.cloudflare.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(dev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+}
 
 const nextConfig: NextConfig = {
   async headers() {

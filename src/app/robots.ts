@@ -15,7 +15,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       allow: "/",
       disallow: ["/dashboard", "/taxcornbackoffice", "/api"],
     },
-    // No sitemap.xml exists yet - add one and reference it here once it does,
-    // rather than pointing crawlers at a 404.
+    sitemap: `${(process.env.NEXTAUTH_URL || "https://taxcorn.co.uk").replace(/\/$/, "")}/sitemap.xml`,
   };
 }
