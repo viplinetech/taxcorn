@@ -22,6 +22,22 @@ export function LegalPage({ title, intro, children }: { title: string; intro?: s
   );
 }
 
+// Shown once at the foot of every legal page. Not a disclaimer that the content is
+// unreliable - it is a thorough, UK-specific draft - just an honest note that no
+// in-house or AI-assisted drafting substitutes for a solicitor's sign-off before it is
+// relied on in a dispute.
+export function LegalReviewNotice() {
+  return (
+    <p className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+      This page was prepared to reflect how {" "}
+      <span className="font-medium text-foreground">TaxCorn</span> actually operates and current UK law, including
+      the UK GDPR, the Data Protection Act 2018, the Consumer Rights Act 2015 and the Consumer Contracts Regulations
+      2013. It has not been reviewed by a practising solicitor. We recommend independent legal review before relying
+      on it in a dispute, and we will update this page if that review calls for changes.
+    </p>
+  );
+}
+
 export function LegalSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24">

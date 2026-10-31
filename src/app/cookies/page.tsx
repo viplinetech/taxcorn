@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPANY } from "@/lib/company-info";
 import { getSiteSettings } from "@/lib/site-settings";
-import { LegalPage, LegalSection } from "@/components/shared/legal-page";
+import { LegalPage, LegalSection, LegalReviewNotice } from "@/components/shared/legal-page";
 
 export const metadata: Metadata = {
   title: "Cookie Policy | TaxCorn",
@@ -79,9 +79,12 @@ export default async function CookiesPage() {
           </table>
         </div>
         <p>
-          Because these are strictly necessary or settings you choose, UK law does not require your consent before we
-          set them. If we ever add analytics or marketing cookies, we will ask for your consent first and update this
-          page.
+          Under the Privacy and Electronic Communications Regulations 2003 (PECR), consent is not required for cookies
+          that are strictly necessary to provide a service you have asked for, such as keeping you signed in, or for
+          cookies that merely remember a preference you have set. Because every cookie listed above falls into one of
+          those categories, UK law does not require us to ask for your consent before setting them. If we ever add
+          analytics, advertising or other non-essential cookies, we will ask for your consent through a cookie banner
+          before setting them and will update this page to describe them.
         </p>
       </LegalSection>
 
@@ -98,6 +101,8 @@ export default async function CookiesPage() {
           <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
         </p>
       </LegalSection>
+
+      <LegalReviewNotice />
     </LegalPage>
   );
 }

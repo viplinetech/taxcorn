@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/site-settings";
-import { LegalPage, LegalSection } from "@/components/shared/legal-page";
+import { LegalPage, LegalSection, LegalReviewNotice } from "@/components/shared/legal-page";
 
 export const metadata: Metadata = {
   title: "Security | TaxCorn",
@@ -68,6 +68,8 @@ export default async function SecurityPage() {
           testing. We will acknowledge reports promptly.
         </p>
       </LegalSection>
+
+      <LegalReviewNotice />
     </LegalPage>
   );
 }
