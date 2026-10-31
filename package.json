@@ -51,6 +51,10 @@
     "xml-crypto": "^6.4.0",
     "zod": "^4.4.3"
   },
+  "overrides": {
+    "cookie": "^0.7.0",
+    "@auth/core": "0.41.3"
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
