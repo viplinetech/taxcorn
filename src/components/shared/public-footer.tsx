@@ -21,9 +21,8 @@ export async function PublicFooter() {
     {
       title: t("columns.support.title"),
       links: [
-        { label: t("columns.support.helpCentre"), href: "/contact" },
+        { label: t("columns.support.helpCentre"), href: "/help" },
         { label: t("columns.support.contact"), href: "/contact" },
-        { label: t("columns.support.systemStatus"), href: "/contact" },
       ],
     },
     {
