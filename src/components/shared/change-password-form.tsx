@@ -49,8 +49,9 @@ export function ChangePasswordForm() {
     setErrors({});
   }
 
+  // method="post" fallback - see login/page.tsx for why this matters here.
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} method="post" className="space-y-4" noValidate>
       <div className="space-y-1.5">
         <Label>Current password</Label>
         <Input

@@ -78,7 +78,12 @@ export default function LoginPage() {
             <SloganBadge className="mt-4" />
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+          {/* method="post" is a fallback, not the real submit path (handleSubmit below
+              intercepts and calls next-auth's signIn()). It matters only if the page's
+              JS fails to load/hydrate: without it, a browser defaults a plain <form> to
+              GET, which would put the email and password straight into the URL - visible
+              in browser history and every access log between here and the server. */}
+          <form onSubmit={handleSubmit(onSubmit)} method="post" className="mt-8 space-y-5" noValidate>
             <div>
               <Label htmlFor="email">{t("emailLabel")}</Label>
               <Input

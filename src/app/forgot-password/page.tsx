@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {t("subtitle")}
                 </p>
-                <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+                <form onSubmit={handleSubmit(onSubmit)} method="post" className="mt-6 space-y-4" noValidate>
                   <div>
                     <Label htmlFor="email">{t("emailLabel")}</Label>
                     <Input

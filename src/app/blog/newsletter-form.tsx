@@ -31,7 +31,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form className="mt-6 flex w-full max-w-md flex-col gap-3 sm:flex-row" onSubmit={handleSubmit}>
+    <form className="mt-6 flex w-full max-w-md flex-col gap-3 sm:flex-row" onSubmit={handleSubmit} method="post">
       <Input
         type="email"
         name="email"

@@ -97,7 +97,9 @@ export function RegisterForm() {
           <SloganBadge className="mt-4" />
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+        {/* method="post": fallback only (handleSubmit intercepts normally) - stops a
+            password ending up in the URL/browser history if the page's JS fails to load. */}
+        <form onSubmit={handleSubmit} method="post" className="mt-8 space-y-5" noValidate>
           <div>
             <Label htmlFor="email">Email address</Label>
             <Input

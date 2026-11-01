@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
+import { ChunkErrorReload } from "@/components/shared/chunk-error-reload";
 import { BrandingProvider } from "@/components/shared/branding-provider";
 import { SessionProvider } from "@/components/shared/session-provider";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -95,6 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 <TooltipProvider delayDuration={200}>
                   <BrandingProvider value={branding}>
                     <ScrollProgress />
+                    <ChunkErrorReload />
                     {children}
                     <Toaster position="top-right" richColors closeButton />
                   </BrandingProvider>

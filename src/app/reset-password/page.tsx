@@ -77,7 +77,8 @@ export default function ResetPasswordPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {t("subtitle")}
                 </p>
-                <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+                {/* method="post" fallback - see login/page.tsx for why this matters here. */}
+                <form onSubmit={handleSubmit(onSubmit)} method="post" className="mt-6 space-y-4" noValidate>
                   <div>
                     <Label htmlFor="password">{t("newPassword")}</Label>
                     <div className="relative mt-1.5">

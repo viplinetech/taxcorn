@@ -100,7 +100,7 @@ export default function FeedbackPage() {
 
       <Card className="rounded-2xl border-border">
         <CardContent className="p-6 sm:p-8">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>Your name</Label>

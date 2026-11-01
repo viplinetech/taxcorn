@@ -92,7 +92,7 @@ export function HelpAiChat({ heightClassName = "h-[560px]" }: { heightClassName?
         <div ref={bottomRef} />
       </CardContent>
 
-      <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-border p-3">
+      <form onSubmit={handleSend} method="post" className="flex items-center gap-2 border-t border-border p-3">
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}

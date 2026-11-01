@@ -77,7 +77,7 @@ export function SupportTicketPanel() {
     <div className="space-y-6">
       <Card className="p-5 md:p-6 space-y-4">
         <h2 className="font-heading text-lg font-semibold">Submit a support ticket</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} method="post" className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="subject">Subject</Label>
