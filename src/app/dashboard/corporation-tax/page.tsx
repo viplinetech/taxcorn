@@ -257,8 +257,20 @@ export default function CorporationTaxPage() {
   const [liabilities, setLiabilities] = useState("");
   const [declared, setDeclared] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  // The Gateway User ID is just a username, safe to remember as a per-browser convenience so it
+  // isn't retyped on every filing. The password is never remembered anywhere - CT600 filing has
+  // no persistent HMRC connection (unlike VAT/Income Tax), so it's required fresh each submission.
   const [gatewayUserId, setGatewayUserId] = useState("");
   const [gatewayPassword, setGatewayPassword] = useState("");
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("taxcorn-ct600-gateway-id");
+      if (saved) setGatewayUserId(saved);
+    } catch {
+      // localStorage can throw in private browsing - the field just starts empty.
+    }
+  }, []);
   const [submitted, setSubmitted] = useState<{
     filingId: string;
     status: "SAVED" | "PROCESSING" | "ACCEPTED" | "REJECTED";
@@ -347,6 +359,13 @@ export default function CorporationTaxPage() {
       return;
     }
     setSubmitting(true);
+    if (gatewayUserId.trim()) {
+      try {
+        localStorage.setItem("taxcorn-ct600-gateway-id", gatewayUserId.trim());
+      } catch {
+        // Convenience only - failing to save it just means retyping it next time.
+      }
+    }
     const res = await fetch("/api/ct600/filings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -397,6 +416,8 @@ export default function CorporationTaxPage() {
         gatewayPassword: gatewayPassword || undefined,
       }),
     });
+    // Never keep the password in memory longer than the single request that needed it.
+    setGatewayPassword("");
     setSubmitting(false);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
@@ -1068,7 +1089,13 @@ export default function CorporationTaxPage() {
                       </div>
                       <div className="space-y-1.5">
                         <Label>Government Gateway User ID</Label>
-                        <Input value={gatewayUserId} onChange={(e) => setGatewayUserId(e.target.value)} placeholder="Enter" className="h-12" />
+                        <Input
+                          value={gatewayUserId}
+                          onChange={(e) => setGatewayUserId(e.target.value)}
+                          placeholder="Enter"
+                          className="h-12"
+                          autoComplete="username"
+                        />
                       </div>
                       <div className="space-y-1.5">
                         <Label>Government Gateway Password</Label>
@@ -1079,6 +1106,7 @@ export default function CorporationTaxPage() {
                             onChange={(e) => setGatewayPassword(e.target.value)}
                             placeholder="Enter"
                             className="h-12 pr-10"
+                            autoComplete="current-password"
                           />
                           <button
                             type="button"
@@ -1092,8 +1120,10 @@ export default function CorporationTaxPage() {
                     </div>
                     <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 mt-0.5 text-forest" />
-                      Your Government Gateway credentials are sent directly to HMRC over an encrypted connection.
-                      TaxCorn does not store your password.
+                      Corporation Tax filing uses HMRC&apos;s Government Gateway directly, so these credentials are
+                      required on every CT600 submission. They&apos;re sent over an encrypted connection and used only
+                      to file this return - TaxCorn never stores your password, and it&apos;s cleared from this page
+                      the moment the return is sent.
                     </p>
                   </Card>
               </div>
