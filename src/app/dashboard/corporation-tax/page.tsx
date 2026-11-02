@@ -67,9 +67,23 @@ const ALL_STEPS: { id: StepId; label: string }[] = [
 // steps apply - it only needs company details, directors, and a nil declaration.
 const DORMANT_STEPS: StepId[] = ["setup", "directors", "review"];
 
-function stepsForScope(tradingStatus: string) {
-  return tradingStatus === "DORMANT" ? ALL_STEPS.filter((s) => DORMANT_STEPS.includes(s.id)) : ALL_STEPS;
+function stepsForScope(tradingStatus: string, claimsRd: boolean) {
+  const base = tradingStatus === "DORMANT" ? ALL_STEPS.filter((s) => DORMANT_STEPS.includes(s.id)) : ALL_STEPS;
+  // R&D relief is a step almost no small company needs - only shown once the user says they claim it.
+  return claimsRd ? base : base.filter((s) => s.id !== "rd-relief");
 }
+
+// The 12 granular steps are grouped into a handful of stages for the top tab bar,
+// so the wizard reads as "a few big stages" rather than a wall of pills, while
+// each stage can still internally be several focused screens.
+const STAGES: { label: string; steps: StepId[] }[] = [
+  { label: "Setup", steps: ["setup", "accounts-type"] },
+  { label: "Income & Expenses", steps: ["turnover", "capital-allowances", "other-income", "gains", "deductions", "rd-relief"] },
+  { label: "Directors", steps: ["directors"] },
+  { label: "Tax Summary", steps: ["summary"] },
+  { label: "Balance Sheet", steps: ["accounts"] },
+  { label: "Submit", steps: ["review"] },
+];
 
 const ACCOUNT_TYPES = [
   { id: "MICRO_ENTITY", icon: Building2, title: "Micro-entity", desc: "FRS 105 - smallest companies" },
@@ -184,6 +198,7 @@ export default function CorporationTaxPage() {
   const [step, setStep] = useState<StepId>("setup");
   const [tradingStatus, setTradingStatus] = useState<(typeof TRADING_STATUSES)[number]["id"]>("TRADING");
   const [accountsType, setAccountsType] = useState<(typeof ACCOUNT_TYPES)[number]["id"]>("MICRO_ENTITY");
+  const [claimsRd, setClaimsRd] = useState(false);
 
   // Setup
   const [companyName, setCompanyName] = useState("");
@@ -298,10 +313,17 @@ export default function CorporationTaxPage() {
   const ctPayable = Math.max(0, taxCalc.taxDue - p(incomeTaxDeducted) - p(rdTaxCredit));
   const equity = p(assets) - p(liabilities);
 
-  const STEPS = useMemo(() => stepsForScope(tradingStatus), [tradingStatus]);
+  const STEPS = useMemo(() => stepsForScope(tradingStatus, claimsRd), [tradingStatus, claimsRd]);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const goNext = () => stepIndex < STEPS.length - 1 && setStep(STEPS[stepIndex + 1].id);
   const goBack = () => stepIndex > 0 && setStep(STEPS[stepIndex - 1].id);
+  const visibleStages = useMemo(
+    () => STAGES.map((st) => ({ ...st, steps: st.steps.filter((id) => STEPS.some((s) => s.id === id)) })).filter((st) => st.steps.length > 0),
+    [STEPS]
+  );
+  const currentStage = visibleStages.find((st) => st.steps.includes(step));
+  const currentStageStepLabel = STEPS.find((s) => s.id === step)?.label;
+  const currentStagePos = currentStage ? currentStage.steps.indexOf(step) + 1 : 1;
 
   const hmrcCt600Live = process.env.NEXT_PUBLIC_HMRC_CT_LIVE === "true";
   const isDormant = tradingStatus === "DORMANT";
@@ -473,29 +495,37 @@ export default function CorporationTaxPage() {
           <p className="mt-1 text-sm text-muted-foreground">Complete all sections. We will guide you step by step.</p>
         </div>
 
-        {/* Step tabs */}
-        <div className="flex flex-wrap gap-1.5 border-b border-border pb-4">
-          {STEPS.map((s, i) => {
-            const active = s.id === step;
-            const done = i < stepIndex;
-            return (
-              <button
-                key={s.id}
-                onClick={() => setStep(s.id)}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-brand",
-                  active
-                    ? "bg-teal text-white shadow-sm"
-                    : done
-                    ? "bg-teal/10 text-teal hover:bg-teal/20"
-                    : "bg-muted text-muted-foreground hover:bg-muted/70"
-                )}
-              >
-                {done && <Check className="h-3 w-3" />}
-                {s.label}
-              </button>
-            );
-          })}
+        {/* Stage tabs - groups the granular steps into a handful of big stages */}
+        <div className="space-y-2 border-b border-border pb-4">
+          <div className="flex flex-wrap gap-1.5">
+            {visibleStages.map((st) => {
+              const active = st === currentStage;
+              const lastStepIndex = STEPS.findIndex((s) => s.id === st.steps[st.steps.length - 1]);
+              const done = lastStepIndex < stepIndex;
+              return (
+                <button
+                  key={st.label}
+                  onClick={() => setStep(st.steps[0])}
+                  className={cn(
+                    "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-brand",
+                    active
+                      ? "bg-teal text-white shadow-sm"
+                      : done
+                      ? "bg-teal/10 text-teal hover:bg-teal/20"
+                      : "bg-muted text-muted-foreground hover:bg-muted/70"
+                  )}
+                >
+                  {done && <Check className="h-3.5 w-3.5" />}
+                  {st.label}
+                </button>
+              );
+            })}
+          </div>
+          {currentStage && currentStage.steps.length > 1 && (
+            <p className="text-xs text-muted-foreground">
+              {currentStageStepLabel} - step {currentStagePos} of {currentStage.steps.length} in this section
+            </p>
+          )}
         </div>
 
         <AnimatePresence mode="wait">
@@ -579,6 +609,12 @@ export default function CorporationTaxPage() {
                     <Checkbox checked={isFirstReturn} onCheckedChange={(c) => setIsFirstReturn(!!c)} />
                     This is the company&apos;s first Corporation Tax return
                   </label>
+                  {tradingStatus === "TRADING" && (
+                    <label className="mt-2 flex items-center gap-2.5 text-sm">
+                      <Checkbox checked={claimsRd} onCheckedChange={(c) => setClaimsRd(!!c)} />
+                      This company is claiming R&amp;D tax relief
+                    </label>
+                  )}
                 </div>
               </Card>
             )}
