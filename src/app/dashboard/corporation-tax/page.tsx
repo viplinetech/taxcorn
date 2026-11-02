@@ -7,7 +7,6 @@ import {
   Building2,
   Upload,
   FileCheck2,
-  Landmark,
   CheckCircle2,
   ArrowLeft,
   ArrowRight,
@@ -64,10 +63,12 @@ const ALL_STEPS: { id: StepId; label: string }[] = [
   { id: "review", label: "Submit" },
 ];
 
-const TAX_ONLY_STEPS: StepId[] = ["turnover", "capital-allowances", "other-income", "gains", "deductions", "rd-relief", "summary"];
+// A dormant company has no trading activity, so none of the tax-computation
+// steps apply - it only needs company details, directors, and a nil declaration.
+const DORMANT_STEPS: StepId[] = ["setup", "directors", "review"];
 
-function stepsForScope(scope: string) {
-  return scope === "COMPANIES_HOUSE_ONLY" ? ALL_STEPS.filter((s) => !TAX_ONLY_STEPS.includes(s.id)) : ALL_STEPS;
+function stepsForScope(tradingStatus: string) {
+  return tradingStatus === "DORMANT" ? ALL_STEPS.filter((s) => DORMANT_STEPS.includes(s.id)) : ALL_STEPS;
 }
 
 const ACCOUNT_TYPES = [
@@ -75,10 +76,9 @@ const ACCOUNT_TYPES = [
   { id: "SMALL_COMPANY", icon: Building2, title: "Small company", desc: "FRS 102 Section 1A - larger companies" },
 ] as const;
 
-const FILING_SCOPES = [
-  { id: "HMRC_ONLY", title: "HMRC Only", desc: "Submit your CT600 to HMRC only." },
-  { id: "HMRC_AND_COMPANIES_HOUSE", title: "HMRC & Companies House", desc: "File your CT600 and accounts together." },
-  { id: "COMPANIES_HOUSE_ONLY", title: "Companies House Only", desc: "File your accounts to the registrar only." },
+const TRADING_STATUSES = [
+  { id: "TRADING", title: "Trading", desc: "The company has traded and has income, expenses or both." },
+  { id: "DORMANT", title: "Dormant", desc: "No trading activity in this period - a quick nil return." },
 ] as const;
 
 function BoxBadge({ n }: { n: number }) {
@@ -182,7 +182,7 @@ function IxbrlUpload({
 
 export default function CorporationTaxPage() {
   const [step, setStep] = useState<StepId>("setup");
-  const [filingScope, setFilingScope] = useState<(typeof FILING_SCOPES)[number]["id"]>("HMRC_ONLY");
+  const [tradingStatus, setTradingStatus] = useState<(typeof TRADING_STATUSES)[number]["id"]>("TRADING");
   const [accountsType, setAccountsType] = useState<(typeof ACCOUNT_TYPES)[number]["id"]>("MICRO_ENTITY");
 
   // Setup
@@ -192,10 +192,6 @@ export default function CorporationTaxPage() {
   const [periodFrom, setPeriodFrom] = useState("");
   const [periodTo, setPeriodTo] = useState("");
   const [isFirstReturn, setIsFirstReturn] = useState(false);
-
-  // Companies House
-  const [chFiling, setChFiling] = useState(false);
-  const [chFiled, setChFiled] = useState<string | null>(null);
 
   // Turnover & Trading
   const [turnover, setTurnover] = useState("");
@@ -302,20 +298,14 @@ export default function CorporationTaxPage() {
   const ctPayable = Math.max(0, taxCalc.taxDue - p(incomeTaxDeducted) - p(rdTaxCredit));
   const equity = p(assets) - p(liabilities);
 
-  const STEPS = useMemo(() => stepsForScope(filingScope), [filingScope]);
+  const STEPS = useMemo(() => stepsForScope(tradingStatus), [tradingStatus]);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const goNext = () => stepIndex < STEPS.length - 1 && setStep(STEPS[stepIndex + 1].id);
   const goBack = () => stepIndex > 0 && setStep(STEPS[stepIndex - 1].id);
 
   const hmrcCt600Live = process.env.NEXT_PUBLIC_HMRC_CT_LIVE === "true";
-  const includesHmrc = filingScope !== "COMPANIES_HOUSE_ONLY";
-  const includesCh = filingScope !== "HMRC_ONLY";
-  const setupValid =
-    companyName.trim() &&
-    (!includesCh || companyNumber.trim()) &&
-    (!includesHmrc || utrNumber.trim()) &&
-    periodFrom &&
-    periodTo;
+  const isDormant = tradingStatus === "DORMANT";
+  const setupValid = companyName.trim() && utrNumber.trim() && periodFrom && periodTo;
 
   function addDirector() {
     setDirectors((prev) => [...prev, { name: "", niNumber: "" }]);
@@ -339,7 +329,8 @@ export default function CorporationTaxPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        filingScope,
+        filingScope: "HMRC_ONLY",
+        tradingStatus,
         companyName,
         companyNumber,
         utr: utrNumber,
@@ -422,23 +413,6 @@ export default function CorporationTaxPage() {
     return () => clearInterval(timer);
   }, [submitted?.status, submitted?.filingId]);
 
-  async function handleFileCompaniesHouse() {
-    setChFiling(true);
-    const res = await fetch("/api/companies-house/confirmation-statement", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ companyNumber }),
-    });
-    setChFiling(false);
-    if (!res.ok) {
-      toast.error("Could not file your Confirmation Statement. Please try again.");
-      return;
-    }
-    await res.json();
-    setChFiled("saved");
-    toast.success("Confirmation Statement saved. It has not been sent to Companies House yet.");
-  }
-
   if (submitted) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -459,9 +433,7 @@ export default function CorporationTaxPage() {
             {submitted.status === "ACCEPTED" && "Your Corporation Tax return has been accepted."}
             {submitted.status === "REJECTED" && "Nothing was filed. Fix the issues below and submit again."}
             {submitted.status === "SAVED" &&
-              `Your ${includesHmrc ? "return" : "accounts"} ${includesHmrc ? "has" : "have"} been saved but nothing has been sent to ${
-                includesHmrc ? "HMRC" : "Companies House"
-              }${includesHmrc && includesCh ? " or Companies House" : ""} yet. Filing opens once the live connection is enabled.`}
+              "Your return has been saved but nothing has been sent to HMRC yet. Filing opens once the live connection is enabled."}
           </p>
           {submitted.errors.length > 0 && (
             <ul className="mt-3 space-y-1 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-left text-sm text-destructive">
@@ -476,7 +448,7 @@ export default function CorporationTaxPage() {
               <p className="font-mono font-medium">{submitted.reference}</p>
             </div>
           )}
-          {includesHmrc && (
+          {!isDormant && (
             <div className="mt-3 rounded-lg border border-border p-3 text-left text-sm">
               <p className="text-xs text-muted-foreground">Corporation Tax payable</p>
               <p className="font-mono text-lg font-bold text-teal">{formatCurrency(ctPayable)}</p>
@@ -539,19 +511,20 @@ export default function CorporationTaxPage() {
             {step === "setup" && (
               <Card className="rounded-2xl p-5 md:p-6 space-y-6">
                 <div>
-                  <h2 className="font-heading text-lg font-semibold">Filing scope</h2>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                    {FILING_SCOPES.map((f) => (
+                  <h2 className="font-heading text-lg font-semibold">Trading status</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">This decides how many steps you need to complete.</p>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {TRADING_STATUSES.map((t) => (
                       <button
-                        key={f.id}
-                        onClick={() => setFilingScope(f.id)}
+                        key={t.id}
+                        onClick={() => setTradingStatus(t.id)}
                         className={cn(
                           "rounded-xl border p-4 text-left transition-brand",
-                          filingScope === f.id ? "border-teal bg-teal/5 ring-1 ring-teal" : "border-border hover:border-teal/40"
+                          tradingStatus === t.id ? "border-teal bg-teal/5 ring-1 ring-teal" : "border-border hover:border-teal/40"
                         )}
                       >
-                        <p className="text-sm font-semibold text-foreground">{f.title}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{f.desc}</p>
+                        <p className="text-sm font-semibold text-foreground">{t.title}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{t.desc}</p>
                       </button>
                     ))}
                   </div>
@@ -588,14 +561,12 @@ export default function CorporationTaxPage() {
                       <FieldLabel box={2}>Company registration number</FieldLabel>
                       <Input value={companyNumber} readOnly className="h-12 font-mono bg-muted/50" />
                     </div>
-                    {includesHmrc && (
-                      <div className="space-y-1.5">
-                        <FieldLabel box={3} hint="Your 10-digit Corporation Tax Unique Taxpayer Reference.">
-                          UTR (Corporation Tax reference)
-                        </FieldLabel>
-                        <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
-                      </div>
-                    )}
+                    <div className="space-y-1.5">
+                      <FieldLabel box={3} hint="Your 10-digit Corporation Tax Unique Taxpayer Reference.">
+                        UTR (Corporation Tax reference)
+                      </FieldLabel>
+                      <Input value={utrNumber} onChange={(e) => setUtrNumber(e.target.value)} className="h-12 font-mono" />
+                    </div>
                     <div className="space-y-1.5">
                       <FieldLabel>Accounting period</FieldLabel>
                       <div className="flex gap-2">
@@ -997,9 +968,8 @@ export default function CorporationTaxPage() {
                     <Upload className="h-5 w-5 text-teal" /> iXBRL filing documents
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    {includesHmrc
-                      ? "HMRC requires your statutory accounts and your tax computation as iXBRL files. Your accountant or accounts software can export them. Both are required to file with HMRC."
-                      : "Upload your statutory accounts as an iXBRL file."}
+                    HMRC requires your statutory accounts and your tax computation as iXBRL files. Your accountant or
+                    accounts software can export them. Both are required to file with HMRC.
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <IxbrlUpload
@@ -1010,22 +980,15 @@ export default function CorporationTaxPage() {
                         setAccountsIxbrl(content);
                       }}
                     />
-                    {includesHmrc && (
-                      <IxbrlUpload
-                        label="Tax computation"
-                        fileName={computationsFileName}
-                        onLoaded={(name, content) => {
-                          setComputationsFileName(name);
-                          setComputationsIxbrl(content);
-                        }}
-                      />
-                    )}
+                    <IxbrlUpload
+                      label="Tax computation"
+                      fileName={computationsFileName}
+                      onLoaded={(name, content) => {
+                        setComputationsFileName(name);
+                        setComputationsIxbrl(content);
+                      }}
+                    />
                   </div>
-                  {includesCh && (
-                    <p className="text-xs text-muted-foreground">
-                      The accounts file is also what is filed to Companies House.
-                    </p>
-                  )}
                 </Card>
               </div>
             )}
@@ -1051,8 +1014,7 @@ export default function CorporationTaxPage() {
                   </div>
                 </Card>
 
-                {includesHmrc && (
-                  <Card className="rounded-2xl p-5 md:p-6 space-y-4">
+                <Card className="rounded-2xl p-5 md:p-6 space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
                         <Lock className="h-5 w-5 text-teal" /> HMRC Government Gateway credentials
@@ -1098,34 +1060,6 @@ export default function CorporationTaxPage() {
                       TaxCorn does not store your password.
                     </p>
                   </Card>
-                )}
-
-                {includesCh && (
-                  <Card className="rounded-2xl p-5 md:p-6 flex items-center justify-between gap-4 flex-wrap">
-                    <div>
-                      <h2 className="font-heading text-base font-semibold">Companies House: Confirmation Statement</h2>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {chFiled
-                          ? "Confirmation Statement saved. It will be sent once the live Companies House connection is enabled."
-                          : `Prepare your Confirmation Statement for company ${companyNumber}. Your accounts are filed with the Submit button below.`}
-                      </p>
-                    </div>
-                    {chFiled ? (
-                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--forest)]">
-                        <CheckCircle2 className="h-4 w-4" /> Saved
-                      </span>
-                    ) : (
-                      <Button
-                        variant="outline"
-                        disabled={chFiling}
-                        onClick={handleFileCompaniesHouse}
-                        className="min-h-[44px] gap-2 border-[var(--link)]/40 text-[var(--link)] hover:bg-[var(--link)]/10"
-                      >
-                        <Landmark className="h-4 w-4" /> {chFiling ? "Saving..." : "Save Confirmation Statement"}
-                      </Button>
-                    )}
-                  </Card>
-                )}
               </div>
             )}
           </motion.div>
@@ -1151,13 +1085,7 @@ export default function CorporationTaxPage() {
               className="btn-sweep min-h-[52px] px-8 rounded-full bg-[var(--cta)] text-white shadow-sm text-base font-semibold gap-2 transition-brand hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--cta),black_10%)] disabled:opacity-50"
             >
               <FileCheck2 className="h-4 w-4" />
-              {submitting
-                ? "Submitting..."
-                : !includesHmrc
-                ? "Save Accounts for Companies House"
-                : hmrcCt600Live
-                ? "Submit CT600 to HMRC"
-                : "Save CT600 Return"}
+              {submitting ? "Submitting..." : hmrcCt600Live ? "Submit CT600 to HMRC" : "Save CT600 Return"}
             </Button>
           )}
         </div>
@@ -1166,17 +1094,15 @@ export default function CorporationTaxPage() {
       {/* Live summary sidebar */}
       <Card className="h-fit rounded-2xl p-5 space-y-4 shadow-sm lg:sticky lg:top-20">
         <h2 className="font-heading text-base font-semibold flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-forest" /> {includesHmrc ? "Corporation Tax estimate" : "Accounts summary"}
+          <ShieldCheck className="h-4 w-4 text-forest" /> {isDormant ? "Dormant filing" : "Corporation Tax estimate"}
         </h2>
-        {!includesHmrc && (
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between"><span className="text-muted-foreground">Total assets</span><span className="font-mono">{formatCurrency(p(assets))}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Total liabilities</span><span className="font-mono">{formatCurrency(p(liabilities))}</span></div>
-            <Separator />
-            <div className="flex justify-between font-medium"><span>Net assets</span><span className="font-mono">{formatCurrency(equity)}</span></div>
-          </div>
+        {isDormant && (
+          <p className="text-sm text-muted-foreground">
+            A dormant company has no Corporation Tax to pay for this period. You only need to confirm your
+            company details and directors, then submit a nil return.
+          </p>
         )}
-        {includesHmrc && (
+        {!isDormant && (
         <>
         <div className="rounded-xl bg-teal/10 p-4 text-center">
           <p className="text-xs text-muted-foreground">CT payable</p>
@@ -1196,7 +1122,7 @@ export default function CorporationTaxPage() {
         </>
         )}
         <p className="text-xs text-muted-foreground">
-          Scope: <span className="font-medium text-foreground">{FILING_SCOPES.find((f) => f.id === filingScope)?.title}</span>
+          Trading status: <span className="font-medium text-foreground">{TRADING_STATUSES.find((t) => t.id === tradingStatus)?.title}</span>
         </p>
         <p className="text-xs text-muted-foreground">
           {pricingVisible ? `${ct600Price ?? "£49.99"} + VAT per filing.` : "Filing fee to be confirmed before you submit."}
