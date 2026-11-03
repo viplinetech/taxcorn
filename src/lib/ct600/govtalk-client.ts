@@ -3,7 +3,6 @@ import { DOMParser, type Element as XmlElement } from "@xmldom/xmldom";
 import { C14nCanonicalization } from "xml-crypto";
 import type { CT600Data, GovTalkCredentials } from "./types";
 import { buildIRenvelope, IRMARK_PLACEHOLDER } from "./xml-builder";
-import { generateTaxComputationIxbrl, generateAccountsIxbrl } from "./ixbrl-generator";
 
 const ENVELOPE_NS = "http://www.govtalk.gov.uk/CM/envelope";
 
@@ -84,12 +83,15 @@ function requireVendorId(): string {
   return id;
 }
 
+// Accounts and computations must be supplied as real iXBRL - prepared by the company's
+// accountant or accounting software - never auto-generated for a live submission. A
+// generated fallback here would risk filing accounts that aren't properly tagged
+// against the current taxonomy. The caller is responsible for requiring an upload.
 export function buildSubmissionEnvelope(data: CT600Data, credentials: GovTalkCredentials): string {
-  const irEnvelope = buildIRenvelope(
-    data,
-    data.computationsIxbrl ?? generateTaxComputationIxbrl(data),
-    data.accountsIxbrl ?? generateAccountsIxbrl(data)
-  );
+  if (!data.computationsIxbrl || !data.accountsIxbrl) {
+    throw new Error("Accounts and tax computation iXBRL are required for submission and must be uploaded, not generated.");
+  }
+  const irEnvelope = buildIRenvelope(data, data.computationsIxbrl, data.accountsIxbrl);
   const mark = computeIRmark(irEnvelope.replace(IRMARK_PLACEHOLDER, ""));
   const body = irEnvelope.replace(IRMARK_PLACEHOLDER, `<IRmark Type="generic">${mark}</IRmark>`);
 
