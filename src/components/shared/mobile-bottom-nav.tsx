@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Home, Receipt, FileText, ClipboardList, FolderClock, MoreHorizontal, Building2, CreditCard, Settings, LifeBuoy, X } from "lucide-react";
+import { Home, Receipt, FileText, FolderClock, MoreHorizontal, Building2, CreditCard, Settings, LifeBuoy, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -14,7 +14,6 @@ const tabs = [
 ];
 
 const moreLinks = [
-  { label: "Self Assessment", href: "/dashboard/self-assessment", icon: ClipboardList },
   { label: "Corporation Tax", href: "/dashboard/corporation-tax", icon: Building2 },
   { label: "Billing", href: "/dashboard/billing", icon: CreditCard },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },

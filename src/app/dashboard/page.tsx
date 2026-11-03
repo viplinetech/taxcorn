@@ -34,7 +34,6 @@ const ACTIVITY_LABEL: Record<string, string> = {
   USER_REGISTERED: "Account created",
   VAT_RETURN_SUBMITTED: "VAT return saved",
   INCOME_TAX_QUARTER_SUBMITTED: "Income Tax quarterly update saved",
-  SELF_ASSESSMENT_SUBMITTED: "Self Assessment saved",
   COMPANIES_HOUSE_CONFIRMATION_STATEMENT_FILED: "Confirmation Statement filed with Companies House",
   HMRC_CONNECTED: "HMRC account connected",
   HMRC_CONNECTION_DISCONNECTED: "HMRC account disconnected",
@@ -52,7 +51,6 @@ export default async function DashboardHomePage() {
     incomeTaxObligations,
     vatReturnCount,
     incomeTaxCount,
-    selfAssessmentCount,
     ct600Count,
     latestPost,
     recentAudit,
@@ -64,13 +62,12 @@ export default async function DashboardHomePage() {
     prisma.incomeTaxObligation.findMany({ where: { userId, status: { in: ["OPEN", "OVERDUE"] } }, orderBy: { dueDate: "asc" } }),
     prisma.vATReturn.count({ where: { userId, status: { not: "DRAFT" } } }),
     prisma.incomeTaxSubmission.count({ where: { userId, status: { not: "DRAFT" } } }),
-    prisma.selfAssessmentReturn.count({ where: { userId, status: { not: "DRAFT" } } }),
     prisma.cT600Filing.count({ where: { userId, status: { not: "DRAFT" } } }),
     prisma.blogPost.findFirst({ where: { status: "PUBLISHED" }, orderBy: { publishedAt: "desc" } }),
     prisma.auditLog.findMany({ where: { userId }, orderBy: { timestamp: "desc" }, take: 5 }),
   ]);
 
-  const filingsCompleted = vatReturnCount + incomeTaxCount + selfAssessmentCount + ct600Count;
+  const filingsCompleted = vatReturnCount + incomeTaxCount + ct600Count;
 
   const deadlines = [
     ...vatObligations.map((o) => ({
@@ -191,7 +188,7 @@ export default async function DashboardHomePage() {
             <Link href="/dashboard/vat"><Receipt className="h-4 w-4" /> Start VAT Return</Link>
           </Button>
           <Button asChild className="min-h-[48px] justify-start gap-2 rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
-            <Link href="/dashboard/income-tax"><FileText className="h-4 w-4" /> Start Self Assessment</Link>
+            <Link href="/dashboard/income-tax"><FileText className="h-4 w-4" /> Start Income Tax Return</Link>
           </Button>
           <Button asChild className="min-h-[48px] justify-start gap-2 rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
             <Link href="/dashboard/corporation-tax"><Building2 className="h-4 w-4" /> Start CT600</Link>

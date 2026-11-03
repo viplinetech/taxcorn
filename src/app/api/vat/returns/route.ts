@@ -6,8 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 
 // Real persistence and audit trail now, real HMRC MTD VAT submission once OAuth
-// credentials exist - same pattern as CT600 and Self Assessment. The generated
-// reference is an internal TaxCorn tracking number, not an HMRC one.
+// credentials exist - same pattern as CT600. The generated reference is an
+// internal TaxCorn tracking number, not an HMRC one.
 const submitSchema = z.object({
   periodKey: z.string().min(1),
   box1: z.number(),

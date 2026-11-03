@@ -9,7 +9,7 @@ import { StatusBadge, type Status } from "@/components/shared/status-badge";
 import { EmptyState } from "@/components/shared/empty-state";
 import { formatDate } from "@/lib/format";
 
-export type FilingType = "VAT" | "Income Tax" | "Self Assessment" | "Corporation Tax";
+export type FilingType = "VAT" | "Income Tax" | "Corporation Tax";
 
 export type FilingRow = {
   id: string;
@@ -21,7 +21,7 @@ export type FilingRow = {
   receiptUrl: string | null;
 };
 
-const filters: ("All" | FilingType)[] = ["All", "VAT", "Income Tax", "Self Assessment", "Corporation Tax"];
+const filters: ("All" | FilingType)[] = ["All", "VAT", "Income Tax", "Corporation Tax"];
 
 export function HistoryFilter({ rows }: { rows: FilingRow[] }) {
   const [filter, setFilter] = useState<"All" | FilingType>("All");
@@ -67,7 +67,7 @@ export function HistoryFilter({ rows }: { rows: FilingRow[] }) {
           <EmptyState
             icon={FolderClock}
             headline="Your filing history will appear here after your first submission"
-            subtext="Once you submit a VAT, Income Tax, Self Assessment or Corporation Tax return, it will show up here with full details."
+            subtext="Once you submit a VAT, Income Tax or Corporation Tax return, it will show up here with full details."
           />
         ) : (
           <>

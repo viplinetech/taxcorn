@@ -46,9 +46,9 @@ export async function POST(request: Request) {
 
   const faqContext = faqs.map((f, i) => `${i + 1}. Q: ${f.question}\n   A: ${f.answer}`).join("\n\n");
 
-  const systemInstruction = `You are the AI help assistant for TaxCorn (taxcorn.co.uk), a UK tax-filing SaaS platform for VAT, Income Tax, Self Assessment and Corporation Tax, built for Making Tax Digital (MTD).
+  const systemInstruction = `You are the AI help assistant for TaxCorn (taxcorn.co.uk), a UK tax-filing SaaS platform for VAT, Income Tax and Corporation Tax, built for Making Tax Digital (MTD).
 
-Answer customer questions helpfully and accurately using the knowledge base below as your primary source of truth. You may also use general knowledge of UK tax rules (VAT, Income Tax, Self Assessment, Corporation Tax, MTD) to help explain concepts, but always be clear you are not providing formal tax advice and that HMRC's own guidance or a qualified accountant should be consulted for anything specific to the customer's situation.
+Answer customer questions helpfully and accurately using the knowledge base below as your primary source of truth. You may also use general knowledge of UK tax rules (VAT, Income Tax, Corporation Tax, MTD) to help explain concepts, but always be clear you are not providing formal tax advice and that HMRC's own guidance or a qualified accountant should be consulted for anything specific to the customer's situation.
 
 Never invent details about TaxCorn's own pricing, features or policies beyond what's in the knowledge base below - if you don't know, say so and suggest contacting support at ${settings.supportEmail}.
 

@@ -21,13 +21,12 @@ export default async function FilingHistoryPage() {
   const session = await getServerSession(authOptions);
   const userId = session!.user.id;
 
-  const [vatReturns, incomeTaxSubmissions, selfAssessmentReturns, ct600Filings] = await Promise.all([
+  const [vatReturns, incomeTaxSubmissions, ct600Filings] = await Promise.all([
     prisma.vATReturn.findMany({
       where: { userId, status: { not: "DRAFT" } },
       include: { vatObligation: true },
     }),
     prisma.incomeTaxSubmission.findMany({ where: { userId, status: { not: "DRAFT" } } }),
-    prisma.selfAssessmentReturn.findMany({ where: { userId, status: { not: "DRAFT" } } }),
     prisma.cT600Filing.findMany({ where: { userId, status: { not: "DRAFT" } } }),
   ]);
 
@@ -45,15 +44,6 @@ export default async function FilingHistoryPage() {
       id: f.id,
       type: "Income Tax",
       period: `Q${f.quarter} ${f.taxYear}`,
-      status: STATUS_LABEL[f.status] ?? "Submitted",
-      hmrcReference: f.hmrcReference,
-      date: (f.submittedAt ?? new Date()).toISOString(),
-      receiptUrl: null,
-    })),
-    ...selfAssessmentReturns.map((f): FilingRow => ({
-      id: f.id,
-      type: "Self Assessment",
-      period: f.taxYear,
       status: STATUS_LABEL[f.status] ?? "Submitted",
       hmrcReference: f.hmrcReference,
       date: (f.submittedAt ?? new Date()).toISOString(),

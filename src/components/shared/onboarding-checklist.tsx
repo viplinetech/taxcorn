@@ -38,7 +38,7 @@ export function OnboardingChecklist({
     {
       id: 3,
       title: "File your first return",
-      description: "Start a VAT, Income Tax, Self Assessment or Corporation Tax return.",
+      description: "Start a VAT, Income Tax or Corporation Tax return.",
       icon: FileCheck,
       cta: "File Now",
       href: "/dashboard/vat",
