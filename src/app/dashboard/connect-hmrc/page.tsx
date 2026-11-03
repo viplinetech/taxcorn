@@ -97,15 +97,17 @@ export default function ConnectHMRCPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           Link your Government Gateway account to file directly with HMRC.
         </p>
-        <p className="mt-3 flex items-start gap-1.5 text-xs text-muted-foreground">
-          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-          This connects VAT and Income Tax. Corporation Tax (CT600) doesn&apos;t use this
-          connection - it&apos;s filed with your Government Gateway details directly on the{" "}
-          <a href="/dashboard/corporation-tax" className="underline hover:text-foreground">
-            Corporation Tax filing page
-          </a>
-          .
-        </p>
+        <div className="mt-3 flex items-start gap-1.5">
+          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+          <p className="text-xs text-muted-foreground">
+            This connects VAT and Income Tax. Corporation Tax (CT600) doesn&apos;t use this
+            connection - it&apos;s filed with your Government Gateway details directly on the{" "}
+            <a href="/dashboard/corporation-tax" className="underline hover:text-foreground">
+              Corporation Tax filing page
+            </a>
+            .
+          </p>
+        </div>
       </div>
 
       {connection ? (
