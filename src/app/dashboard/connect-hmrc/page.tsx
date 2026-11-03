@@ -10,6 +10,7 @@ import {
   KeyRound,
   Eye,
   Fingerprint,
+  Info,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,15 @@ export default function ConnectHMRCPage() {
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Link your Government Gateway account to file directly with HMRC.
+        </p>
+        <p className="mt-3 flex items-start gap-1.5 text-xs text-muted-foreground">
+          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+          This connects VAT and Income Tax. Corporation Tax (CT600) doesn&apos;t use this
+          connection - it&apos;s filed with your Government Gateway details directly on the{" "}
+          <a href="/dashboard/corporation-tax" className="underline hover:text-foreground">
+            Corporation Tax filing page
+          </a>
+          .
         </p>
       </div>
 
