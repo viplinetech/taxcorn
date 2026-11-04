@@ -5,10 +5,13 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { hasActiveSubscriptionFor } from "@/lib/subscription";
+import { submitVatReturnToHmrc } from "@/lib/hmrc/vat-client";
 
-// Real persistence and audit trail now, real HMRC MTD VAT submission once OAuth
-// credentials exist - same pattern as CT600. The generated reference is an
-// internal TaxCorn tracking number, not an HMRC one.
+// Real HMRC MTD VAT submission when NEXT_PUBLIC_HMRC_LIVE is on and the user has
+// connected their HMRC account (see /dashboard/connect-hmrc). Until then, this just
+// records the return locally with an internal TC-VAT-xxxx reference - the UI is
+// explicit that direct HMRC submission isn't live yet, so nothing here claims to be
+// a real filing when it isn't.
 const submitSchema = z.object({
   periodKey: z.string().min(1),
   box1: z.number(),
@@ -42,7 +45,50 @@ export async function POST(request: Request) {
 
   const box3 = data.box1 + data.box2;
   const box5 = box3 - data.box4;
-  const reference = "TC-VAT-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+
+  const hmrcLive = process.env.NEXT_PUBLIC_HMRC_LIVE === "true";
+  let reference = "TC-VAT-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+
+  if (hmrcLive) {
+    const user = await prisma.user.findUnique({ where: { id: session.user.id }, select: { vatNumber: true } });
+    if (!user?.vatNumber) {
+      return NextResponse.json({ error: "Add your VAT registration number in Settings before submitting to HMRC." }, { status: 400 });
+    }
+
+    let result: Awaited<ReturnType<typeof submitVatReturnToHmrc>>;
+    try {
+      result = await submitVatReturnToHmrc(session.user.id, request, user.vatNumber, {
+        periodKey: data.periodKey,
+        vatDueSales: data.box1,
+        vatDueAcquisitions: data.box2,
+        totalVatDue: box3,
+        vatReclaimedCurrPeriod: data.box4,
+        netVatDue: Math.abs(box5),
+        totalValueSalesExVAT: Math.round(data.box6),
+        totalValuePurchasesExVAT: Math.round(data.box7),
+        totalValueGoodsSuppliedExVAT: Math.round(data.box8),
+        totalAcquisitionsExVAT: Math.round(data.box9),
+      });
+    } catch (err) {
+      return NextResponse.json({ error: err instanceof Error ? err.message : "Couldn't reach HMRC. Please try again." }, { status: 502 });
+    }
+
+    if (!result.ok) {
+      await logAudit({
+        userId: session.user.id,
+        action: "VAT_RETURN_REJECTED_BY_HMRC",
+        endpoint: "/api/vat/returns",
+        responseCode: 502,
+        ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
+      });
+      return NextResponse.json(
+        { error: result.errors?.[0]?.message ?? "HMRC rejected the submission.", hmrcErrors: result.errors },
+        { status: 502 }
+      );
+    }
+
+    reference = result.formBundleNumber ?? reference;
+  }
 
   const [vatReturn] = await prisma.$transaction([
     prisma.vATReturn.create({
@@ -69,11 +115,11 @@ export async function POST(request: Request) {
 
   await logAudit({
     userId: session.user.id,
-    action: "VAT_RETURN_SUBMITTED",
+    action: hmrcLive ? "VAT_RETURN_SUBMITTED_TO_HMRC" : "VAT_RETURN_SUBMITTED",
     endpoint: "/api/vat/returns",
     responseCode: 200,
     ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
   });
 
-  return NextResponse.json({ vatReturn, reference });
+  return NextResponse.json({ vatReturn, reference, hmrcLive });
 }

@@ -66,6 +66,7 @@ export default function VATReturnFormPage({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
+  const [hmrcLive, setHmrcLive] = useState(false);
 
   const box3 = useMemo(() => {
     const b1 = parseFloat(values.box1) || 0;
@@ -118,8 +119,13 @@ export default function VATReturnFormPage({
     }
     const data = await res.json();
     setReference(data.reference);
+    setHmrcLive(!!data.hmrcLive);
     setStep("success");
-    toast.success(`VAT return for ${obligation ? periodLabel(obligation) : periodKey} saved. Reference: ${data.reference}`);
+    toast.success(
+      data.hmrcLive
+        ? `VAT return for ${obligation ? periodLabel(obligation) : periodKey} submitted to HMRC. Reference: ${data.reference}`
+        : `VAT return for ${obligation ? periodLabel(obligation) : periodKey} saved. Reference: ${data.reference}`
+    );
   }
 
   if (obligation === undefined) {
@@ -170,10 +176,14 @@ export default function VATReturnFormPage({
               <CheckCircle2 className="h-9 w-9 text-[var(--forest)]" />
             </motion.div>
             <PartyPopper className="mx-auto mb-2 h-5 w-5 text-[var(--teal)]" />
-            <h1 className="font-heading text-2xl font-bold text-foreground">Return saved</h1>
+            <h1 className="font-heading text-2xl font-bold text-foreground">{hmrcLive ? "Submitted to HMRC" : "Return saved"}</h1>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Your VAT return for <strong>{periodLabel(obligation)}</strong> has been recorded. Direct HMRC MTD
-              submission isn&apos;t live on this account yet - an internal reference has been saved below.
+              {hmrcLive ? (
+                <>Your VAT return for <strong>{periodLabel(obligation)}</strong> has been submitted to HMRC. Their reference is below.</>
+              ) : (
+                <>Your VAT return for <strong>{periodLabel(obligation)}</strong> has been recorded. Direct HMRC MTD
+                submission isn&apos;t live on this account yet - an internal reference has been saved below.</>
+              )}
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-3 text-left text-sm">
               <div className="rounded-lg border border-border p-3">
@@ -334,7 +344,10 @@ export default function VATReturnFormPage({
             </div>
           </div>
           <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" /> Direct HMRC MTD submission isn&apos;t live on this account yet.
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+            {process.env.NEXT_PUBLIC_HMRC_LIVE === "true"
+              ? "This will be submitted directly to HMRC."
+              : "Direct HMRC MTD submission isn't live on this account yet."}
           </p>
         </Card>
       </div>
