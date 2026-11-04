@@ -355,9 +355,13 @@ export default function VATReturnFormPage({
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Save this VAT return?"
-        description="This will record your VAT return. Direct submission to HMRC isn't live on this account yet."
-        confirmLabel="Save Return"
+        title={process.env.NEXT_PUBLIC_HMRC_LIVE === "true" ? "Submit this VAT return to HMRC?" : "Save this VAT return?"}
+        description={
+          process.env.NEXT_PUBLIC_HMRC_LIVE === "true"
+            ? "This will be submitted directly to HMRC."
+            : "This will record your VAT return. Direct submission to HMRC isn't live on this account yet."
+        }
+        confirmLabel={process.env.NEXT_PUBLIC_HMRC_LIVE === "true" ? "Submit to HMRC" : "Save Return"}
         variant="gold"
         loading={submitting}
         onConfirm={handleSubmit}

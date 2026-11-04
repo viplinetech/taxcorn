@@ -39,7 +39,7 @@ export default async function PrivacyPage() {
           <li><strong>Companies House data:</strong> when you search for or select a company, we read its public record held by Companies House (name, registered office, accounting reference dates, officers) to help pre-fill your form. This data originates from Companies House&apos;s own public register, not from you.</li>
           <li><strong>Messages you send us:</strong> your name, email address, the subject and content of any message sent through our contact form, support tickets, and questions you ask our help assistant.</li>
           <li><strong>Technical and security data:</strong> IP address, browser and device information, and an audit log of significant actions on your Account (for example sign-ins, changes and submissions), collected automatically to keep the Service secure and working correctly.</li>
-          <li><strong>Payment data:</strong> if you subscribe to a paid plan, our payment provider processes your card details directly; we receive confirmation of payment and limited billing details (such as the last four digits of your card and the payment status), not your full card number.</li>
+          <li><strong>Payment data:</strong> if you subscribe to a paid plan, our payment provider, Stripe, processes your card details directly; we receive confirmation of payment and limited billing details (such as the last four digits of your card and the payment status), not your full card number.</li>
         </ul>
       </LegalSection>
 
@@ -75,8 +75,9 @@ export default async function PrivacyPage() {
           <li><strong>Our hosting provider,</strong> which operates the servers and database on which the Service and your data run.</li>
           <li><strong>Cloudflare,</strong> which provides DNS, network and bot protection (Turnstile) and email routing for our support address.</li>
           <li><strong>Resend,</strong> which delivers transactional and contact-form emails on our behalf.</li>
-          <li><strong>Our payment provider,</strong> to process subscription payments, where you take out a paid plan.</li>
+          <li><strong>Stripe,</strong> our payment provider, to process subscription and one-off payments, where you take out a paid plan or pay for a filing.</li>
           <li><strong>Google (Gemini API),</strong> which powers the optional help assistant. Questions you type into the assistant are sent to Google to generate a response; please do not enter personal, financial or tax reference details into that assistant.</li>
+          <li><strong>Google Drive,</strong> which stores encrypted, access-restricted backups of our database for disaster recovery. These backups are not used for any other purpose and are automatically deleted after 30 days.</li>
           <li><strong>Professional advisers (for example our own accountants or lawyers), insurers, and law enforcement or regulatory authorities,</strong> where necessary to obtain advice, defend a legal claim, or comply with the law.</li>
           <li>A buyer of our business or its assets, if we are ever involved in a merger, acquisition or sale, subject to that buyer continuing to protect your data under an equivalent policy.</li>
         </ul>
