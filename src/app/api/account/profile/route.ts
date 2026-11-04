@@ -14,6 +14,8 @@ const PROFILE_SELECT = {
   vatNumber: true,
   companyNumber: true,
   businessAddress: true,
+  nino: true,
+  itsaBusinessId: true,
   createdAt: true,
 } as const;
 
@@ -36,6 +38,13 @@ const updateSchema = z.object({
   vatNumber: z.string().max(20).optional(),
   companyNumber: z.string().max(20).optional(),
   businessAddress: z.string().max(500).optional(),
+  nino: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z]{2}\d{6}[A-D]$/, "Enter a valid National Insurance number, e.g. QQ123456C")
+    .optional()
+    .or(z.literal("")),
 });
 
 export async function PATCH(request: Request) {

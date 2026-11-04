@@ -66,6 +66,11 @@ model User {
   vatNumber       String?
   companyNumber   String?
   businessAddress String?
+  nino            String?
+  // The self-employment/property businessId HMRC issues once a business is linked to
+  // this NINO - discovered via the Business Details API, not user-entered. Required
+  // alongside nino before a real Income Tax quarterly update can be submitted.
+  itsaBusinessId  String?
 
   onboardingComplete Boolean  @default(false)
   createdAt          DateTime @default(now())

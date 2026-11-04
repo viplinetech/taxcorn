@@ -24,8 +24,12 @@ type Profile = {
   vatNumber: string | null;
   companyNumber: string | null;
   businessAddress: string | null;
+  nino: string | null;
+  itsaBusinessId: string | null;
   createdAt: string;
 };
+
+type HmrcBusiness = { businessId: string; typeOfBusiness: string; tradingName?: string };
 
 export default function SettingsPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -37,9 +41,14 @@ export default function SettingsPage() {
     vatNumber: "",
     companyNumber: "",
     businessAddress: "",
+    nino: "",
   });
   const [savingPersonal, setSavingPersonal] = useState(false);
   const [savingBusiness, setSavingBusiness] = useState(false);
+  const [itsaBusinessId, setItsaBusinessId] = useState<string | null>(null);
+  const [hmrcBusinesses, setHmrcBusinesses] = useState<HmrcBusiness[] | null>(null);
+  const [loadingBusinesses, setLoadingBusinesses] = useState(false);
+  const [selectingBusiness, setSelectingBusiness] = useState(false);
 
   const [reminder30, setReminder30] = useState(true);
   const [reminder7, setReminder7] = useState(true);
@@ -62,9 +71,40 @@ export default function SettingsPage() {
           vatNumber: data.profile.vatNumber ?? "",
           companyNumber: data.profile.companyNumber ?? "",
           businessAddress: data.profile.businessAddress ?? "",
+          nino: data.profile.nino ?? "",
         });
+        setItsaBusinessId(data.profile.itsaBusinessId ?? null);
       });
   }, []);
+
+  async function findHmrcBusinesses() {
+    setLoadingBusinesses(true);
+    const res = await fetch("/api/hmrc/itsa-businesses");
+    const data = await res.json().catch(() => ({}));
+    setLoadingBusinesses(false);
+    if (!res.ok) {
+      toast.error(data.error ?? "Couldn't look up your HMRC businesses.");
+      return;
+    }
+    setHmrcBusinesses(data.businesses ?? []);
+    if (!data.businesses?.length) toast.info("No businesses found for this National Insurance number yet.");
+  }
+
+  async function selectHmrcBusiness(businessId: string) {
+    setSelectingBusiness(true);
+    const res = await fetch("/api/hmrc/itsa-businesses", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ businessId }),
+    });
+    setSelectingBusiness(false);
+    if (!res.ok) {
+      toast.error("Couldn't save your business selection.");
+      return;
+    }
+    setItsaBusinessId(businessId);
+    toast.success("Business saved. Quarterly updates will be filed against it.");
+  }
 
   const initials = (profile?.name || profile?.email || "?")
     .split(" ")
@@ -217,6 +257,16 @@ export default function SettingsPage() {
                   className="h-12 font-mono"
                 />
               </div>
+              <div className="space-y-1.5">
+                <Label>National Insurance number</Label>
+                <Input
+                  value={business.nino}
+                  onChange={(e) => setBusiness((b) => ({ ...b, nino: e.target.value.toUpperCase() }))}
+                  placeholder="e.g. QQ123456C"
+                  className="h-12 font-mono"
+                />
+                <p className="text-xs text-muted-foreground">Needed for Income Tax (Self Assessment) quarterly updates.</p>
+              </div>
               <div className="space-y-1.5 sm:col-span-2">
                 <Label>Business address</Label>
                 <Input
@@ -234,6 +284,44 @@ export default function SettingsPage() {
               {savingBusiness ? "Saving…" : "Save Changes"}
             </Button>
           </Card>
+
+          {process.env.NEXT_PUBLIC_HMRC_LIVE === "true" && (
+            <Card className="mt-6 p-5 md:p-6 space-y-4">
+              <h2 className="font-heading text-lg font-semibold flex items-center gap-2"><Link2 className="h-5 w-5 text-[var(--navy)]" /> HMRC Business</h2>
+              <p className="text-sm text-muted-foreground">
+                Income Tax quarterly updates are filed against a specific business HMRC has linked to your National
+                Insurance number. Save your NINO above, then look it up here.
+              </p>
+              {itsaBusinessId && (
+                <p className="rounded-xl border border-[var(--forest)]/30 bg-[var(--forest)]/5 p-3 text-sm">
+                  Filing against business ID <span className="font-mono">{itsaBusinessId}</span>.
+                </p>
+              )}
+              <Button variant="outline" onClick={findHmrcBusinesses} disabled={loadingBusinesses} className="min-h-[44px]">
+                {loadingBusinesses ? "Looking up…" : "Find my HMRC businesses"}
+              </Button>
+              {hmrcBusinesses && (
+                <div className="space-y-2">
+                  {hmrcBusinesses.length === 0 && <p className="text-sm text-muted-foreground">No businesses found yet.</p>}
+                  {hmrcBusinesses.map((b) => (
+                    <div key={b.businessId} className="flex items-center justify-between rounded-xl border border-border p-3">
+                      <div>
+                        <p className="text-sm font-medium">{b.tradingName || b.typeOfBusiness}</p>
+                        <p className="font-mono text-xs text-muted-foreground">{b.businessId}</p>
+                      </div>
+                      {itsaBusinessId === b.businessId ? (
+                        <span className="text-xs font-medium text-[var(--forest)]">Selected</span>
+                      ) : (
+                        <Button size="sm" variant="outline" disabled={selectingBusiness} onClick={() => selectHmrcBusiness(b.businessId)}>
+                          Use this one
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+          )}
         </TabsContent>
 
         <TabsContent value="notifications" className="mt-6">

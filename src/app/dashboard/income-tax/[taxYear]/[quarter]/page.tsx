@@ -79,8 +79,13 @@ export default function QuarterlyUpdatePage({
       toast.error(body.error ?? "Couldn't save your quarterly update. Please try again.");
       return;
     }
+    const data = await res.json();
     setSubmitted(true);
-    toast.success(`Quarterly update for Q${quarterNum} ${taxYear} saved. Direct HMRC submission isn't live on this account yet.`);
+    toast.success(
+      data.hmrcLive
+        ? `Quarterly update for Q${quarterNum} ${taxYear} submitted to HMRC.`
+        : `Quarterly update for Q${quarterNum} ${taxYear} saved. Direct HMRC submission isn't live on this account yet.`
+    );
   }
 
   if (obligationFound === null) {
@@ -211,9 +216,13 @@ export default function QuarterlyUpdatePage({
       <ConfirmationModal
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Save this quarterly update?"
-        description="This will record your quarterly update. Direct submission to HMRC isn't live on this account yet."
-        confirmLabel="Save Update"
+        title={process.env.NEXT_PUBLIC_HMRC_LIVE === "true" ? "Submit this quarterly update to HMRC?" : "Save this quarterly update?"}
+        description={
+          process.env.NEXT_PUBLIC_HMRC_LIVE === "true"
+            ? "This will be submitted directly to HMRC."
+            : "This will record your quarterly update. Direct submission to HMRC isn't live on this account yet."
+        }
+        confirmLabel={process.env.NEXT_PUBLIC_HMRC_LIVE === "true" ? "Submit to HMRC" : "Save Update"}
         variant="gold"
         onConfirm={handleSubmit}
       />
