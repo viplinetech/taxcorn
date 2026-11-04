@@ -70,6 +70,12 @@ export default function QuarterlyUpdatePage({
     setSubmitting(false);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
+      if (body.code === "SUBSCRIPTION_REQUIRED") {
+        toast.error(body.error ?? "An active subscription is required to submit.", {
+          action: { label: "View plans", onClick: () => (window.location.href = "/dashboard/billing") },
+        });
+        return;
+      }
       toast.error(body.error ?? "Couldn't save your quarterly update. Please try again.");
       return;
     }

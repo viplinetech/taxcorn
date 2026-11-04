@@ -4,6 +4,7 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
+import { hasActiveSubscriptionFor } from "@/lib/subscription";
 
 // Real persistence and audit trail now, real HMRC MTD VAT submission once OAuth
 // credentials exist - same pattern as CT600. The generated reference is an
@@ -22,6 +23,10 @@ const submitSchema = z.object({
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  if (!(await hasActiveSubscriptionFor(session.user.id, "vat"))) {
+    return NextResponse.json({ error: "An active VAT or Bundle subscription is required to submit a return.", code: "SUBSCRIPTION_REQUIRED" }, { status: 402 });
+  }
 
   const body = await request.json().catch(() => null);
   const parsed = submitSchema.safeParse(body);

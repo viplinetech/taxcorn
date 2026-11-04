@@ -107,6 +107,12 @@ export default function VATReturnFormPage({
     setSubmitting(false);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
+      if (body.code === "SUBSCRIPTION_REQUIRED") {
+        toast.error(body.error ?? "An active subscription is required to submit.", {
+          action: { label: "View plans", onClick: () => (window.location.href = "/dashboard/billing") },
+        });
+        return;
+      }
       toast.error(body.error ?? "Couldn't submit your VAT return. Please try again.");
       return;
     }

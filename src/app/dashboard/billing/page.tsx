@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Crown, CreditCard, Receipt } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,10 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { formatDate } from "@/lib/format";
 import type { PlanKey, PricingPlanData } from "@/lib/pricing";
 import { formatPricePeriod } from "@/lib/pricing";
+
+// Corporation Tax stays free while we're going through HMRC registration - only
+// VAT, Income Tax and the Bundle are purchasable through Stripe for now.
+const PAYABLE_PLANS: PlanKey[] = ["vat", "incomeTax", "bundle"];
 
 const PLAN_LABELS: { key: PlanKey; name: string; subscriptionKey: string }[] = [
   { key: "vat", name: "VAT Only", subscriptionKey: "VAT_ONLY" },
@@ -27,6 +32,36 @@ type Subscription = {
 export default function BillingPage() {
   const [plans, setPlans] = useState<Record<PlanKey, PricingPlanData> | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null | undefined>(undefined);
+  const [startingCheckout, setStartingCheckout] = useState<PlanKey | null>(null);
+  const [openingPortal, setOpeningPortal] = useState(false);
+
+  async function startCheckout(plan: PlanKey) {
+    setStartingCheckout(plan);
+    const res = await fetch("/api/billing/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ plan }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.url) {
+      toast.error(data.error ?? "Couldn't start checkout. Please try again.");
+      setStartingCheckout(null);
+      return;
+    }
+    window.location.href = data.url;
+  }
+
+  async function openPortal() {
+    setOpeningPortal(true);
+    const res = await fetch("/api/billing/portal", { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    setOpeningPortal(false);
+    if (!res.ok || !data.url) {
+      toast.error(data.error ?? "Couldn't open billing management. Please try again.");
+      return;
+    }
+    window.location.href = data.url;
+  }
 
   useEffect(() => {
     fetch("/api/pricing")
@@ -74,18 +109,32 @@ export default function BillingPage() {
             ? "No renewal date on file"
             : "You don't have an active subscription yet"}
         </p>
-        <Button asChild className="mt-4 min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
-          <Link href="/pricing">{subscription ? "Change Plan" : "Choose a Plan"}</Link>
-        </Button>
+        {subscription?.status === "ACTIVE" ? (
+          <Button onClick={openPortal} disabled={openingPortal} className="mt-4 min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
+            {openingPortal ? "Opening…" : "Manage Plan"}
+          </Button>
+        ) : (
+          <Button asChild className="mt-4 min-h-[48px] rounded-full bg-brand-gradient text-white shadow-brand transition-brand hover:scale-[1.02] hover:brightness-105">
+            <Link href="/pricing">Choose a Plan</Link>
+          </Button>
+        )}
       </Card>
 
       <Card className="p-5 md:p-6 space-y-4">
         <h2 className="font-heading text-lg font-semibold flex items-center gap-2"><CreditCard className="h-5 w-5 text-[var(--navy)]" /> Payment Method</h2>
         <div className="flex items-center justify-between rounded-xl border border-border p-4">
-          <p className="text-sm text-muted-foreground">No payment method on file yet.</p>
-          <Button variant="outline" size="sm" className="min-h-[40px]" disabled>
-            Coming soon
-          </Button>
+          <p className="text-sm text-muted-foreground">
+            {subscription?.status === "ACTIVE" ? "Managed securely through Stripe." : "No payment method on file yet."}
+          </p>
+          {subscription?.status === "ACTIVE" ? (
+            <Button variant="outline" size="sm" className="min-h-[40px]" onClick={openPortal} disabled={openingPortal}>
+              {openingPortal ? "Opening…" : "Manage"}
+            </Button>
+          ) : (
+            <Button asChild variant="outline" size="sm" className="min-h-[40px]">
+              <Link href="/pricing">Add payment method</Link>
+            </Button>
+          )}
         </div>
       </Card>
 
@@ -111,9 +160,19 @@ export default function BillingPage() {
                 </p>
                 {isCurrent ? (
                   <span className="mt-2 inline-block text-xs font-medium text-[var(--teal)]">Current plan</span>
+                ) : PAYABLE_PLANS.includes(p.key) ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="mt-2 min-h-[40px]"
+                    onClick={() => startCheckout(p.key)}
+                    disabled={startingCheckout !== null}
+                  >
+                    {startingCheckout === p.key ? "Redirecting…" : "Switch"}
+                  </Button>
                 ) : (
                   <Button asChild size="sm" variant="outline" className="mt-2 min-h-[40px]">
-                    <Link href="/pricing">Switch</Link>
+                    <Link href="/pricing">Learn more</Link>
                   </Button>
                 )}
               </div>
@@ -122,11 +181,15 @@ export default function BillingPage() {
         </div>
       </Card>
 
-      {subscription && (
+      {subscription?.status === "ACTIVE" && (
         <div className="text-center">
-          <Link href="/dashboard/support" className="text-sm text-muted-foreground underline underline-offset-2 hover:text-[#B91C1C]">
-            Contact support to cancel your subscription
-          </Link>
+          <button
+            onClick={openPortal}
+            disabled={openingPortal}
+            className="text-sm text-muted-foreground underline underline-offset-2 hover:text-[#B91C1C]"
+          >
+            Cancel your subscription
+          </button>
         </div>
       )}
     </div>
