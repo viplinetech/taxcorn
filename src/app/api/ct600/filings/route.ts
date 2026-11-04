@@ -9,6 +9,27 @@ import { submitCT600ToHmrc } from "@/lib/ct600/govtalk-client";
 import type { CT600Data } from "@/lib/ct600/types";
 import { validateIxbrl } from "@/lib/ct600/ixbrl-validate";
 
+// Finds one unused, actually-paid CT600Payment for this user and atomically marks it
+// used, linking it to this filing. The usedAt: null in the update's where clause means
+// two concurrent submissions can't both claim the same payment - whichever loses the
+// race gets 0 rows updated and the PAYMENT_REQUIRED error below.
+async function consumeCT600Payment(userId: string, filingId: string): Promise<boolean> {
+  const payment = await prisma.cT600Payment.findFirst({
+    where: { userId, usedAt: null, stripePaymentIntentId: { not: null } },
+    orderBy: { createdAt: "asc" },
+  });
+  if (!payment) return false;
+
+  const { count } = await prisma.cT600Payment.updateMany({
+    where: { id: payment.id, usedAt: null },
+    data: { usedAt: new Date() },
+  });
+  if (count === 0) return false;
+
+  await prisma.cT600Filing.update({ where: { id: filingId }, data: { stripePaymentId: payment.stripePaymentIntentId } });
+  return true;
+}
+
 const directorSchema = z.object({
   name: z.string().min(1),
   niNumber: z.string().optional(),
@@ -202,6 +223,16 @@ export async function POST(request: Request) {
             code: "IXBRL_REQUIRED",
             message:
               "HMRC requires your accounts and tax computation as iXBRL files. Upload both on the Accounts step; your accountant or accounts software can export them.",
+          },
+        ],
+      };
+    } else if (!(await consumeCT600Payment(session.user.id, filing.id))) {
+      submission = {
+        ok: false,
+        errors: [
+          {
+            code: "PAYMENT_REQUIRED",
+            message: "Payment is required before this return can be submitted to HMRC. Please complete payment and try again.",
           },
         ],
       };

@@ -35,3 +35,9 @@ export function priceIdFor(plan: PayablePlanKey): string {
 export function subscriptionPlanFor(plan: PayablePlanKey) {
   return SUBSCRIPTION_PLAN[plan];
 }
+
+export function ct600PriceId(): string {
+  const id = process.env.STRIPE_CT600_PRICE_ID;
+  if (!id) throw new Error("STRIPE_CT600_PRICE_ID is not set.");
+  return id;
+}

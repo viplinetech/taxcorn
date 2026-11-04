@@ -353,6 +353,16 @@ export default function CorporationTaxPage() {
     setDirectors((prev) => prev.map((d, idx) => (idx === i ? { ...d, [field]: value } : d)));
   }
 
+  async function startCt600Checkout() {
+    const res = await fetch("/api/billing/ct600-checkout", { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.url) {
+      toast.error(data.error ?? "Couldn't start payment. Please try again.");
+      return;
+    }
+    window.location.href = data.url;
+  }
+
   async function handleSubmit() {
     if (directors.filter((d) => d.name.trim()).length === 0) {
       toast.error("At least one director is required.");
@@ -425,7 +435,17 @@ export default function CorporationTaxPage() {
       return;
     }
     const data = await res.json();
-    const sub = data.hmrcSubmission as { ok: boolean; errors?: { message: string }[] } | null;
+    const sub = data.hmrcSubmission as { ok: boolean; errors?: { code: string; message: string }[] } | null;
+    const paymentRequired = sub?.errors?.some((e) => e.code === "PAYMENT_REQUIRED");
+
+    if (paymentRequired) {
+      toast.error("Payment is required before this return can be sent to HMRC.", {
+        action: { label: "Pay & Submit", onClick: () => startCt600Checkout() },
+      });
+      setSubmitted(null);
+      return;
+    }
+
     setSubmitted({
       filingId: data.filingId,
       status: !sub ? "SAVED" : sub.ok ? "PROCESSING" : "REJECTED",

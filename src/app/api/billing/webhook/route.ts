@@ -27,6 +27,16 @@ export async function POST(request: Request) {
     case "checkout.session.completed": {
       const checkoutSession = event.data.object as Stripe.Checkout.Session;
       const userId = checkoutSession.metadata?.userId ?? checkoutSession.client_reference_id;
+
+      if (checkoutSession.mode === "payment" && checkoutSession.metadata?.product === "ct600" && userId) {
+        await prisma.cT600Payment.updateMany({
+          where: { stripeSessionId: checkoutSession.id, usedAt: null },
+          data: { stripePaymentIntentId: checkoutSession.payment_intent ? String(checkoutSession.payment_intent) : null },
+        });
+        await logAudit({ userId, action: "CT600_PAYMENT_COMPLETED", endpoint: "/api/billing/webhook", responseCode: 200 });
+        break;
+      }
+
       const plan = checkoutSession.metadata?.plan;
       if (userId && plan && checkoutSession.subscription && checkoutSession.customer) {
         await upsertSubscription({

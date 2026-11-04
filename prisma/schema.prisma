@@ -51,33 +51,34 @@ enum FilingStatus {
 }
 
 model User {
-  id                 String    @id @default(cuid())
-  email              String    @unique
-  name               String?
-  phone              String?
-  profilePhoto        String?
-  passwordHash       String?
-  twoFactorEnabled   Boolean   @default(false)
-  role               UserRole  @default(USER)
+  id               String   @id @default(cuid())
+  email            String   @unique
+  name             String?
+  phone            String?
+  profilePhoto     String?
+  passwordHash     String?
+  twoFactorEnabled Boolean  @default(false)
+  role             UserRole @default(USER)
 
-  businessName       String?
-  businessType       BusinessType?
-  utrNumber          String?
-  vatNumber          String?
-  companyNumber      String?
-  businessAddress    String?
+  businessName    String?
+  businessType    BusinessType?
+  utrNumber       String?
+  vatNumber       String?
+  companyNumber   String?
+  businessAddress String?
 
-  onboardingComplete Boolean   @default(false)
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  onboardingComplete Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
-  hmrcConnection       HMRCConnection?
-  subscriptions        Subscription[]
+  hmrcConnection        HMRCConnection?
+  subscriptions         Subscription[]
   vatObligations        VATObligation[]
   vatReturns            VATReturn[]
   incomeTaxObligations  IncomeTaxObligation[]
   incomeTaxSubmissions  IncomeTaxSubmission[]
   ct600Filings          CT600Filing[]
+  ct600Payments         CT600Payment[]
   companiesHouseFilings CompaniesHouseFiling[]
   selfAssessmentReturns SelfAssessmentReturn[]
   auditLogs             AuditLog[]
@@ -88,16 +89,16 @@ model User {
 }
 
 model HMRCConnection {
-  id                  String   @id @default(cuid())
-  userId              String   @unique
-  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken         String
   refreshToken        String
   tokenExpiry         DateTime
   governmentGatewayId String
-  connectedAt         DateTime @default(now())
+  connectedAt         DateTime  @default(now())
   lastSyncedAt        DateTime?
-  isActive            Boolean  @default(true)
+  isActive            Boolean   @default(true)
 }
 
 model Subscription {
@@ -114,50 +115,50 @@ model Subscription {
 }
 
 model VATObligation {
-  id         String            @id @default(cuid())
+  id         String           @id @default(cuid())
   userId     String
-  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   periodKey  String
   periodFrom DateTime
   periodTo   DateTime
   dueDate    DateTime
-  status     ObligationStatus  @default(OPEN)
+  status     ObligationStatus @default(OPEN)
   hmrcStatus String?
   returns    VATReturn[]
 }
 
 model VATReturn {
-  id              String         @id @default(cuid())
+  id              String        @id @default(cuid())
   userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   vatObligationId String
-  vatObligation   VATObligation  @relation(fields: [vatObligationId], references: [id], onDelete: Cascade)
-  box1            Decimal        @default(0)
-  box2            Decimal        @default(0)
-  box3            Decimal        @default(0)
-  box4            Decimal        @default(0)
-  box5            Decimal        @default(0)
-  box6            Decimal        @default(0)
-  box7            Decimal        @default(0)
-  box8            Decimal        @default(0)
-  box9            Decimal        @default(0)
-  status          FilingStatus   @default(DRAFT)
+  vatObligation   VATObligation @relation(fields: [vatObligationId], references: [id], onDelete: Cascade)
+  box1            Decimal       @default(0)
+  box2            Decimal       @default(0)
+  box3            Decimal       @default(0)
+  box4            Decimal       @default(0)
+  box5            Decimal       @default(0)
+  box6            Decimal       @default(0)
+  box7            Decimal       @default(0)
+  box8            Decimal       @default(0)
+  box9            Decimal       @default(0)
+  status          FilingStatus  @default(DRAFT)
   hmrcReference   String?
   submittedAt     DateTime?
   receiptUrl      String?
-  isDraft         Boolean        @default(true)
+  isDraft         Boolean       @default(true)
 }
 
 model IncomeTaxObligation {
-  id         String            @id @default(cuid())
+  id         String           @id @default(cuid())
   userId     String
-  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   taxYear    String
   quarter    Int
   periodFrom DateTime
   periodTo   DateTime
   dueDate    DateTime
-  status     ObligationStatus  @default(OPEN)
+  status     ObligationStatus @default(OPEN)
 }
 
 model IncomeTaxSubmission {
@@ -193,92 +194,106 @@ enum CT600AccountsType {
 // number (filingScope, accountsType, associatedCompanies, capitalAllowances) are
 // TaxCorn-side inputs that feed the boxes that do exist.
 model CT600Filing {
-  id                   String            @id @default(cuid())
-  userId               String
-  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  filingScope          CT600FilingScope  @default(HMRC_ONLY)
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filingScope CT600FilingScope @default(HMRC_ONLY)
 
   // Company information (Boxes 1-3)
-  companyName          String
-  companyNumber        String?
-  utr                  String?
+  companyName   String
+  companyNumber String?
+  utr           String?
 
   // Period covered by this return (Boxes 30/35)
   accountingPeriodFrom DateTime
   accountingPeriodTo   DateTime
-  isFirstReturn        Boolean           @default(false)
+  isFirstReturn        Boolean  @default(false)
 
   // Accounts basis for the figures below
-  accountsType         CT600AccountsType @default(MICRO_ENTITY)
+  accountsType CT600AccountsType @default(MICRO_ENTITY)
 
   // Box 145: turnover
-  turnover             Decimal           @default(0)
+  turnover Decimal @default(0)
 
   // Trading profits (Box 155 trading profit, Box 160 losses b/f, Box 165 net)
-  tradingProfit        Decimal           @default(0)
-  lossesBroughtForward Decimal           @default(0)
-  capitalAllowances    Decimal           @default(0)
-  netTradingProfit     Decimal           @default(0)
+  tradingProfit        Decimal @default(0)
+  lossesBroughtForward Decimal @default(0)
+  capitalAllowances    Decimal @default(0)
+  netTradingProfit     Decimal @default(0)
 
   // Capital allowances breakdown
-  aiaAmount            Decimal           @default(0)
-  wdaMainPool          Decimal           @default(0)
-  wdaSpecialRate       Decimal           @default(0)
-  fyaAmount            Decimal           @default(0)
-  sbaAmount            Decimal           @default(0)
+  aiaAmount      Decimal @default(0)
+  wdaMainPool    Decimal @default(0)
+  wdaSpecialRate Decimal @default(0)
+  fyaAmount      Decimal @default(0)
+  sbaAmount      Decimal @default(0)
 
   // Other income
-  bankInterest         Decimal           @default(0) // Box 170
-  annualPayments       Decimal           @default(0) // Box 175
-  propertyIncome       Decimal           @default(0) // Box 190
-  nonExemptDividends   Decimal           @default(0) // Box 180
-  nonTradingGainsIntangibles Decimal     @default(0) // Box 195
-  otherIncome          Decimal           @default(0) // Box 205
-  chargeableGains      Decimal           @default(0) // Box 220 (net)
-  grossChargeableGains Decimal           @default(0) // Box 210
-  allowableLosses      Decimal           @default(0) // Box 215
+  bankInterest               Decimal @default(0) // Box 170
+  annualPayments             Decimal @default(0) // Box 175
+  propertyIncome             Decimal @default(0) // Box 190
+  nonExemptDividends         Decimal @default(0) // Box 180
+  nonTradingGainsIntangibles Decimal @default(0) // Box 195
+  otherIncome                Decimal @default(0) // Box 205
+  chargeableGains            Decimal @default(0) // Box 220 (net)
+  grossChargeableGains       Decimal @default(0) // Box 210
+  allowableLosses            Decimal @default(0) // Box 215
 
   // Deductions and reliefs
-  charitableDonations  Decimal           @default(0) // Box 305
-  managementExpenses   Decimal           @default(0) // Box 245
-  rdEnhancedExpenditure Decimal          @default(0) // Box 660
-  rdTaxCredit          Decimal           @default(0) // Box 530
-  lossCarryBack        Decimal           @default(0)
-  groupReliefClaimed   Decimal           @default(0) // Box 310
+  charitableDonations   Decimal @default(0) // Box 305
+  managementExpenses    Decimal @default(0) // Box 245
+  rdEnhancedExpenditure Decimal @default(0) // Box 660
+  rdTaxCredit           Decimal @default(0) // Box 530
+  lossCarryBack         Decimal @default(0)
+  groupReliefClaimed    Decimal @default(0) // Box 310
 
   // Derived totals
-  profitsBeforeDonations Decimal         @default(0) // Box 300
-  profitsChargeable    Decimal           @default(0) // Box 315
+  profitsBeforeDonations Decimal @default(0) // Box 300
+  profitsChargeable      Decimal @default(0) // Box 315
 
   // Tax calculation
-  associatedCompanies  Int               @default(0) // Box 326
-  exemptDividends      Decimal           @default(0) // Box 510 (for augmented profits)
-  taxAtMainRate        Decimal           @default(0) // Box 430
-  marginalRelief       Decimal           @default(0) // Box 435
-  taxDue               Decimal           @default(0) // Box 440
-  incomeTaxDeducted    Decimal           @default(0) // Box 515
-  ctPayable            Decimal           @default(0) // Box 525
+  associatedCompanies Int     @default(0) // Box 326
+  exemptDividends     Decimal @default(0) // Box 510 (for augmented profits)
+  taxAtMainRate       Decimal @default(0) // Box 430
+  marginalRelief      Decimal @default(0) // Box 435
+  taxDue              Decimal @default(0) // Box 440
+  incomeTaxDeducted   Decimal @default(0) // Box 515
+  ctPayable           Decimal @default(0) // Box 525
 
   // Balance sheet
-  totalAssets          Decimal           @default(0)
-  totalLiabilities     Decimal           @default(0)
+  totalAssets      Decimal @default(0)
+  totalLiabilities Decimal @default(0)
 
   // Directors (JSON array of {name, niNumber?})
-  directors            Json              @default("[]")
+  directors Json @default("[]")
 
   accountsFileName     String?
   computationsFileName String?
 
-  status                FilingStatus @default(DRAFT)
-  hmrcReference         String?
+  status            FilingStatus @default(DRAFT)
+  hmrcReference     String?
   // Set once HMRC acknowledges a submission; used to poll for the final result.
-  hmrcCorrelationId     String?
-  hmrcPollUrl           String?
-  hmrcErrors            Json?
-  stripePaymentId       String?
-  submittedAt           DateTime?
-  createdAt              DateTime     @default(now())
-  updatedAt              DateTime     @updatedAt
+  hmrcCorrelationId String?
+  hmrcPollUrl       String?
+  hmrcErrors        Json?
+  stripePaymentId   String?
+  submittedAt       DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+// A one-off Stripe payment (not a subscription, unlike Subscription above) for a
+// single CT600 filing. Created when checkout starts, filled in and marked used once
+// a real HMRC submission consumes it - the filings route requires an unused row here
+// before it will attempt a live submission, once HMRC_CT_LIVE is on.
+model CT600Payment {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSessionId       String    @unique
+  stripePaymentIntentId String?
+  usedAt                DateTime?
+  createdAt             DateTime  @default(now())
 }
 
 // Confirmation Statement filings to Companies House - a separate government body
@@ -312,13 +327,13 @@ model SelfAssessmentReturn {
 }
 
 model AuditLog {
-  id           String   @id @default(cuid())
+  id           String    @id @default(cuid())
   userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   action       String
   endpoint     String
   responseCode Int
-  timestamp    DateTime @default(now())
+  timestamp    DateTime  @default(now())
   ipAddress    String?
   // Set when staff archive an entry from /taxcornbackoffice/audit-log. Archived
   // entries older than 30 days are permanently deleted (see purgeExpiredAuditLogs
@@ -331,35 +346,35 @@ model AuditLog {
 // Singleton row (id always "default") holding site-wide branding assets, editable
 // only from /staff-console/settings by ADMIN/SUPPORT staff.
 model SiteSettings {
-  id              String   @id @default("default")
-  lightLogoUrl    String?
-  darkLogoUrl     String?
+  id               String   @id @default("default")
+  lightLogoUrl     String?
+  darkLogoUrl      String?
   // Browser tab icon. Served via an explicit <link rel="icon"> in metadata (see
   // generateMetadata in layout.tsx), which browsers prefer over the static
   // src/app/favicon.ico convention, so this takes effect without a rebuild.
-  faviconUrl      String?
+  faviconUrl       String?
   // Social share preview image (Open Graph / Twitter Card) - what shows up when the
   // site is linked on WhatsApp, LinkedIn, X/Twitter, Facebook, iMessage, Slack etc.
   // Stored pre-processed to the 1200x630 size those platforms expect.
-  ogImageUrl      String?
+  ogImageUrl       String?
   // When false, the whole public site asks search engines not to crawl or index it
   // (robots.txt Disallow: / plus a sitewide noindex meta tag). Defaults to true -
   // crawlable - since that's the normal state for a live marketing site.
-  siteIndexable   Boolean  @default(true)
+  siteIndexable    Boolean  @default(true)
   // When false, public pages (homepage, pricing page, meta descriptions) show "Pricing
   // coming soon" instead of actual figures. Defaults to false - pricing isn't finalised
   // yet - flip on once real prices are set in /taxcornbackoffice/pricing.
-  pricingVisible  Boolean  @default(false)
+  pricingVisible   Boolean  @default(false)
   // Site-wide contact/legal details shown on the Contact page, footer and error pages.
   // Nullable so existing rows keep working without a migration data-fix; callers fall
   // back to the historical hardcoded values when null (see src/lib/site-settings.ts).
-  supportEmail    String?
-  companyLegalText String? @db.Text
+  supportEmail     String?
+  companyLegalText String?  @db.Text
   // MTD quarterly deadline calendar for the current tax year, admin-edited so it can be
   // rolled forward each April without a code deploy. Shape: { q1, q2, q3, q4: { from, to, due } }.
-  mtdCalendar     Json?
-  updatedAt       DateTime @updatedAt
-  updatedById     String?
+  mtdCalendar      Json?
+  updatedAt        DateTime @updatedAt
+  updatedById      String?
 }
 
 // Editable customer testimonials shown on the homepage. Authored directly in one
