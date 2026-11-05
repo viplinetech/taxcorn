@@ -38,6 +38,9 @@ export async function POST(request: Request) {
     where: { taxYear: data.taxYear, quarter: data.quarter, userId: session.user.id },
   });
   if (!obligation) return NextResponse.json({ error: "Quarterly obligation not found." }, { status: 404 });
+  if (obligation.status === "SUBMITTED") {
+    return NextResponse.json({ error: "This quarterly update has already been submitted for this period." }, { status: 409 });
+  }
 
   const totalIncome = data.turnover + data.otherIncome;
   const totalExpenses = Object.values(data.expenses).reduce((sum, v) => sum + v, 0);

@@ -42,6 +42,9 @@ export async function POST(request: Request) {
     where: { periodKey: data.periodKey, userId: session.user.id },
   });
   if (!obligation) return NextResponse.json({ error: "VAT obligation not found." }, { status: 404 });
+  if (obligation.status === "SUBMITTED") {
+    return NextResponse.json({ error: "This VAT return has already been submitted for this period." }, { status: 409 });
+  }
 
   const box3 = data.box1 + data.box2;
   const box5 = box3 - data.box4;
