@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -38,7 +38,13 @@ export async function POST(request: Request) {
     await sendEmail({
       to: user.email,
       subject: "Reset your TaxCorn password",
-      html: `<p>We received a request to reset your TaxCorn password.</p><p><a href="${resetUrl}">Click here to choose a new password</a>. This link expires in 1 hour.</p><p>If you didn't request this, you can safely ignore this email.</p>`,
+      html: renderEmailLayout({
+        previewText: "Reset your TaxCorn password - this link expires in 1 hour.",
+        heading: "Reset your password",
+        bodyHtml: `<p>We received a request to reset the password for <strong>${user.email}</strong>.</p><p>This link expires in 1 hour and can only be used once. If you didn't request this, you can safely ignore this email - your password won't change.</p>`,
+        ctaLabel: "Choose a new password",
+        ctaUrl: resetUrl,
+      }),
       text: `Reset your TaxCorn password: ${resetUrl} (expires in 1 hour). If you didn't request this, ignore this email.`,
     });
   }

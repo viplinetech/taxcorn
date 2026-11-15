@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -57,11 +57,18 @@ export async function POST(request: Request) {
     ipAddress: ip,
   });
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk";
   await sendEmail({
     to: user.email,
     subject: "Welcome to TaxCorn",
-    html: `<p>Welcome to TaxCorn! Your account (${user.email}) is ready.</p><p>You can log in any time at <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/login">taxcorn.co.uk</a>.</p>`,
-    text: `Welcome to TaxCorn! Your account (${user.email}) is ready. Log in at ${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/login`,
+    html: renderEmailLayout({
+      previewText: "Your TaxCorn account is ready.",
+      heading: "Welcome to TaxCorn",
+      bodyHtml: `<p>Your account <strong>${user.email}</strong> has been created. You're ready to prepare and file your UK taxes in minutes.</p><p>If you didn't create this account, you can safely ignore this email.</p>`,
+      ctaLabel: "Go to your dashboard",
+      ctaUrl: `${siteUrl}/login`,
+    }),
+    text: `Welcome to TaxCorn! Your account (${user.email}) is ready. Log in at ${siteUrl}/login`,
   });
 
   return NextResponse.json({ success: true, email: user.email });
