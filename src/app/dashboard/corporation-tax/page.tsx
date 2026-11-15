@@ -605,7 +605,7 @@ export default function CorporationTaxPage() {
                   <h2 className="font-heading text-lg font-semibold flex items-center gap-2">
                     <Building2 className="h-5 w-5 text-teal" /> Company details
                   </h2>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-4">
                     <CompanySearchInput
                       value={companyName}
                       onChange={setCompanyName}
