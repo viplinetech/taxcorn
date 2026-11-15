@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,6 +19,8 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function ResetPasswordPage() {
   const t = useTranslations("resetPassword");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
   const [showPassword, setShowPassword] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -40,8 +42,21 @@ export default function ResetPasswordPage() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async () => {
-    await new Promise((r) => setTimeout(r, 700));
+  const onSubmit = async (data: FormValues) => {
+    if (!token) {
+      toast.error("This reset link is invalid. Please request a new one.");
+      return;
+    }
+    const res = await fetch("/api/auth/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, password: data.password }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      toast.error(body.error ?? "Couldn't reset your password. Please try again.");
+      return;
+    }
     setDone(true);
     toast.success(t("toastSuccess"));
     setTimeout(() => router.push("/login"), 1500);
@@ -57,7 +72,22 @@ export default function ResetPasswordPage() {
 
         <Card className="mt-8 rounded-2xl border-border shadow-sm">
           <CardContent className="p-6">
-            {done ? (
+            {!token ? (
+              <div className="flex flex-col items-center text-center">
+                <h1 className="font-heading text-xl font-semibold text-navy dark:text-white">
+                  Invalid reset link
+                </h1>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  This password reset link is missing or invalid. Please request a new one.
+                </p>
+                <Link
+                  href="/forgot-password"
+                  className="mt-4 text-sm font-medium text-navy dark:text-white hover:underline"
+                >
+                  Request a new link
+                </Link>
+              </div>
+            ) : done ? (
               <div className="flex flex-col items-center text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest/10">
                   <CheckCircle2 className="h-6 w-6 text-forest" aria-hidden="true" />

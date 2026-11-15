@@ -31,7 +31,13 @@ export default function ForgotPasswordPage() {
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (data: FormValues) => {
-    await new Promise((r) => setTimeout(r, 700));
+    await fetch("/api/auth/forgot-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: data.email }),
+    }).catch(() => null);
+    // Always show success, whether or not an account matched - prevents using
+    // this form to probe which emails are registered.
     setSentTo(data.email);
     setSent(true);
   };

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
+import { sendEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -54,6 +55,13 @@ export async function POST(request: Request) {
     endpoint: "/api/register",
     responseCode: 201,
     ipAddress: ip,
+  });
+
+  await sendEmail({
+    to: user.email,
+    subject: "Welcome to TaxCorn",
+    html: `<p>Welcome to TaxCorn! Your account (${user.email}) is ready.</p><p>You can log in any time at <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/login">taxcorn.co.uk</a>.</p>`,
+    text: `Welcome to TaxCorn! Your account (${user.email}) is ready. Log in at ${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/login`,
   });
 
   return NextResponse.json({ success: true, email: user.email });
