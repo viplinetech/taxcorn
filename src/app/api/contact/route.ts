@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       const { supportEmail } = await getSiteSettings();
       await resend.emails.send({
-        from: process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk",
+        from: `TaxCorn <${process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk"}>`,
         to: supportEmail,
         replyTo: email,
         subject: `Contact form: ${subject}`,

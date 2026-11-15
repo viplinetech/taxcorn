@@ -1,5 +1,7 @@
 import { COMPANY, registeredOfficeOneLine } from "@/lib/company-info";
 
+const FROM_ADDRESS = `${COMPANY.tradingName} <${process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk"}>`;
+
 // Thin wrapper around Resend so callers don't each re-check RESEND_API_KEY and
 // re-import the SDK. Failing silently matches /api/contact's existing pattern -
 // email delivery is a bonus on top of data that's already safely stored, except
@@ -10,7 +12,7 @@ export async function sendEmail(params: { to: string; subject: string; html: str
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk",
+      from: FROM_ADDRESS,
       to: params.to,
       subject: params.subject,
       html: params.html,
@@ -74,7 +76,7 @@ export function renderEmailLayout(params: {
                   ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 4px 0;">
                       <tr>
                         <td style="border-radius:999px;background-color:${CTA};">
-                          <a href="${ctaUrl}" style="display:inline-block;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">${ctaLabel}</a>
+                          <a href="${ctaUrl}" style="display:inline-block;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;white-space:nowrap;">${ctaLabel}</a>
                         </td>
                       </tr>
                     </table>`
