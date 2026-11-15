@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { hasActiveSubscriptionFor } from "@/lib/subscription";
 import { submitQuarterlyUpdateToHmrc } from "@/lib/hmrc/itsa-client";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
+import { formatCurrency } from "@/lib/format";
 
 // Real HMRC MTD Income Tax quarterly update when NEXT_PUBLIC_HMRC_LIVE is on and the
 // user has connected HMRC, set their NINO, and selected a business (see
@@ -114,6 +116,21 @@ export async function POST(request: Request) {
     responseCode: 200,
     ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
   });
+
+  if (session.user.email) {
+    await sendEmail({
+      to: session.user.email,
+      subject: hmrcLive ? "Your quarterly update has been submitted to HMRC" : "Your quarterly update has been saved",
+      html: renderEmailLayout({
+        previewText: `Q${data.quarter} ${data.taxYear} quarterly update, reference ${reference}.`,
+        heading: hmrcLive ? "Quarterly update submitted" : "Quarterly update saved",
+        bodyHtml: `<p>Your quarterly update for <strong>Q${data.quarter} ${data.taxYear}</strong> has been ${hmrcLive ? "submitted to HMRC" : "recorded"}.</p><p>Reference: <strong>${reference}</strong><br>Net profit: <strong>${formatCurrency(netProfit)}</strong></p>`,
+        ctaLabel: "View your Income Tax updates",
+        ctaUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/dashboard/income-tax`,
+      }),
+      text: `Your quarterly update for Q${data.quarter} ${data.taxYear} has been ${hmrcLive ? "submitted to HMRC" : "recorded"}. Reference: ${reference}.`,
+    });
+  }
 
   return NextResponse.json({ submission, reference, hmrcLive });
 }

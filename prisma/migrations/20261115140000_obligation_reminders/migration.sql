@@ -1,0 +1,2 @@
+ALTER TABLE "VATObligation" ADD COLUMN IF NOT EXISTS "reminderSentAt" TIMESTAMP(3);
+ALTER TABLE "IncomeTaxObligation" ADD COLUMN IF NOT EXISTS "reminderSentAt" TIMESTAMP(3);

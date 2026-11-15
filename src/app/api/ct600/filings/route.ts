@@ -8,6 +8,8 @@ import { computeCorporationTax } from "@/lib/corporation-tax-calc";
 import { submitCT600ToHmrc } from "@/lib/ct600/govtalk-client";
 import type { CT600Data } from "@/lib/ct600/types";
 import { validateIxbrl } from "@/lib/ct600/ixbrl-validate";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
+import { formatCurrency } from "@/lib/format";
 
 // Finds one unused, actually-paid CT600Payment for this user and atomically marks it
 // used, linking it to this filing. The usedAt: null in the update's where clause means
@@ -288,6 +290,21 @@ export async function POST(request: Request) {
     responseCode: 200,
     ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
   });
+
+  if (submission?.ok && session.user.email) {
+    await sendEmail({
+      to: session.user.email,
+      subject: "Your CT600 has been submitted to HMRC",
+      html: renderEmailLayout({
+        previewText: `CT600 for ${d.companyName}, Corporation Tax payable ${formatCurrency(ctPayable)}.`,
+        heading: "CT600 submitted",
+        bodyHtml: `<p>The Corporation Tax return for <strong>${d.companyName}</strong> has been submitted to HMRC.</p><p>Corporation Tax payable: <strong>${formatCurrency(ctPayable)}</strong><br>Accounting period: <strong>${d.accountingPeriodFrom} – ${d.accountingPeriodTo}</strong></p>`,
+        ctaLabel: "View your Corporation Tax filings",
+        ctaUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/dashboard/corporation-tax`,
+      }),
+      text: `The Corporation Tax return for ${d.companyName} has been submitted to HMRC. Corporation Tax payable: ${formatCurrency(ctPayable)}.`,
+    });
+  }
 
   return NextResponse.json({
     filingId: filing.id,

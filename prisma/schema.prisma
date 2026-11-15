@@ -133,16 +133,17 @@ model Subscription {
 }
 
 model VATObligation {
-  id         String           @id @default(cuid())
-  userId     String
-  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  periodKey  String
-  periodFrom DateTime
-  periodTo   DateTime
-  dueDate    DateTime
-  status     ObligationStatus @default(OPEN)
-  hmrcStatus String?
-  returns    VATReturn[]
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  periodKey      String
+  periodFrom     DateTime
+  periodTo       DateTime
+  dueDate        DateTime
+  status         ObligationStatus @default(OPEN)
+  hmrcStatus     String?
+  reminderSentAt DateTime?
+  returns        VATReturn[]
 }
 
 model VATReturn {
@@ -168,15 +169,16 @@ model VATReturn {
 }
 
 model IncomeTaxObligation {
-  id         String           @id @default(cuid())
-  userId     String
-  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  taxYear    String
-  quarter    Int
-  periodFrom DateTime
-  periodTo   DateTime
-  dueDate    DateTime
-  status     ObligationStatus @default(OPEN)
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taxYear        String
+  quarter        Int
+  periodFrom     DateTime
+  periodTo       DateTime
+  dueDate        DateTime
+  status         ObligationStatus @default(OPEN)
+  reminderSentAt DateTime?
 }
 
 model IncomeTaxSubmission {

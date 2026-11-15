@@ -3,6 +3,27 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
+import { formatCurrency } from "@/lib/format";
+
+async function sendReceiptEmail(userId: string, params: { description: string; amount: number | null; currency: string | null }) {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+  if (!user?.email) return;
+  const amountText = params.amount != null && params.currency?.toLowerCase() === "gbp" ? formatCurrency(params.amount / 100) : null;
+
+  await sendEmail({
+    to: user.email,
+    subject: "Your TaxCorn payment receipt",
+    html: renderEmailLayout({
+      previewText: `Payment received for ${params.description}.`,
+      heading: "Payment received",
+      bodyHtml: `<p>Thanks - we've received your payment for <strong>${params.description}</strong>.</p>${amountText ? `<p>Amount charged: <strong>${amountText}</strong></p>` : ""}`,
+      ctaLabel: "View your billing",
+      ctaUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/dashboard/billing`,
+    }),
+    text: `Payment received for ${params.description}.${amountText ? ` Amount charged: ${amountText}.` : ""}`,
+  });
+}
 
 // Stripe signs this request itself - there is no logged-in user, so the signature
 // check below is the only thing standing between this endpoint and anyone who can
@@ -34,6 +55,11 @@ export async function POST(request: Request) {
           data: { stripePaymentIntentId: checkoutSession.payment_intent ? String(checkoutSession.payment_intent) : null },
         });
         await logAudit({ userId, action: "CT600_PAYMENT_COMPLETED", endpoint: "/api/billing/webhook", responseCode: 200 });
+        await sendReceiptEmail(userId, {
+          description: "your CT600 filing",
+          amount: checkoutSession.amount_total,
+          currency: checkoutSession.currency,
+        });
         break;
       }
 
@@ -46,6 +72,11 @@ export async function POST(request: Request) {
           stripeSubscriptionId: String(checkoutSession.subscription),
         });
         await logAudit({ userId, action: "SUBSCRIPTION_ACTIVATED", endpoint: "/api/billing/webhook", responseCode: 200 });
+        await sendReceiptEmail(userId, {
+          description: `your ${planLabel(plan)} subscription`,
+          amount: checkoutSession.amount_total,
+          currency: checkoutSession.currency,
+        });
       }
       break;
     }
@@ -83,6 +114,12 @@ function planKeyToEnum(plan: string): "VAT_ONLY" | "INCOME_TAX_ONLY" | "BUNDLE" 
   if (plan === "vat") return "VAT_ONLY";
   if (plan === "incomeTax") return "INCOME_TAX_ONLY";
   return "BUNDLE";
+}
+
+function planLabel(plan: string): string {
+  if (plan === "vat") return "VAT";
+  if (plan === "incomeTax") return "Income Tax";
+  return "Bundle";
 }
 
 async function upsertSubscription(params: {

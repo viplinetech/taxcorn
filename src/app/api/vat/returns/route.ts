@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { logAudit } from "@/lib/audit";
 import { hasActiveSubscriptionFor } from "@/lib/subscription";
 import { submitVatReturnToHmrc } from "@/lib/hmrc/vat-client";
+import { sendEmail, renderEmailLayout } from "@/lib/email";
+import { formatDate } from "@/lib/format";
 
 // Real HMRC MTD VAT submission when NEXT_PUBLIC_HMRC_LIVE is on and the user has
 // connected their HMRC account (see /dashboard/connect-hmrc). Until then, this just
@@ -123,6 +125,21 @@ export async function POST(request: Request) {
     responseCode: 200,
     ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
   });
+
+  if (session.user.email) {
+    await sendEmail({
+      to: session.user.email,
+      subject: hmrcLive ? "Your VAT return has been submitted to HMRC" : "Your VAT return has been saved",
+      html: renderEmailLayout({
+        previewText: `VAT return for ${formatDate(obligation.periodFrom)} – ${formatDate(obligation.periodTo)}, reference ${reference}.`,
+        heading: hmrcLive ? "VAT return submitted" : "VAT return saved",
+        bodyHtml: `<p>Your VAT return for <strong>${formatDate(obligation.periodFrom)} – ${formatDate(obligation.periodTo)}</strong> has been ${hmrcLive ? "submitted to HMRC" : "recorded"}.</p><p>Reference: <strong>${reference}</strong><br>Amount ${box5 >= 0 ? "owed to HMRC" : "reclaimable"}: <strong>£${Math.abs(box5).toFixed(2)}</strong></p>`,
+        ctaLabel: "View your VAT returns",
+        ctaUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk"}/dashboard/vat`,
+      }),
+      text: `Your VAT return for ${formatDate(obligation.periodFrom)} - ${formatDate(obligation.periodTo)} has been ${hmrcLive ? "submitted to HMRC" : "recorded"}. Reference: ${reference}.`,
+    });
+  }
 
   return NextResponse.json({ vatReturn, reference, hmrcLive });
 }
