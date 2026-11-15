@@ -1,27 +1,72 @@
 import { COMPANY, registeredOfficeOneLine } from "@/lib/company-info";
 
-const FROM_ADDRESS = `${COMPANY.tradingName} <${process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk"}>`;
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk";
+const FROM_ADDRESS = `${COMPANY.tradingName} <${FROM_EMAIL}>`;
 
-// Thin wrapper around Resend so callers don't each re-check RESEND_API_KEY and
-// re-import the SDK. Failing silently matches /api/contact's existing pattern -
-// email delivery is a bonus on top of data that's already safely stored, except
-// where a caller genuinely needs to know delivery failed (e.g. password reset).
-export async function sendEmail(params: { to: string; subject: string; html: string; text?: string }): Promise<boolean> {
+interface SendParams {
+  to: string;
+  subject: string;
+  html?: string;
+  text?: string;
+  replyTo?: string;
+}
+
+async function sendViaResend(params: SendParams): Promise<boolean> {
   if (!process.env.RESEND_API_KEY) return false;
   try {
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
+    const result = await resend.emails.send({
       from: FROM_ADDRESS,
       to: params.to,
       subject: params.subject,
-      html: params.html,
+      html: params.html ?? "",
       text: params.text,
+      replyTo: params.replyTo,
     });
-    return true;
+    // The Resend SDK resolves (not throws) on an API-level error, putting it in
+    // .error instead - e.g. once the free plan's daily/monthly quota is hit.
+    return !result.error;
   } catch {
     return false;
   }
+}
+
+// Fallback used only when Resend fails (quota hit, API error, etc.) - a second,
+// independent provider so a single provider's outage or quota doesn't mean no
+// welcome/reset/contact emails go out at all.
+async function sendViaMailjet(params: SendParams): Promise<boolean> {
+  if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) return false;
+  try {
+    const auth = Buffer.from(`${process.env.MAILJET_API_KEY}:${process.env.MAILJET_SECRET_KEY}`).toString("base64");
+    const res = await fetch("https://api.mailjet.com/v3.1/send", {
+      method: "POST",
+      headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        Messages: [
+          {
+            From: { Email: FROM_EMAIL, Name: COMPANY.tradingName },
+            To: [{ Email: params.to }],
+            ...(params.replyTo ? { ReplyTo: { Email: params.replyTo } } : {}),
+            Subject: params.subject,
+            HTMLPart: params.html,
+            TextPart: params.text,
+          },
+        ],
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// Failing silently matches /api/contact's existing pattern - email delivery is
+// a bonus on top of data that's already safely stored, except where a caller
+// genuinely needs to know delivery failed (e.g. password reset).
+export async function sendEmail(params: SendParams): Promise<boolean> {
+  if (await sendViaResend(params)) return true;
+  return sendViaMailjet(params);
 }
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://taxcorn.co.uk";

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getSiteSettings } from "@/lib/site-settings";
+import { sendEmail } from "@/lib/email";
 
 const contactSchema = z.object({
   name: z.string().min(2).max(200),
@@ -35,22 +36,13 @@ export async function POST(request: Request) {
     data: { name, email, subject, message, ipAddress: ip },
   });
 
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const { Resend } = await import("resend");
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      const { supportEmail } = await getSiteSettings();
-      await resend.emails.send({
-        from: `TaxCorn <${process.env.RESEND_FROM_EMAIL || "noreply@taxcorn.co.uk"}>`,
-        to: supportEmail,
-        replyTo: email,
-        subject: `Contact form: ${subject}`,
-        text: `From: ${name} <${email}>\n\n${message}`,
-      });
-    } catch {
-      // Message is already safely stored; email delivery is a bonus, not a requirement.
-    }
-  }
+  const { supportEmail } = await getSiteSettings();
+  await sendEmail({
+    to: supportEmail,
+    replyTo: email,
+    subject: `Contact form: ${subject}`,
+    text: `From: ${name} <${email}>\n\n${message}`,
+  });
 
   return NextResponse.json({ ok: true });
 }
